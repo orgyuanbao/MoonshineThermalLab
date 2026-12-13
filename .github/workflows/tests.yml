@@ -18,8 +18,8 @@ jobs:
         working-directory: MoonshineThermalLab
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           architecture: x64
@@ -87,14 +87,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "The installed reporting skill regenerated the earlier block-bound paper LaTeX and evidence without model calls." >> $env:GITHUB_STEP_SUMMARY
       - name: Save the signed-residual replay results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: signed-residual-n24-replay
           path: ${{ runner.temp }}/thermal-residual-${{ github.run_id }}-${{ github.run_attempt }}/
           if-no-files-found: error
       - name: Save the thermal replay report and solver logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: thermal-rom-n24-replay
           path: |
@@ -114,8 +114,8 @@ jobs:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           architecture: x64
@@ -141,7 +141,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -B -X utf8 -S (Join-Path $folder 'reproduce.py')
       - name: Save the offline agent package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: residual-bound-agent
           path: ${{ runner.temp }}/residual-bound-agent.zip
