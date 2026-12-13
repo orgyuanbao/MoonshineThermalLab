@@ -81,6 +81,54 @@ def verify_tables():
     return rows
 
 
+def verify_peaks():
+    """Read all three batches using only the standard library, checking the two-peak formula."""
+    def read(name):
+        with (RESULTS/name).open(encoding="utf8",newline="") as f:
+            return list(csv.DictReader(f))
+    peak_rows = read("peak_fixed.csv") + read("peak_extra.csv")
+    adaptive = read("peak_adaptive.csv")
+    protocol=load(HERE/"peak_protocol.json")
+    stats=load(RESULTS/"peak_summary.json")
+    extra=load(RESULTS/"peak_extra.json")
+    want={(str(n),str(i)) for n in protocol["n"] for i in range(protocol["count"])}
+    tau=protocol["threshold"]
+    totals={"updated":{}}
+    if len(peak_rows)!=2304 or len(adaptive)!=1536:
+        raise ArithmeticError("Wrong number of observations")
+    for stream in ("original","holdout","extension"):
+        obs=[r for r in peak_rows if r["stream"]==stream]
+        if len(obs)!=len(want) or {(r["n"],r["index"]) for r in obs}!=want:
+            raise ArithmeticError("Missing or duplicate combinations")
+        for row in obs:
+            n=int(row["n"])
+            p,q=float(row["pos"]),float(row["neg"])
+            upper=max(p,q)+48*n/(50*n+5)*min(p,q)
+            if (abs(upper-float(row["two_peak"]))>1e-12
+                or upper>float(row["sharp_factor"])+1e-10
+                or upper+1e-10<float(row["boundary_range"])):
+                raise ArithmeticError("Peak-bound mismatch")
+        summary=extra["all"] if stream=="extension" else stats[stream]["all"]["fixed"]
+        exceeded=sum(float(r["error"])>tau for r in obs)
+        false=[]
+        for k in protocol["fixed"]:
+            count=sum(float(r[k])>tau and float(r["error"])<=tau for r in obs)
+            if (summary[k]["false_alarms"]!=count or summary[k]["exceedances"]!=exceeded or
+                any(float(r[k])<=tau<float(r["error"]) for r in obs)):
+                raise ArithmeticError("Incorrect classification or summary")
+            false.append(count)
+        totals[stream]=[exceeded]+false
+        if stream!="extension":
+            cases=[r for r in adaptive if r["stream"]==stream]
+            updates=sum(int(r["fallback"]) for r in cases)
+            if (len(cases)!=len(want) or {(r["n"],r["index"]) for r in cases}!=want
+                or stats[stream]["all"]["adaptive"]["fallbacks"]!=updates or
+                any(int(r["fallback"])!=int(float(r["estimate"])>tau) or float(r["returned_error"])>tau for r in cases)):
+                raise ArithmeticError("Independent updates do not match")
+            totals["updated"][stream]=updates
+    return totals
+
+
 def wait_for_next(stepping):
     if stepping:
         try:
@@ -137,13 +185,19 @@ def main():
     print("五次工具检验已复算。独立核对",exact["independent_row_evaluations"],"行矩阵，完成",exact["exact_range_tests"],"个补充算例。")
     print("早期两轮记录已复核。第一式在第 90 组失效，分块式通过指定的 1296 组检验。")
     rows=verify_tables()
-    print("\n另取 256 组四边参数，在三个网格上共得 768 个算例。下表从逐例记录独立汇总。")
-    print("方法             固定预测报警  实际超标  误报   独立更新后重算")
-    for key,zh in (("two_endpoint","原分块双端点界"),("sharp_factor","最优倍数界    "),("boundary_range","边界修正界    ")):
-        print(zh, " ".join(f"{x:8d}" for x in rows["holdout",key]))
+    added = verify_peaks()
+    print("\n各批次各有 256 组条件，每组在三种网格上预测。下表列出相同预测的误报次数。")
+    print("批次     真实超标   分块界  倍数界  双峰界  边界修正界")
+    for key,zh in (("original","历史批  "),("holdout","原测试批"),("extension","新增批  ")):
+        print(zh, " ".join(f"{x:7d}" for x in added[key]))
+    print("原测试批独立更新重算次数依次为",rows["holdout","two_endpoint"][3],
+          rows["holdout","sharp_factor"][3],added["updated"]["holdout"],
+          rows["holdout","boundary_range"][3])
     if args.full:
         print("\n正在从训练快照与参数复算大网格的完整解、预测、上界及更新轨迹。",flush=True)
         run("grid_study.py",stdlib=False,capture=False)
+        run("peak_study.py",stdlib=False,capture=False)
+        run("peak_extra.py",stdlib=False,capture=False)
     else:
         print("\n本次汇总读取了大网格的 CSV。加 --full 可重新求解全部大网格算例。")
     print("复核通过。全程未请求新的语言模型。")

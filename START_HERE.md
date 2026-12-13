@@ -1,34 +1,48 @@
-# 从这里开始
+# 下载、运行与核对
 
-《人工智能与数学》 · 徐楷沅 · 2352163
+[项目首页](README.md) · [课堂材料](MoonshineThermalLab/classroom/) · [论文与演示合订版](MoonshineThermalLab/classroom/课堂汇报与论文.pdf) · [智能体说明](sharp_factor/README.md)
 
-**[打开汇报与论文合订版](MoonshineThermalLab/classroom/课堂汇报与论文.pdf)**　前 11 页为课堂汇报，后 8 页为论文。可通过 PDF 书签直接跳到任一章。
+## 离线运行
 
-| 想看什么 | 文件 |
+1. [下载完整仓库](https://github.com/orgyuanbao/MoonshineThermalLab/archive/refs/heads/main.zip)并解压。保留 `sharp_factor` 和 `MoonshineThermalLab` 的相对位置。
+2. 安装 Python 3.12，进入 `sharp_factor`，双击 Windows 下的 `课堂演示.cmd`，或在终端运行 `python -B -X utf8 reproduce.py --demo`。
+3. 按回车推进一轮，输入 `A` 继续到结束。前两轮最大比值依次为 **5483/3131** 和 **299/155**。五轮结束后会核对历史批、原测试批和新增批。
+
+演示读取归档的模型决策，调用本地检验程序重算五轮结果，再核验大网格的逐例记录。安装数值依赖后，可从快照和散热参数重算全套大网格实验。
+
+~~~console
+python -m pip install -r requirements.txt
+python -B -X utf8 reproduce.py --demo --auto --full
+~~~
+
+如需让模型重新选择实验，参照[在线研究说明](sharp_factor/README.md#重新调用模型)。在线调用可能消耗账号额度。
+
+## 怎样核对结果
+
+| 要核对的内容 | 对应文件与做法 |
 | --- | --- |
-| 研究问题、数学方法与证明 | [论文 PDF](sharp_factor/paper/paper.pdf) · [可编辑 LaTeX](sharp_factor/paper/paper.tex) · [论文插图](sharp_factor/paper/plate.pdf) |
-| 上台演示 | [带逐页备注的 PPTX](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [只读 PDF](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pdf) |
-| 对着投影讲解 | [Word 逐字稿](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [打印版 PDF](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.pdf) · [逐页文本](MoonshineThermalLab/classroom/script.json) |
-| 看模型实际选了什么 | [六次回复原文](sharp_factor/results/model_io/) · [五次检验和精确返回值](sharp_factor/results/agent_trace.json) |
-| 看程序怎样验证猜想 | [模型请求](sharp_factor/research_agent.py) · [研究控制器](MoonshineThermalLab/integration/bound_agent.py) · [分数求解器](sharp_factor/factor_tool.py) · [独立核验](sharp_factor/verify_math.py) |
-| 复核第 9 页反例 | [早期 DeepSeek 两轮调用记录](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)与论文第 5 节 |
-| 复核第 10 页数据 | [三种网格的汇总](sharp_factor/results/grid_summary.json)中查看 `totals.holdout`。前三列对应 `fixed`，重算列对应 `adaptive`。 |
+| 历史批第 123 组的 38 个超标格 | [温度图算例](sharp_factor/results/example.json)中的 `exceeding_cells`，网格为 48 × 48。 |
+| 模型怎样选择下一步 | 看[六次原始回复](sharp_factor/results/model_io/)和[五次工具记录](sharp_factor/results/agent_trace.json)，核对上一轮的最大比值和下一轮的 `scale`。 |
+| 四格网第 90 组反例 | 看[早期两轮记录](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)和[论文](sharp_factor/paper/paper.pdf)第 5 页的连续参数证明。 |
+| PPT 第 8 页 | 在[双峰逐例数据](sharp_factor/results/peak_fixed.csv)中取 `stream=holdout, n=48, index=37`。把三种上界和实际误差分别除以 0.001，得到 1.237、0.844、0.757、0.576。 |
+| PPT 第 10 页 | 读取[原测试批汇总](sharp_factor/results/peak_summary.json)的 `holdout.all.fixed` 和[新增批汇总](sharp_factor/results/peak_extra.json)的 `all`。依次取 `sharp_factor`、`two_peak`、`boundary_range` 下的 `false_alarms`。 |
+| 更新预测模型后重算几次 | [三种基准策略](sharp_factor/results/adaptive.csv)和[双峰策略](sharp_factor/results/peak_adaptive.csv)按批次、方法汇总 `fallback`。只对前两批运行独立更新。 |
 
-## 怎样运行
+## 文件结构
 
-1. 用 GitHub 页面上的 **Code → Download ZIP** 下载整个仓库并解压，或按[项目首页](README.md)的命令克隆。保留 `sharp_factor` 和 `MoonshineThermalLab` 的相对位置。
-2. 安装 Python 3.12 后进入 [sharp_factor](sharp_factor/) 目录。Windows 双击 **课堂演示.cmd**，每次按回车推进一轮。也可以在终端运行 `python -B -X utf8 reproduce.py --demo --auto`。
-3. 在最后的汇总里核对五次检验，以及新参数上 **768、147、60** 次报警和 **41、3、3** 次独立更新后的重算。前者固定预测，后者让各策略独立更新。
-4. 如需重新解三个网格，按[完整复现实验](sharp_factor/README.md#重新求解全部网格)安装数值依赖并运行 `python -B -X utf8 reproduce.py --full`。首次下载依赖需要联网。
-
-离线演示会读取保存的模型选择并重新计算数学结果。若要用新会话继续研究，请看[模型调用说明](sharp_factor/README.md#想重新调用模型时)。新会话可能消耗额度，私有日志请保留在本地。
-
-## 版本说明
-
-本版论文研究最优放大系数和边界修正界，代码位于 [sharp_factor](sharp_factor/)。原有 [MoonshineThermalLab](MoonshineThermalLab/) 目录继续提供工具管理器、研究控制器、热仿真程序和早期的报告技能。旧启动器的菜单 7 生成[早期分块误差界论文](MoonshineThermalLab/course_paper/)，菜单 8 演示原来的四格检验。新论文需要在 `sharp_factor/paper` 下用 XeLaTeX 编译两次 `paper.tex`。
+- [sharp_factor](sharp_factor/) 包含五轮研究、独立核验、数值实验和[论文源文件](sharp_factor/paper/)。在 `paper` 目录中用 XeLaTeX 连续编译两次 `paper.tex`，字体和依赖见[说明](sharp_factor/README.md)。
+- [MoonshineThermalLab](MoonshineThermalLab/) 提供工具管理器、研究控制器、热仿真程序和前期报告技能。旧菜单 7 生成前期的[分块误差界论文](MoonshineThermalLab/course_paper/)，菜单 8 演示四格检验。
+- 在 `sharp_factor` 目录下运行 `python -B build_bundle.py ../agent.zip` 可导出独立包。目标文件须为新文件。独立包把共享依赖收进 `core/`，讲稿中提到的 `core/integration`、`core/residual_study` 分别对应仓库中的 [integration](MoonshineThermalLab/integration/) 和 [residual_study](MoonshineThermalLab/residual_study/)。两个求解内核的映射见 [resources.py](sharp_factor/resources.py)。
 
 ## 自动检查
 
-在项目根目录安装 `python -m pip install pypdf==6.21.4` 后，执行 `python -B -X utf8 tools/verify_release.py` 可检查文件校验值、PPT 备注、逐字稿、表格与合订版。它负责比对提交材料，数值复算由 [reproduce.py](sharp_factor/reproduce.py) 完成。GitHub 上的两类检查见 [Actions](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml)。
+[GitHub Actions](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml) 分两项运行。第一项重放前期热仿真、反例工具和报告技能，第二项核对新版材料、重算三批实验并解压测试独立包。
 
-维护仓库时，先逐项暂存要发布的文件，再运行 `python -B tools/git_manifest.py --write`，检查并单独暂存 `SHA256SUMS.txt`。根目录清单从 Git 暂存区生成，不读取未跟踪的本地文件。`sharp_factor/SHA256SUMS` 单独记录正式实验依赖及其证据，不随此操作改写。
+在仓库根目录运行下列命令，可核对已跟踪文件、文档链接、PPT 备注和逐字稿、图表数据与论文表格。
+
+~~~console
+python -m pip install pypdf==6.21.4
+python -B -X utf8 tools/verify_release.py
+~~~
+
+维护时先更新 `sharp_factor/SHA256SUMS` 中涉及的实验文件校验值，逐项暂存要提交的文件，再用 `python -B tools/git_manifest.py --write` 从 Git 暂存区生成根清单。复核并单独暂存 `SHA256SUMS.txt`，最后运行上面的检查。

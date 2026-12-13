@@ -1,0 +1,187 @@
+{
+  "protocol_sha256": "8d393bbe322ae2ccc8d5352f725490848e798061940a997e9cdbdb064c294bfc",
+  "24": {
+    "two_endpoint": {
+      "cases": 256,
+      "exceedances": 5,
+      "alarms": 256,
+      "false_alarms": 251,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 0.0024827513695992853,
+      "median_bound_over_error": 95.22049229982719,
+      "max_accepted_error": 0.0
+    },
+    "sharp_factor": {
+      "cases": 256,
+      "exceedances": 5,
+      "alarms": 42,
+      "false_alarms": 37,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.4514055939852227e-05,
+      "median_bound_over_error": 2.5262510052339353,
+      "max_accepted_error": 0.000438842297089001
+    },
+    "two_peak": {
+      "cases": 256,
+      "exceedances": 5,
+      "alarms": 19,
+      "false_alarms": 14,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.3504823105575944e-05,
+      "median_bound_over_error": 1.957703925053278,
+      "max_accepted_error": 0.00064460196382847
+    },
+    "boundary_range": {
+      "cases": 256,
+      "exceedances": 5,
+      "alarms": 18,
+      "false_alarms": 13,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 1.8908771583071377e-05,
+      "median_bound_over_error": 1.8975900445612304,
+      "max_accepted_error": 0.000703947086060655
+    }
+  },
+  "48": {
+    "two_endpoint": {
+      "cases": 256,
+      "exceedances": 7,
+      "alarms": 256,
+      "false_alarms": 249,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 0.005402345934954395,
+      "median_bound_over_error": 176.62594734277485,
+      "max_accepted_error": 0.0
+    },
+    "sharp_factor": {
+      "cases": 256,
+      "exceedances": 7,
+      "alarms": 51,
+      "false_alarms": 44,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.6891417534101373e-05,
+      "median_bound_over_error": 2.5393451143949948,
+      "max_accepted_error": 0.00043514695874734277
+    },
+    "two_peak": {
+      "cases": 256,
+      "exceedances": 7,
+      "alarms": 28,
+      "false_alarms": 21,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.5943603581821654e-05,
+      "median_bound_over_error": 1.9500799054593723,
+      "max_accepted_error": 0.0006354670251499384
+    },
+    "boundary_range": {
+      "cases": 256,
+      "exceedances": 7,
+      "alarms": 25,
+      "false_alarms": 18,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.0894664465819355e-05,
+      "median_bound_over_error": 1.9026199753157926,
+      "max_accepted_error": 0.0007253034355257926
+    }
+  },
+  "96": {
+    "two_endpoint": {
+      "cases": 256,
+      "exceedances": 9,
+      "alarms": 256,
+      "false_alarms": 247,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 0.011251005472319657,
+      "median_bound_over_error": 341.2323381217655,
+      "max_accepted_error": 0.0
+    },
+    "sharp_factor": {
+      "cases": 256,
+      "exceedances": 9,
+      "alarms": 55,
+      "false_alarms": 46,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.7955673765570963e-05,
+      "median_bound_over_error": 2.5468433939661637,
+      "max_accepted_error": 0.00046232136977479577
+    },
+    "two_peak": {
+      "cases": 256,
+      "exceedances": 9,
+      "alarms": 30,
+      "false_alarms": 21,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.7231797999678853e-05,
+      "median_bound_over_error": 1.9511088290014116,
+      "max_accepted_error": 0.0006704718607181137
+    },
+    "boundary_range": {
+      "cases": 256,
+      "exceedances": 9,
+      "alarms": 27,
+      "false_alarms": 18,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.1930469837518217e-05,
+      "median_bound_over_error": 1.9024849887819064,
+      "max_accepted_error": 0.0006868300236816116
+    }
+  },
+  "all": {
+    "two_endpoint": {
+      "cases": 768,
+      "exceedances": 21,
+      "alarms": 768,
+      "false_alarms": 747,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 0.0024827513695992853,
+      "median_bound_over_error": 176.62594734277485,
+      "max_accepted_error": 0.0
+    },
+    "sharp_factor": {
+      "cases": 768,
+      "exceedances": 21,
+      "alarms": 148,
+      "false_alarms": 127,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.4514055939852227e-05,
+      "median_bound_over_error": 2.5334234613063864,
+      "max_accepted_error": 0.00046232136977479577
+    },
+    "two_peak": {
+      "cases": 768,
+      "exceedances": 21,
+      "alarms": 77,
+      "false_alarms": 56,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 2.3504823105575944e-05,
+      "median_bound_over_error": 1.9535673060574097,
+      "max_accepted_error": 0.0006704718607181137
+    },
+    "boundary_range": {
+      "cases": 768,
+      "exceedances": 21,
+      "alarms": 70,
+      "false_alarms": 49,
+      "missed": 0,
+      "underestimates_beyond_slack": 0,
+      "min_margin": 1.8908771583071377e-05,
+      "median_bound_over_error": 1.9019093968162577,
+      "max_accepted_error": 0.0007253034355257926
+    }
+  }
+}

@@ -6,6 +6,9 @@ This checks document structure and content, not visual rendering or the proof.
 from __future__ import annotations
 
 import argparse
+import csv
+from fractions import Fraction
+import io
 import hashlib
 import json
 import logging
@@ -26,12 +29,6 @@ SPEECH = "Moonshine课堂汇报_逐字稿"
 PRESENTER = ("徐楷沅", "2352163")
 COURSE = "人工智能与数学"
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
-METHODS = {
-    "原分块双端点界": "two_endpoint",
-    "最优倍数界": "sharp_factor",
-    "边界修正界": "boundary_range",
-}
-FIELDS = (("fixed", "alarms"), ("fixed", "false_alarms"), ("adaptive", "fallbacks"))
 CASE_90 = re.compile(r"第?(?:90|九十)组|399(?:/|除以?)?538|0\.74[12]|零点七四二|0\.799|零点七九九")
 # Compare against the old template without republishing the other student's identity.
 TEMPLATE_IDS = {
@@ -197,61 +194,219 @@ def script_sections(text, label, items):
             check(not CASE_90.search(section), f"{label}: early counterexample on slide {i+1}")
 
 
-def holdout(base):
-    result = json.loads((base / "results/grid_summary.json").read_text(encoding="utf-8"))
-    protocol = base / "protocol.json"
-    spec = json.loads(protocol.read_text(encoding="utf-8"))
-    grids = result["grids"]
-    check(result["protocol_sha256"] == digest(protocol) and set(grids) == set(map(str, spec["n"])),
-          "Grid study: inconsistent protocol or grid sizes")
-    expected = {}
-    for name, method in METHODS.items():
-        values = []
-        for group, field in FIELDS:
-            records = [grid["holdout"][group][method] for grid in grids.values()]
-            check(all(r["cases"] == spec["holdout"]["count"] for r in records),
-                  f"Grid study: {method} holdout size")
-            summed = sum(r[field] for r in records)
-            check(summed == result["totals"]["holdout"][group][method][field],
-                  f"Grid study: {method} {group}.{field} total")
-            values.append(str(summed))
-        expected[name] = values
-    return expected
+METRICS = ("two_endpoint", "sharp_factor", "two_peak", "boundary_range")
+BATCHES = {"original": "历史批", "holdout": "原测试批", "extension": "新增批"}
+CHART_LABELS = ["倍数界", "双峰界", "边界修正界"]
 
 
-def table_check(slide, pdf_text, expected):
-    tables = []
-    for table in slide.findall(".//{*}tbl"):
-        rows = [[compact(text_of(c)) for c in row.findall("./{*}tc")]
-                for row in table.findall("./{*}tr")]
-        if rows and len(rows[0]) == 4 and all(k in h for k, h in zip(("方法", "报警", "误报", "重算"), rows[0])):
-            tables.append(rows[1:])
-    check(len(tables) == 1 and len(tables[0]) == len(expected), "Slide 10: holdout table header or size")
-    for name, values in expected.items():
-        check([name, *values] in tables[0], f"Slide 10: {METHODS[name]} counts differ from holdout")
-        check(re.search(re.escape(name + "".join(values)) + r"(?!\d)", pdf_text),
-              f"Slide PDF page 10: {METHODS[name]} counts differ from holdout")
+def payload(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fixed_predictions(base, paper):
+    """Reconstruct the two slide charts, the README counts and Tables 4 and 5 from the CSVs."""
+    spec = payload(base / "peak_protocol.json")
+    results = base / "results"
+    first = payload(results / "peak_summary.json")
+    extra = payload(results / "peak_extra.json")
+    previous = payload(results / "grid_summary.json")
+    check(extra["protocol_sha256"] == digest(base / "peak_protocol.json")
+          and previous["protocol_sha256"] == digest(base / "protocol.json"),
+          "Grid studies: protocol mismatch")
+    check(spec["fixed"] == list(METRICS) and spec["count"] == 256 and spec["n"] == [24, 48, 96]
+          and spec["threshold"] == 0.001 and first["exact_equalities"] == 48,
+          "Unexpected batch protocol or exact-case count")
+
+    def rows(name):
+        with (results / name).open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    fixed = rows("peak_fixed.csv") + rows("peak_extra.csv")
+    adaptive = rows("adaptive.csv")
+    peaks = rows("peak_adaptive.csv")
+    check((len(fixed), len(adaptive), len(peaks)) == (2304, 4608, 1536), "Unexpected data size")
+    tau = spec["threshold"]
+    report = [p[0] for p in paper]
+    guides = [compact((root / "README.md").read_text(encoding="utf-8")) for root in (base, base.parent)]
+    keys = {(str(n), str(i)) for n in spec["n"] for i in range(spec["count"])}
+    plot = []
+    for stream, label in BATCHES.items():
+        group = [row for row in fixed if row["stream"] == stream]
+        check(len(group) == len(keys) and {(r["n"], r["index"]) for r in group} == keys,
+              f"{stream}: missing or duplicate prediction")
+        summary = extra if stream == "extension" else first[stream]
+        table = label
+        for size in [*spec["n"], "all"]:
+            part = group if size == "all" else [r for r in group if int(r["n"]) == size]
+            block = summary[str(size)]
+            values = block if stream == "extension" else block["fixed"]
+            exceeded = sum(float(r["error"]) > tau for r in part)
+            alarms, false = [], []
+            for method in METRICS:
+                hits = sum(float(r[method]) > tau for r in part)
+                missed = sum(float(r[method]) <= tau < float(r["error"]) for r in part)
+                alarms.append(hits)
+                false.append(hits - exceeded)
+                counts = dict(cases=len(part), alarms=hits, exceedances=exceeded,
+                              false_alarms=hits-exceeded, missed=0)
+                check(not missed and all(values[method][k] == v for k, v in counts.items()),
+                      f"{stream}/{size}/{method}: count mismatch")
+            table += ("合计" if size == "all" else f"{size}×{size}") + "".join(map(str, [exceeded, *alarms]))
+        check(table in report[6], f"Paper Table 4 differs from {stream} data")
+        md_row = "|" + "|".join(map(str, [label, exceeded, *false])) + "|"
+        check(all(md_row in md for md in guides), f"README differs from {stream} data")
+        if stream != "original":
+            check("、".join(map(str, false[1:])) in report[0], f"Paper abstract: {stream}")
+            plot.append((label + "误报次数", CHART_LABELS, false[1:]))
+        if stream != "extension":
+            runs = []
+            for method in METRICS:
+                data = peaks if method == "two_peak" else adaptive
+                records = [r for r in data if r["stream"] == stream and r.get("method", "two_peak") == method]
+                check(len(records) == len(keys) and {(r["n"], r["index"]) for r in records} == keys,
+                      f"{stream}/{method}: missing or duplicate adaptive result")
+                count = sum(int(r["fallback"]) for r in records)
+                expected = (summary["all"]["adaptive"] if method == "two_peak" else
+                            previous["totals"][stream]["adaptive"][method])
+                check(count == expected["fallbacks"], f"{stream}/{method}: update count mismatch")
+                runs.append(count)
+            check(label + "".join(map(str, runs)) in report[7], f"Paper Table 5: {stream}")
+
+    row = next(r for r in fixed if (r["stream"], r["n"], r["index"]) == ("holdout", "48", "37"))
+    ratios = [float(row[k]) / tau for k in (*METRICS[1:], "error")]
+    check(all(f"{v:.4f}" in report[5] for v in ratios), "Paper page 6: example mismatch")
+    return {8: [("误差或上界与容差之比", CHART_LABELS + ["实际误差"], ratios)], 10: plot}
+
+
+def check_chart(chart, workbook, spec, page, no):
+    """Compare the embedded Excel sheet AND the PowerPoint display cache to CSV values."""
+    with ZipFile(io.BytesIO(workbook)) as z:
+        check(not z.testzip() and not any("vbaproject" in f.lower() for f in z.namelist()),
+              f"Slide {no}: invalid embedded spreadsheet")
+        strings = [text_of(si) for si in ET.fromstring(z.read("xl/sharedStrings.xml"))]
+        sheet = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+        data = {}
+        for cell in sheet.findall(".//{*}c"):
+            value = text_of(cell) if cell.get("t") == "inlineStr" else cell.findtext("./{*}v")
+            data[cell.get("r")] = strings[int(value)] if cell.get("t") == "s" else value
+
+    series = chart.findall(".//{*}ser")
+    check(len(spec) == len(series), f"Slide {no}: unexpected chart series")
+    for i, (node, (title, categories, numbers)) in enumerate(zip(series, spec)):
+        keys, values = ("A", "B") if i == 0 else ("C", "D")
+        end = len(numbers) + 1
+        refs = [x.text.split("!")[-1] for x in node.findall(".//{*}f")]
+        check(refs == [f"${values}$1", f"${keys}$2:${keys}${end}", f"${values}$2:${values}${end}"],
+              f"Slide {no}: chart references changed")
+        cache = [v.text for v in node.findall(".//{*}v")]
+        cells = ([data[values+"1"]] + [data[keys+str(r)] for r in range(2, end+1)]
+                 + [data[values+str(r)] for r in range(2, end+1)])
+        for actual in (cache, cells):
+            check(len(actual) == 2*len(numbers)+1 and actual[:end] == [title, *categories]
+                  and all(abs(float(a)-b) < 1e-12 for a, b in zip(actual[end:], numbers)),
+                  f"Slide {no}: chart or workbook does not match experimental data")
+        shown = [f"{x:.3f}" if no == 8 else str(x) for x in numbers]
+        check(all(x in page for x in shown + categories), f"Slide PDF {no}: chart labels or values")
+
+
+def experiment_table(slide, history, page):
+    table = slide.find(".//{*}tbl")
+    check(table is not None, "Slide 6: missing experiment table")
+    records = [[compact(text_of(c)) for c in row.findall("./{*}tc")]
+               for row in table.findall("./{*}tr")][1:]
+    check(len(records) == len(history), "Slide 6: incorrect number of rows")
+    for i, (row, entry) in enumerate(zip(records, history), 1):
+        res = entry["result"]
+        ratio = res["max_ratio_on_grid"]
+        grid = "×".join(map(str, res["grid"]))
+        position = {2: "角格", 3: "中心格", 4: "内格"}[res["grid"][0]]
+        expected = [str(i), grid, str(len(res["boundary_levels"])), entry["arguments"]["scale"],
+                    ratio, f"{float(Fraction(ratio)):.3f}", position]
+        check(row == expected and "".join(row) in page, f"Slide 6: tool result {i} mismatch")
 
 
 def presentation_page(text, n, where):
     text = compact(text)
+    landmarks = ("一张温度图", "38格", "22倍", "参考误差", "GPT-6.3", "待检倍数",
+                 "1.96", "原测试批第38组", "第90组", "误报减少一半以上", "1.96")
+    check(landmarks[n-1] in text, f"{where}: wrong or missing content")
+    if n in (1, 11):
+        check(all(x in text for x in PRESENTER), f"{where}: presenter")
     if n == 1:
-        check(all(x in text for x in (*PRESENTER, COURSE, "最优误差放大系数")), f"{where}: cover")
-    elif n == 11:
-        check("ENDING" in text.upper(), f"{where}: closing slide")
-    else:
-        parts = re.findall(r"PART(\d+)", text.upper())
-        check(parts == ["1" if n < 6 else "2"], f"{where}: wrong PART label")
+        check(COURSE in text and "数学智能体" in text, f"{where}: cover")
     if n < 9:
         check(not CASE_90.search(text), f"{where}: early counterexample")
-    elif n == 9:
-        check(CASE_90.search(text), f"{where}: missing counterexample")
+    if n == 9:
+        check(CASE_90.search(text) and "0.742" in text, f"{where}: missing counterexample")
+
+
+def deck_content(path, charts, deck):
+    """Check section headings on the actual slide layouts and follow native chart links."""
+    parts = office(path)
+    source = "ppt/presentation.xml"
+    targets = relations(parts, source, "slide")
+    order = [targets[s.get(REL_ID)] for s in parts[source].findall("./{*}sldIdLst/{*}sldId")]
+    with ZipFile(path) as package:
+        # Workbook data live in binary OOXML members excluded by office().
+        for name in package.namelist():
+            if name.endswith(".xlsx"):
+                parts[name] = package.read(name)
+    for no, source in enumerate(order, 1):
+        layouts = list(relations(parts, source, "slideLayout").values())
+        check(len(layouts) == 1, f"Slide {no}: missing layout")
+        headings = [compact(e.get("descr", "")) for e in parts[layouts[0]].findall(".//{*}cNvPr")
+                    if e.get("descr", "").startswith("PART")]
+        if no in (1, 11):
+            check(not headings, f"Slide {no}: unexpected section")
+        else:
+            check(headings == ["PART1选题介绍" if no < 5 else "PART2目前进展"],
+                  f"Slide {no}: wrong section")
+        if no == 11:
+            check(any(e.get("descr") == "ENDING" for e in parts[source].findall(".//{*}cNvPr")),
+                  "Slide 11: missing closing wordmark")
+        chart_links = relations(parts, source, "chart")
+        refs = parts[source].findall(".//{*}chart")
+        check(len(refs) == len(chart_links) == int(no in charts), f"Slide {no}: chart count")
+        if no in charts:
+            name = chart_links[refs[0].get(REL_ID)]
+            embeds = relations(parts, name, "package")
+            external = parts[name].find(".//{*}externalData")
+            check(len(embeds) == 1 and external is not None, f"Slide {no}: missing workbook")
+            workbook = parts[embeds[external.get(REL_ID)]]
+            check_chart(parts[name], workbook, charts[no], deck[no-1][0], no)
+
+
+def verify_jumps(room, base):
+    """Resolve destinations in the combined PDF, including all 23 added navigation links."""
+    combined = PdfReader(room / "课堂汇报与论文.pdf")
+    deck = PdfReader(room / (TALK + ".pdf"))
+    paper = PdfReader(base / "paper/paper.pdf")
+    check([len(combined.outline[i]) for i in (1, 3)] == [11, 8], "Combined PDF: bookmark count")
+    pages = {p.indirect_reference.idnum: i for i, p in enumerate(combined.pages, 1)}
+    links = []
+    for i, original in enumerate([*deck.pages, *paper.pages], 1):
+        old_count = len(original["/Annots"]) if "/Annots" in original else 0
+        page = combined.pages[i-1]
+        annotations = page["/Annots"] if "/Annots" in page else []
+        for ref in annotations[old_count:]:
+            dest = ref.get_object()["/Dest"][0]
+            links.append((i, pages[dest.idnum]))
+    check(links == [(1, 12), (2, 12), (3, 13), (4, 13), (5, 14), (6, 14), (7, 15), (7, 16),
+                    (8, 17), (8, 15), (8, 17), (9, 16), (9, 14), (10, 18), (11, 19),
+                    (12, 2), (13, 3), (14, 6), (15, 7), (16, 9), (17, 8), (18, 10), (19, 11)],
+          "Combined PDF: incorrect slide-to-paper links")
+    for name, dest in paper.named_destinations.items():
+        index = paper.get_destination_page_number(dest)
+        if index >= 0:
+            check(combined.get_destination_page_number(combined.named_destinations[name]) == index + 11,
+                  "Combined PDF: broken original paper destination")
 
 
 def readme_links(root):
     count = 0
     for name in ("README.md", "START_HERE.md", "sharp_factor/README.md",
-                 "MoonshineThermalLab/README.md", "MoonshineThermalLab/course_paper/README.md"):
+                 "MoonshineThermalLab/README.md", "MoonshineThermalLab/course_paper/README.md",
+                 "MoonshineThermalLab/classroom/README.md"):
         md = root / name
         for href in re.findall(r"\]\(([^)]+)\)", md.read_text(encoding="utf-8-sig")):
             if href.startswith(("https://", "http://", "#")):
@@ -259,7 +414,7 @@ def readme_links(root):
             path = (md.parent / unquote(href.split("#", 1)[0])).resolve()
             check(path.is_relative_to(root) and path.exists(), f"{name}: broken local link {href}")
             count += 1
-    print(f"Checked {count} local links in five guides.")
+    print(f"Checked {count} local links in six guides.")
 
 
 def verify(root):
@@ -277,18 +432,20 @@ def verify(root):
     trace = json.loads((base / "results/agent_trace.json").read_text(encoding="utf-8"))
     history = trace["outcome"]["history"]
     requests = [r for c in trace["calls"] for r in c["parsed_result"]["tool_calls"]]
-    check(len(requests) == len(history) == 5, "Expected five recorded tool evaluations")
+    check(len(trace["calls"]) == 6 and len(requests) == len(history) == 5, "Expected five recorded tool evaluations")
     for request, entry in zip(requests, history):
         check(request["arguments"] == entry["arguments"] and
               entry["result"]["max_ratio_on_grid"] in "".join(p[0] for p in paper),
               "Tool request, evaluation or paper ratio mismatch")
-    expected = holdout(base)
+    charts = fixed_predictions(base, paper)
 
     deck = read_pdf(room / (TALK + ".pdf"), 11)
     combined = read_pdf(room / "课堂汇报与论文.pdf", 19)
     for i, (source, joined) in enumerate(zip(deck + paper, combined), 1):
         check(source == joined, f"Combined PDF page {i} differs from the individual PDF")
 
+    verify_jumps(room, base)
+    deck_content(room / (TALK + ".pptx"), charts, deck)
     items = json.loads((room / "script.json").read_text(encoding="utf-8-sig"))
     check(isinstance(items, list) and len(items) == 11, "script.json: expected 11 sections")
     for n, item in enumerate(items, 1):
@@ -299,12 +456,21 @@ def verify(root):
             check(not CASE_90.search(compact(str(item))), f"script.json slide {n}: early counterexample")
     word = office(room / (SPEECH + ".docx"))
     script_sections(text_of(word["word/document.xml"]), "DOCX", items)
-    speech = read_pdf(room / (SPEECH + ".pdf"), 4)
+    speech = read_pdf(room / (SPEECH + ".pdf"), 5)
     script_sections("".join(p[0] for p in speech), "Script PDF", items)
 
+    pair_path = room / "上台对照稿_投影片与逐字稿.pdf"
+    paired = read_pdf(pair_path, 11)
+    reader = PdfReader(pair_path)
+    check(len(reader.outline) == 11, "Presenter copy: expected 11 bookmarks")
     for n, (slide, notes) in enumerate(slides(room / (TALK + ".pptx")), 1):
         presentation_page(text_of(slide), n, f"PPTX slide {n}")
         presentation_page(deck[n - 1][0], n, f"Slide PDF page {n}")
+        check(cues(items[n - 1]) in paired[n - 1][0]
+              and deck[n - 1][0] in paired[n - 1][0]
+              and compact(items[n - 1]["title"]) in paired[n - 1][0]
+              and reader.get_destination_page_number(reader.outline[n - 1]) == n - 1,
+              f"Presenter copy: slide, script or bookmark mismatch on page {n}")
         body = compact(notes).removeprefix("Notes").partition("Sources")[0]
         check(cues(items[n - 1]) == body, f"PPTX slide {n}: notes differ from script.json")
         if n < 9:
@@ -312,11 +478,13 @@ def verify(root):
         elif n == 9:
             check(CASE_90.search(compact("".join(b["say"] for b in items[n - 1]["beats"]))),
                   "Slide 9: counterexample missing from narration")
-        elif n == 10:
-            table_check(slide, deck[n - 1][0], expected)
+        if n == 6:
+            experiment_table(slide, history, deck[n - 1][0])
 
     count = sum(len(s["beats"]) for s in items)
-    print(f"Verified 11 slides, {count} cues and passages, 4 script pages and 3 holdout rows.")
+    check(count == 27 and sum(s["sec"] for s in items) == 574, "Script timing or cue count")
+    print(f"Verified 11 slides, {count} cues, 5 script pages and 11 speaker-copy pages.")
+    print("Verified two native charts and their Excel data, three batches, two update batches and 23 links.")
     print("Verified the 8-page paper, five tool evaluations and all 19 combined PDF pages.")
 
 

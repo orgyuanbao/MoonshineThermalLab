@@ -1,0 +1,24 @@
+{
+  "scope": "Extra fixed-predictor test of four bounds after deriving the two-peak theorem",
+  "base": "protocol.json",
+  "stream": "extension",
+  "seed": 314159,
+  "count": 256,
+  "n": [
+    24,
+    48,
+    96
+  ],
+  "rank": 8,
+  "threshold": 0.001,
+  "sampler": "Use numpy.default_rng(314159).uniform(log(0.2),log(5),size=(256,4)), then exponentiate. Use identical inputs across grids.",
+  "fixed": [
+    "two_endpoint",
+    "sharp_factor",
+    "two_peak",
+    "boundary_range"
+  ],
+  "primary": "Count false alarms and missed exceedances at the base threshold for frozen predictions. Report all results.",
+  "no_adaptive": "Only fixed predictions enter this new comparison. The original two batches still include separately updated models.",
+  "test_rule": "No parameter reuse from training, tuning or existing batches. No seed selection, no changes to the reduced basis or the decision rule."
+}

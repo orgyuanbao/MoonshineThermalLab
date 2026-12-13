@@ -124,13 +124,13 @@ jobs:
       - name: Install numerical and document readers
         run: |
           python -m pip install --only-binary=:all: -r sharp_factor/requirements.txt pypdf==6.21.4
-      - name: Check tracked bytes, paper, presentation, notes and script
+      - name: Verify tracked files, paper, slides, native chart data and scripts
         run: python -B -X utf8 tools/verify_release.py
-      - name: Replay model choices and recompute both streams at n=24, 48 and 96
+      - name: Replay five tools and recompute three batches at n=24, 48 and 96
         run: |
           python -B -X utf8 sharp_factor/reproduce.py --demo --auto --full
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "Recomputed five tool calls, 1,536 fixed predictions and 4,608 adaptive records offline." >> $env:GITHUB_STEP_SUMMARY
+          "Recomputed five tool calls, 2,304 fixed predictions across three batches, 6,144 adaptive rows across the first two batches and 48 exact two-peak cases offline." >> $env:GITHUB_STEP_SUMMARY
       - name: Build and verify a standalone download
         run: |
           $zip = Join-Path $env:RUNNER_TEMP 'residual-bound-agent.zip'
