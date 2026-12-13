@@ -1,0 +1,1 @@
+{"content":"鉴于 n=3 的最坏见证已转为四边全强、中心第 4 行取正而其余取负，本轮在 n=4 加入中间散热档 h=1，检验倍数 299/155 能否继续外推，并观察最坏行及边界配置的变化。","tool_calls":[{"name":"check_operator_factor","arguments_json":"{\"n\":4,\"scale\":\"299/155\",\"levels\":\"three\"}"}]}

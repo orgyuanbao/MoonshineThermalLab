@@ -1,0 +1,278 @@
+% !TeX program = xelatex
+\documentclass[UTF8, a4paper, 12pt, fontset=windows]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,fancyhdr,xcolor,hyperref}
+\hypersetup{hidelinks,pdftitle={离散导热方程的最优误差放大系数},pdfauthor={徐楷沅 2352163},pdfsubject={人工智能与数学课程论文}}
+\definecolor{muted}{gray}{0.31}
+\definecolor{fine}{gray}{0.63}
+\newCJKfontfamily\displayface{STZhongsong}[FakeBold=1.45]
+\newCJKfontfamily\labelstyle{Microsoft YaHei}[BoldFont={Microsoft YaHei Bold}]
+\newcommand{\smallface}{\labelstyle\fontsize{8.8}{11}\selectfont}
+\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GT}{G_\mu}
+\newcommand{\Aw}{A_{\mathrm w}}
+\newcommand{\As}{A_{\mathrm s}}
+\newcommand{\Gw}{G_{\mathrm w}}
+\newcommand{\Gs}{G_{\mathrm s}}
+\newcommand{\bw}{\beta_{\mathrm w}}
+\newcommand{\bs}{\beta_{\mathrm s}}
+\newcommand{\Bbd}{B_{\partial}}
+\newcommand{\pp}[1]{\par\addvspace{.58\baselineskip}\noindent{\labelstyle\bfseries\fontsize{10.5}{15}\selectfont#1}\hspace{.8em}\ignorespaces}
+\newcommand{\smallnote}[1]{\par\smallskip\noindent{\color{muted}\linespread{1.08}\fontsize{9.5}{14.5}\selectfont#1\par}}
+\newcommand{\tabletitle}[2]{\par\vspace{1.2mm}\noindent{\labelstyle\fontsize{10.6}{15}\selectfont\bfseries 表 #1\quad #2}\par\nobreak\vspace{1.4mm}}
+\newcommand{\thmtitle}[2]{\par\addvspace{.72\baselineskip}\noindent{\labelstyle\bfseries\fontsize{11}{15}\selectfont #1\quad #2}\par\nobreak\smallskip\noindent}
+\newcommand{\proofstart}{\par\smallskip\noindent\textbf{证明}\quad}
+\newcommand{\qedmark}{\nobreak\hfill\(\square\)}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\tabfont}{\linespread{1.05}\fontsize{10.2}{14.6}\selectfont\renewcommand{\arraystretch}{1.28}}
+\newcommand{\paperlink}[2]{\href{#1}{\underline{#2}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\smallface\color{muted}离散导热方程的最优误差放大系数}
+\fancyhead[R]{\smallface\color{muted}人工智能与数学\quad 课程论文}
+\fancyfoot[L]{\smallface\color{muted}徐楷沅\qquad 2352163}
+\fancyfoot[R]{\smallface\bfseries\thepage}
+\renewcommand{\headrulewidth}{.38pt}
+\renewcommand{\headrule}{{\color{fine}\hrule height\headrulewidth width\headwidth}}
+\fancypagestyle{front}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\smallface\thepage}}
+\ctexset{section={format=\raggedright\normalfont\displayface\fontsize{17.5}{23}\selectfont,
+ number={\normalfont\bfseries\arabic{section}},aftername=\hspace{.70em},
+ beforeskip=1.25ex plus .15ex minus .1ex,afterskip=1.15ex plus .25ex}}
+\setlength{\parindent}{2em}\setlength{\parskip}{.24em}
+\setlength{\emergencystretch}{1em}
+\setlength{\heavyrulewidth}{.7pt}\setlength{\lightrulewidth}{.4pt}
+\setlength{\aboverulesep}{.5ex}\setlength{\belowrulesep}{.55ex}
+\linespread{1.31}\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\begin{document}
+\thispagestyle{front}
+\noindent{\smallface 人工智能与数学\qquad 课程论文}\hfill{\smallface 同济大学}\par
+\vspace{1.4mm}\noindent\rule{\linewidth}{.65pt}
+\begin{center}
+{\displayface\fontsize{24}{32}\selectfont 离散导热方程的最优误差放大系数\par}
+\vspace{3mm}{\labelstyle\fontsize{12.2}{18}\selectfont 徐楷沅\qquad 2352163\par}
+\end{center}
+\noindent{\labelstyle\bfseries 摘要}\quad
+{\linespread{1.1}\fontsize{10.9}{16.2}\selectfont
+同一份带符号残差，在最弱散热条件下算出的误差有时小于实际误差。本文问它至少要放大多少倍，才能对四条边上任意允许的散热系数都安全。自研残差上界研究智能体通过 Moonshine 调用有理数检验工具，由 GPT-6.3 根据每轮结果选取下一组检验。对每边有 $n$ 个单元的方格网，本文证明四格系统的最优系数为 $5483/3131$，有内点时为 $(98n+5)/(50n+5)$，适用于全部网格的最小统一系数为 $49/25$。已知实际边界时，利用边界修正量的取值范围可进一步收紧估计。对另取的 256 组参数在三种网格上得到的 768 个固定预测，原分块双端点界、最优倍数界和边界修正界分别报警 768、147 和 60 次，均识别了全部 5 个超标算例。\par}
+\vspace{1mm}\noindent{\labelstyle\bfseries\small 关键词}\quad{\small 后验误差估计；离散最大值原理；诱导矩阵范数；数学研究智能体}
+\par\medskip\hrule height .4pt\relax\smallskip
+\section{为什么比较两个最高温度还不够}
+《EDA 专题第四期》提出热仿真加速问题\textsuperscript{\hyperref[ref:eda]{[1]}}。本文选取一个二维稳态子问题。改变方板四边的散热条件，快速模型给出温升预测 $\widehat T$。若希望每一格都足够准，就要控制与同网格完整解 $T$ 的最大逐格偏差。只看两张图各自的最高值，可能漏掉远离热点的误差。
+\begin{center}\vspace{-1.4mm}
+\includegraphics[width=.92\linewidth]{plate.pdf}
+\end{center}\vspace{-2mm}
+\noindent{\small\textbf{图 1}\quad 同一工况的预测、完整解和逐格绝对误差。前两图共用温升色阶，右图单独着色，黑线标出误差 $0.001$。三图均以左下角为坐标原点。}\par
+\smallskip
+图 1 中两张温度图的最高值仅差 $0.000147$。逐格相减后，右上角却相差 $0.002211$，全板有 38 格超出容差。在线预测时，完整解尚不可用。我们希望只利用能算到的热量失衡，提前给出最大误差的上限。
+\clearpage
+
+\section{从带符号残差到最小安全系数}
+在单位方板上取 $n\times n$ 个等大控制体，边长 $\Delta=1/n$，导热系数为 1，环境温升为 0。热源在 $[0.2,0.4]^2$ 上取 1，在 $[0.6,0.8]^2$ 上取 2，其他位置为 0。把热源在每格积分得到右端 $b$。每条边各有一个恒定换热系数，按左、右、下、上记为 $\mu=(h_L,h_R,h_D,h_U)\in[1/5,5]^4$。
+\pp{离散算子}
+$K$ 为四邻接图的拉普拉斯矩阵。$D_s$ 是对角指示矩阵，标记接触边 $s$ 的单元。把半格传热热阻与对流热阻串联，得到
+\begin{equation}
+ A_\mu T=b,\qquad A_\mu=K+\sum_s\beta(h_s)D_s,\qquad
+ \beta(h)=\frac{\Delta}{1/h+\Delta/2}=\frac{2h}{2n+h}.\label{eq:A}
+\end{equation}
+角格累加两个面；$n=1$ 时同一格累加四个面。以 $\Aw,\As$ 表示四边均取最弱、最强散热时的矩阵。记 $\GT=A_\mu^{-1}$，$\Gw=\Aw^{-1}$、$\Gs=\As^{-1}$，并写 $\bw=2/(10n+1)$，$\bs=10/(2n+5)$。
+\pp{可观测量与目标}
+把预测代回离散方程，定义残差 $r=b-A_\mu\widehat T$。每个分量记录该格热量收支相差多少，正负号表示两个方向。令
+\begin{equation}
+ e=T-\widehat T=\GT r,\qquad v=\Gw r,\qquad
+ C_n=\sup_{\mu,\, r\ne0}\frac{\opnorm e}{\opnorm v}.\label{eq:target}
+\end{equation}
+$v$ 是把同一份残差交给固定弱散热矩阵得到的参考误差场。因 $\Aw$ 可逆，$v$ 可遍历所有向量。因而 $C_n=\sup_\mu\opnorm{\GT\Aw}$，右边为最大绝对行和。本文的最优性针对全部实残差。特定预测器可能只产生其中的一个子集。
+\pp{为什么保留正负和位置}
+在四格弱边界上，$\Aw=K+(4/21)I$。图拉普拉斯分别把全同号、横条纹和棋盘格向量乘以 $0,2,4$。每个残差分量的绝对值都为 1，同号时的最大误差却恰好是棋盘格的 22 倍。
+\tabletitle{1}{固定全弱边界下的三个四格模式}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule 排列 & 残差（下排在前） & $K$ 的特征值 & $\opnorm e$\\\midrule
+同号 & $(1,1,1,1)$ & 0 & $21/4=5.250$\\
+横条纹 & $(-1,-1,1,1)$ & 2 & $21/46\approx0.457$\\
+棋盘格 & $(1,-1,-1,1)$ & 4 & $21/88\approx0.239$\\\bottomrule
+\end{tabular*}\par}
+\pp{已有工作的关系}
+变 Robin 边界下的降阶导热模型见 Boyaval 等\textsuperscript{\hyperref[ref:boyaval]{[2]}}，线性系统分量误差界见 Minamihata 等\textsuperscript{\hyperref[ref:minamihata]{[3]}}。这里固定式~\eqref{eq:A}，单独研究式~\eqref{eq:target} 的精确常数。
+\clearpage
+
+\section{智能体如何选择下一次检验}
+我们为这个问题开发了残差上界研究智能体（Residual Bound Agent）。研究者给定物理模型、允许的动作和计算预算。模型可以提出检验请求，读取分数运算结果，再修改网格、参数档位和待检验的倍数，或给出总结。
+\pp{原有工作}
+原版 Moonshine 曾通过 Codex 接入 \code{gpt-6-astra}，探索分块残差界。后来，自研控制器接入 DeepSeek 4.1 Flash，在预先指定的两个候选式之间切换。第一式直接取 $\opnorm v$，在第 90 组失效。第二式使用强、弱两端的分块响应，在指定的 1296 个组合中未遇反例。第~\ref{sec:special} 节给出第一式的完整例子。
+\pp{本轮开发}
+我们把新工具 \code{check\_operator\_factor} 注册到 Moonshine 的工具管理器，由自研控制器检查参数与停止条件、拦截重复请求。工具以分数消元求逆，对 $\GT\Aw$ 的每一行求绝对值之和，并返回达到最大值的符号向量。对于固定 $\mu$，这一步一次覆盖所有实残差，因为将 $v_j$ 取为目标行第 $j$ 项的符号即可取到该行的绝对和。
+\pp{模型与工具分工}
+Codex 接口显式请求 \code{gpt-6.3-astra}。任务要求覆盖 $n=2,3,4$，至少检查一次中间散热档，允许 3 至 5 次工具调用。具体顺序和倍数由模型选择。正式会话共收到 6 次模型回复，前 5 次各发出一次请求，最后一次归纳规律。工具由 Moonshine 分派，数值来自项目的有理数程序。
+\tabletitle{2}{按实际发生顺序记录的五次检验}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crcrrll@{}}
+\toprule 轮次 & 网格 & 每边档位 & 检验倍数 & 最大比值 & 达到最大值的位置 & 判断\\\midrule
+1 & $2\times2$ & 两档 & $1$ & $5483/3131$ & 两条弱边的交角 & 低估\\
+2 & $3\times3$ & 两档 & $5483/3131$ & $299/155$ & 全强，中心格 & 低估\\
+3 & $4\times4$ & 三档 & $299/155$ & $397/205$ & 全强，内格 & 低估\\
+4 & $2\times2$ & 三档 & $5483/3131$ & $5483/3131$ & 两条弱边的交角 & 取等\\
+5 & $3\times3$ & 三档 & $299/155$ & $299/155$ & 全强，中心格 & 取等\\\bottomrule
+\end{tabular*}\par}
+\smallnote{两档为 $1/5,5$，三档增加 $1$。按网格与边界四元组去重共 243 组。重复检验计入执行量，共处理 275 组边界、2557 行算子。}
+\pp{从观察到论证}
+两次外推都失败了。第 2 轮首次出现内格，最坏行也随之移到内部。模型总结提出借助逆矩阵非负性证明一般情形，并把四格情形留为猜想。下文给出一般网格的等号构造，补齐四格的连续参数证明，再利用已知散热条件收紧判据。
+\clearpage
+
+\section{最优系数及其等号构造}\label{sec:main}
+\thmtitle{定理 1}{四边散热参数连续变化时的最优系数}
+对式~\eqref{eq:A} 的离散方板，式~\eqref{eq:target} 中的最小安全系数为
+\begin{equation}
+ C_n=
+ \begin{cases}
+  1,&n=1,\\[1mm]
+  5483/3131,&n=2,\\[1mm]
+  \displaystyle 2-\frac{\bw}{\bs}=\frac{98n+5}{50n+5},&n\ge3.
+ \end{cases}\label{eq:main}
+\end{equation}
+因此，若要对每一种网格规模只用同一个倍数，最小值恰为 $49/25=1.96$。
+\proofstart
+任意向量 $x$ 满足 $x^\top A_\mu x=\sum_{\{i,j\}\in E}(x_i-x_j)^2+\sum_i d_i x_i^2$，其中 $d=A_\mu\one$ 为逐格的总边界系数。连通性和正散热使该矩阵正定。若 $A_\mu x\ge0$，而 $x$ 在某格取得负最小值，则该行的邻接差均非正。在内格只能所有邻居等值，沿连通网格传至边界后，边界项严格为负，产生矛盾。因此 $\GT$ 逐项非负。
+\pp{上界}
+设 $d^{\mathrm w}=\Aw\one$，$D=A_\mu-\Aw\ge0$ 为对角矩阵，且只在边界有非零元。令 $\rho=\bw/\bs$ 和 $P=\GT D$。逐格有 $d^{\mathrm w}\ge\rho d$，故
+\begin{equation}
+ e=(I-P)v,\qquad P\ge0,\qquad
+ P\one=\one-\GT d^{\mathrm w}\le(1-\rho)\one .\label{eq:P}
+\end{equation}
+于是 $\opnorm e\le(2-\rho)\opnorm v$。同时 $P_{ii}<1$，故 $I-P$ 的对角元为正，非对角元非正。第 $i$ 行的绝对和为 $1+(P\one)_i-2P_{ii}$。
+\pp{为什么不能再小}
+当 $n\ge3$，任取内格 $i$，使四边均为最强散热。此时 $d^{\mathrm w}=\rho d$，每一行都有 $(P\one)_i=1-\rho$。内格对应的第 $i$ 列为零，故 $P_{ii}=0$。取 $v_i=1$、其余分量为 $-1$，再令 $r=\Aw v$，便有
+\[
+ e_i=1+(1-\rho)=2-\rho,\qquad \opnorm v=1 .
+\]
+这一构造达到上界。$n=1$ 时只有一个标量，最弱散热本身取等。$n=2$ 的四格都在边界，需另作比较，证明见下一节。对 $n\ge3$，$C_n=49/25-24/(250n+25)$ 单调趋近 $49/25$，其上确界就是最小统一系数。\qedmark
+\pp{正负峰值还能提供什么信息}
+另记 $m_+=\max_i\max(v_i,0)$，$m_-=\max_i\max(-v_i,0)$，$M=\max(m_+,m_-)$，$m=\min(m_+,m_-)$。$I-P$ 每行的正项之和 $\alpha$ 及负项绝对值之和 $\gamma$ 都不超过 1，且 $\alpha+\gamma\le C_n$。因此
+\[
+ |e_i|\le\max\{\alpha m_++\gamma m_-,\alpha m_-+\gamma m_+\}
+ \le(\alpha+\gamma)m+\max(\alpha,\gamma)(M-m).
+\]
+由此有 $\opnorm e\le M+(C_n-1)m$。若 $v$ 各分量同号，$m=0$，此时直接使用 $\opnorm v$ 就是安全的。
+\clearpage
+
+\section{没有内格时，最坏情形在哪里}\label{sec:special}
+对四格系统按左下、右下、左上、右上编号 $1$ 至 $4$。记弱、强换热系数为 $L=1/5,H=5$，对应的面系数分别为 $2/21,10/9$。先建立一条对连续参数区间都成立的比较关系。
+\pp{相邻格的比较}
+取 $G=\GT$。若 $j$ 与 $i$ 相邻，$j'$ 是 $i$ 的另一个邻格，由 $GA_\mu=I$ 及非负性，对每个 $k$ 有
+\begin{equation}
+ G_{kj}\ \le\ G_{kj}+G_{kj'}=(2+d_i)G_{ki}-\delta_{ki}
+ \ \le\ \frac{38}{9}G_{ki}.\label{eq:neighbor}
+\end{equation}
+\pp{定理 1 的四格证明}
+由式~\eqref{eq:P} 的符号结构，第 1 行绝对和在 $x=(1,-1,-1,-1)^\top$ 处达到。其余各行由旋转对称性处理。取 $\mu_*=(L,H,L,H)$，两条弱边在格 1 相交。直接代回可验
+\[
+ \Aw x=\tfrac1{21}(88,-46,-46,-4)^\top,\qquad
+ y^*=A_{\mu_*}^{-1}\Aw x
+ =\tfrac1{3131}(5483,-555,-555,-2829/7)^\top .
+\]
+任取 $\mu$，记 $y=\GT\Aw x$。比较两解得到
+\begin{equation}
+ y^*-y=\GT(A_\mu-A_{\mu_*})y^* .\label{eq:compare}
+\end{equation}
+右边和上边的散热只能减弱，接触这两边的 $y^*$ 分量全为负，故贡献非负。左边和下边的散热只能增强，它们各接触格 1 和一个邻格 $j$。由式~\eqref{eq:neighbor}，
+$5483G_{k1}-555G_{kj}\ge(5483-555\cdot38/9)G_{k1}\ge0$。所以 $y\le y^*$，第 1 行的最大绝对和恰为 $5483/3131$。\qedmark
+\thmtitle{推论 1}{第 90 组达到了条纹残差的最坏值}
+按左、右、下、上的顺序枚举 $\{L,H\}^4$，每个边界下按字典序枚举 $\{-1,0,1\}^4$。第一种边界占 81 组，第二种边界下的第 9 个向量是 $r=(-1,-1,1,1)^\top$，故其顺序为 $81+9=90$。最弱边界的参考幅度为 $21/46$。当 $\mu_*=(L,L,L,H)$ 时，令 $y^*=-A_{\mu_*}^{-1}r=(399,399,-63,-63)^\top/538$。将式~\eqref{eq:compare} 的右端载荷换成 $-r$。上下两边贡献非负，左右边分别由 $399-63\cdot38/9=133>0$ 得非负。故 $-e\le y^*$。上下反射同时将 $r$ 变为 $-r$，也给出 $e$ 的上界。于是
+\[
+ \underbrace{21/46}_{\text{直接用弱边界}}
+ <\ \underbrace{\sup_{\mu}\opnorm e=399/538}_{\text{本条纹的精确最坏值}}
+ <\ \underbrace{C_2\cdot21/46}_{\text{通用系数在本例的界}}\approx0.79946 .
+\]
+\pp{为什么要单独证明} 固定带符号残差后，最大值未必在 16 个角点上取得。例如 $r=(-6,0,-1,6)^\top$ 的角点最大值为 $32319/8096$，而 $(L,1,L,L)$ 给出 $38686977/9625120$，严格更大。
+\clearpage
+
+\section{用已知的边界条件进一步收紧上界}
+最优倍数 $C_n$ 只用到一个数 $\opnorm v$，因此必须容纳最不利的边界和符号排列。实际求解时，四边的散热系数已经给定，参考场在边界上的取值也可以读出。保留这些信息可以减少保守性。
+\thmtitle{命题 2}{边界修正量的取值范围}
+令 $\partial$ 为接触外边界的单元集合。对于 $j\in\partial$，定义
+\[
+ z_j=\left(1-\frac{d^{\mathrm w}_j}{d_j}\right)v_j,\qquad
+ z_{\min}=\min_{j\in\partial}z_j,\qquad z_{\max}=\max_{j\in\partial}z_j .
+\]
+则每一格都有 $v_i-z_{\max}\le e_i\le v_i-z_{\min}$。因此
+\begin{equation}
+ \opnorm e\le \Bbd :=
+ \max\bigl\{\max_i v_i-z_{\min},\ z_{\max}-\min_i v_i\bigr\}.\label{eq:B}
+\end{equation}
+当 $n\ge3$ 时，$\Bbd\le C_n\opnorm v$。
+\proofstart
+由 $A_\mu\one=d$，得 $\sum_{j\in\partial}G_{\mu,ij}d_j=1$。各项非负，因此
+\[
+ v_i-e_i=(Pv)_i=\sum_{j\in\partial}G_{\mu,ij}d_j\,z_j
+\]
+是边界修正量的加权平均。它必在 $z_{\min}$ 和 $z_{\max}$ 之间。因 $|z_j|\le(1-\rho)\opnorm v$，式~\eqref{eq:B} 至多为 $(2-\rho)\opnorm v$。结合定理 1 即得最后一个结论。四格需要时可取 $\min\{\Bbd,C_2\opnorm v\}$。\qedmark
+\pp{怎样避免每次重新解一个大方程}
+设预测为 $\widehat T=Va$，$V$ 的列是已知的降阶基，$a$ 由 $(V^\top A_\mu V)a=V^\top b$ 确定。利用式~\eqref{eq:A} 的边界结构，
+\begin{equation}
+ v=\Gw b-Va-\sum_{s}\bigl(\beta(h_s)-\bw\bigr)(\Gw D_sV)a.\label{eq:online}
+\end{equation}
+在给定基上预存 $\Gw b$ 及四组 $\Gw D_sV$，只需对 $\Aw$ 分解一次。八维基需要 $1+4\times8=33$ 个右端，每增加一列基向量再补 4 个右端。在线计算用矩阵向量乘法和最值扫描。大规模应用仍须计入响应存储和更新开销。
+\pp{比较基线}
+原方法把方板分成 $4\times4$ 块。对每块 $B$ 记录残差下端 $\ell_B$ 和上端 $u_B$，预存 $W_B=\Gw\one_B$、$V_B=\Gs\one_B$。由 $\Gw-\GT=\Gw(A_\mu-\Aw)\GT\ge0$，另一端同理，故 $0\le\Gs\le\GT\le\Gw$ 逐项成立。令 $t^\pm=\max(\pm t,0)$，原双端点界取下式两端绝对值的最大值：
+\[
+ \sum_B(\ell_B^+V_B-\ell_B^-W_B)\ \le\ e\ \le\
+ \sum_B(u_B^+W_B-u_B^-V_B).
+\]
+\clearpage
+
+\section{固定预测与独立更新的实验结果}
+沿用 24 组训练工况的快照，以前 8 个左奇异向量为初始基。历史流采用原有 256 组参数。另用随机种子 20261213 对四边系数在对数坐标中独立均匀抽取 256 组，与训练、调参及原有两批测试四元组均无重复。每批在 $24^2,48^2,96^2$ 三个网格上重复使用同一批参数，各得 768 个算例。阈值 $\tau=0.001$ 为无量纲温升，按估计值严格大于 $\tau$ 报警。
+\tabletitle{3}{固定八维预测时的报警次数，每行 256 例，合计行 768 例}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule 参数来源 & 网格 & 实际超标 & 原双端点界 & 最优倍数界 & 边界修正界\\\midrule
+历史 & $24\times24$ & 6&256&49&24\\
+ & $48\times48$ &6&256&61&33\\
+ & $96\times96$ &7&256&67&36\\
+ & 合计 &19&768&177&93\\\midrule
+新抽取 & $24\times24$ &1&256&39&15\\
+ & $48\times48$ &2&256&53&22\\
+ & $96\times96$ &2&256&55&23\\
+ & 合计 &5&768&147&60\\\bottomrule
+\end{tabular*}\par}
+\smallnote{表中的三种判据在两批中均未漏报。新抽取一批中，边界修正界的 60 次报警包括 5 次实际超标和 55 次误报，708 个预测可直接接受。}
+\pp{固定预测看的是界}
+三个判据读取相同的预测和边界。历史流中，直接把 $\opnorm v$ 当上界有 23 次低估，新流中有 26 次低估。它们恰好没有跨过本次阈值，说明只统计漏报会掩盖公式本身的问题。
+\tabletitle{4}{各策略独立更新基底后的完整重算次数}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 参数来源 & 原双端点界 & 最优倍数界 & 边界修正界 & 修正界最大返回误差\\\midrule
+历史 &40&5&6&$6.629\times10^{-4}$\\
+新抽取 &41&3&3&$7.416\times10^{-4}$\\\bottomrule
+\end{tabular*}\par}
+\pp{独立更新看的是整条求解轨迹}
+一旦触发重算，就用完整解更新该策略自己的基。历史流 $24^2$ 的第 2 个工况上，倍数界约为 $0.001223$，提前更新一次；修正界约为 $0.000767$，直接接受，之后却在第 13 和第 126 个工况重算。固定输入上的界更紧，累计回退仍可能更多。表 4 各轨迹回退前的预测均已达标，全部返回结果亦达标。
+\clearpage
+
+\section{结论与复现}
+\pp{数学结论}
+对于本文的正换热方板，带符号残差先经过固定弱边界矩阵求解，所得参考场的最大绝对值乘上 $C_n$，便给出对所有边界都安全的最小统一倍数界。内格的存在使上界得以取等，四格例外来自两条边共用同一个角格。若还掌握各格的边界修正量，就能借助加权平均得到更细的范围。该结论依赖式~\eqref{eq:A} 的对角边界扰动和非负逆矩阵。
+\pp{解释范围}
+定理针对离散方程，未包含连续模型离散化误差、测量误差或器件建模偏差。最坏方向的残差可在任意实向量中选取，固定降阶子空间未必产生它。一个可继续研究的问题是，限制残差必须来自指定的降阶空间后，最小安全系数还能缩小多少。重算次数的减少也无法单独确定总耗时。
+\pp{数据与复算入口}
+随附程序含固定版本的 Moonshine 源码、输入基底、五轮模型提议与输出、分数见证和逐例数据。用 Python 3.12 在程序目录中运行下列入口，默认均为离线复算。只有显式指定 \code{--live} 才会请求新模型。
+\begin{center}\vspace{-1mm}
+{\tabfont\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule 入口 & 复核对象\\\midrule
+\code{python -B research\_agent.py} & 依次重放模型提出的五次动作，核对每次的精确结果。\\
+\code{python -B verify\_math.py} & 独立装配矩阵并解转置行方程，复核 2557 行、四格见证及 8649 个补充算例。\\
+\code{python -B grid\_study.py} & 复算固定预测 1536 行和独立更新 4608 行，对照两份逐例记录及汇总数据。\\\bottomrule
+\end{tabularx}}\end{center}\vspace{-1mm}
+\smallnote{分数程序中 8649 例使用参考场 $v$ 生成 $r=\Aw v$。大网格采用双精度。在 1536 个固定预测上，式~\eqref{eq:online} 与直接弱边界求解的最大差为 $2.58\times10^{-14}$。用于检查数值一致性的绝对容差 $10^{-9}$ 不参与报警决策。}
+\smallnote{正式会话之前，接口将一条服务档位提示判为错误，预试止于模型回复，未执行数学工具。修订接口仅识别这条在回合开始前出现的提示。随附记录可核对请求型号、输入输出和本机计算，离线回放不重新向服务端鉴别模型身份。}
+\vspace{2mm}
+\noindent{\displayface\large 参考文献与项目来源}\par\smallskip
+{\fontsize{9.5}{14.3}\selectfont\setlength{\parskip}{2pt}
+\makeatletter\def\@biblabel#1{[#1]}\makeatother
+\newcommand{\refentry}[3]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{[#1]}\phantomsection\label{ref:#2}#3\par}
+\refentry{1}{eda}{华为半导体业务部、马尔科夫实验室. EDA 专题第四期，难题 4“热仿真加速”，2026 年 6 月 1 日，第 4 页。}
+\refentry{2}{boyaval}{Boyaval S, Le Bris C, Maday Y, Nguyen N C, Patera A T. A reduced basis approach for variational problems with stochastic parameters: Application to heat conduction with variable Robin coefficient. \emph{Comput. Methods Appl. Mech. Engrg.}, 198 (2009), 3187--3206. \href{https://doi.org/10.1016/j.cma.2009.05.019}{doi:10.1016/j.cma.2009.05.019}.}
+\refentry{3}{minamihata}{Minamihata A, Sekine K, Ogita T, Rump S M, Oishi S. Improved error bounds for linear systems with $H$-matrices. \emph{Nonlinear Theory and Its Applications, IEICE}, 6 (2015), 377--382. \href{https://doi.org/10.1587/nolta.6.377}{doi:10.1587/nolta.6.377}.}
+\refentry{4}{project}{\paperlink{https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615}{DeepMathLLM/Moonshine}，源码版本 \code{bb0e4aa}。前期项目及基准数据见 \paperlink{https://github.com/orgyuanbao/MoonshineThermalLab/tree/6a5d3b5407bb247be366d3b30a0f52eeeebb410f/MoonshineThermalLab}{MoonshineThermalLab}，版本 \code{6a5d3b5}。}
+}
+\end{document}

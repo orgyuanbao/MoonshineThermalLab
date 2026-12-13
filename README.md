@@ -1,66 +1,84 @@
 # Moonshine Thermal Lab
 
-一张快速算出的温度图，误差最大的一格究竟会错多少？Moonshine Thermal Lab 提供一个用反例检验温度误差上界的数学研究智能体。研究者给定候选公式与检验条件，DeepSeek 4.1 Flash 根据实算结果决定下一步。项目实现模型接口、研究控制器与精确检验器，复用 Moonshine 的工具管理器。
-
 [![自动检查](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.12-326a98)](sharp_factor/README.md)
 
-[《人工智能与数学》课程论文 PDF](MoonshineThermalLab/course_paper/paper.pdf) · [课堂汇报 PPT](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿 PDF](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.pdf) · [可编辑逐字稿 Word](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx)
+**用残差判断一张近似温度图能不能用。** 本项目提供一个数学研究智能体。给它一个候选误差上界，它可以选择网格、寻找反例、记录最坏的散热条件，再根据反馈检验修正后的公式。你可以离线重算全部结果，也可以接入模型发起新的检验。
 
-[自研智能体源码](MoonshineThermalLab/integration/bound_agent.py) · [两轮真实调用记录](MoonshineThermalLab/residual_study/agent_extension/live_trace.json) · [复算指南](START_HERE.md)
+[运行智能体](sharp_factor/) · [五轮实验记录](sharp_factor/results/agent_trace.json) · [数学证明](sharp_factor/paper/paper.pdf) · [课堂汇报与论文](MoonshineThermalLab/classroom/课堂汇报与论文.pdf) · [下载与复现指南](START_HERE.md)
 
-## 智能体是怎样开发的
+| 快速预测 | 同网格完整解 | 逐格绝对误差 |
+| :---: | :---: | :---: |
+| ![八维降阶模型的温度图](docs/figures/map0.png) | ![同网格的完整温度图](docs/figures/map1.png) | ![右上角有一片误差超过千分之一的区域](docs/figures/map2.png) |
+| 最高值 0.13182 | 最高值 0.13197 | 最大误差 0.00221 |
 
-项目先将四格导热问题写成可枚举的精确试验，再把它封装成工具 `check_residual_bound`。工具逐组比较真实误差和候选上界，返回首个反例或完成枚举的组数。我们用 Moonshine 的工具管理器注册和调用这个工具，并编写控制器保存每次调用的候选式、参数和结果。[数学检验工具](MoonshineThermalLab/integration/residual_tool.py) · [研究控制器](MoonshineThermalLab/integration/bound_agent.py)
+两张图的最高值只差 **0.000147**，但右上角有 **38 格**的误差超过 **0.001**。只比较峰值会漏掉这一片区域。图来自 [48 × 48 网格的第 123 个历史算例](sharp_factor/results/example.json)，前两图共用色标，右图的深色线标出容差。[重新绘制](sharp_factor/plot_example.py)
 
-模型接口通过阿里云百炼调用 DeepSeek 4.1 Flash，请求模型标识为 `deepseek-v4.1-flash`，公开回执简写为 `DeepSeek 4.1`。自研控制器校验模型提出的请求，Moonshine 工具管理器将请求分派给检验器。检验器把搜到的反例或穷举结果交回控制器，模型读到结果后再选择检验或结束。[模型适配器](MoonshineThermalLab/integration/bound_agent_model.py) · [离线复核这两次运算](MoonshineThermalLab/residual_study/agent_extension/verify_live_trace.py)
+## 本地运行
 
-![研究者给定条件，DeepSeek 4.1 Flash 选择检验或结束，自研控制器经 Moonshine 调用精确检验工具，并把结果送回模型](MoonshineThermalLab/classroom/residual-bound-agent-flow.png)
+使用 Python 3.12。以下命令只需要 Python 标准库，下载完成后即可断网运行，无需密钥。
 
-## 运行残差上界研究智能体
-
-进入 `MoonshineThermalLab` 子目录，首次使用先运行 `安装环境.cmd`。双击 `启动热仿真研究.cmd`，选 **8**，再回车，即可看见智能体依次检验原猜想、修正式和收紧后的倍数。终端逐轮显示精确值，并给出本次研究记录的位置。这一模式可以离线运行。[控制器](MoonshineThermalLab/integration/bound_agent.py) · [三轮实际记录](MoonshineThermalLab/residual_study/agent_extension/trace.json)
-
-选 **8 → 2** 可让模型阅读每次反例并选择下一步。打开子目录里的 `.env`，填写 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL`。从 GitHub 克隆时可先把 `.env.example` 复制为 `.env`。接口采用支持工具调用的 Chat Completions 协议，模型选择检验，矩阵求解与分数比较在本机执行。[空白配置模板](MoonshineThermalLab/.env.example) · [模型接口和命令行示例](MoonshineThermalLab/README.md#运行自研残差上界研究智能体)
-
-在线实验预先规定先查简化公式，遇到反例再查双端点式。第一轮，DeepSeek 请求检验 `weak_signed`。自研检验器在第 90 组算出真实误差 399/538，大于公式给出的 21/46，控制器将反例送回模型。第二轮，DeepSeek 依约改查 `block_two_endpoint`。Moonshine 分派给同一检验器，边界取值、分块和搜索范围保持一致。检验器查完有限域内 1,296 组，未见反例。DeepSeek 读到回执后结束。[两轮模型运行记录](MoonshineThermalLab/residual_study/agent_extension/live_trace.json) · [离线复核](MoonshineThermalLab/residual_study/agent_extension/verify_live_trace.py)
-
-## 先试一个四格算例
-
-同一块板、同一组散热条件，四个格子的残差都取 +1 时，最大温度误差等于 5.25；将符号按棋盘交错排列，误差降为 21/88，恰好小了 22 倍。两个例子的最大残差均为 1。用 Python 3.12 和标准库可以精确核对这两组数。
-
-```powershell
+~~~console
 git clone https://github.com/orgyuanbao/MoonshineThermalLab.git thermal-lab
-cd .\thermal-lab\MoonshineThermalLab
-python -B .\residual_study\exact_audit.py
-```
+cd thermal-lab/sharp_factor
+python -B -X utf8 reproduce.py --demo
+~~~
 
-成功时最后一行包含 `"error_ratio": "22"` 和 `"status": "passed"`。检查程序还会验证 17,496 组单元与分块的有理数区间，以及一个把带符号残差直接传入弱散热逆矩阵会低估误差的反例。[检验代码](MoonshineThermalLab/residual_study/exact_audit.py)
+每按一次回车推进一次实验。Windows 也可双击 [课堂演示.cmd](sharp_factor/课堂演示.cmd)。程序读取归档的模型提议，现场用分数重新计算每次的最大误差比，并核对记录。
 
-## 怎样用到实际预测
+| 目的 | 在 `sharp_factor` 目录下运行 |
+| --- | --- |
+| 连续播放五轮检验 | `python -B -X utf8 reproduce.py --demo --auto` |
+| 直接核对调用记录、精确算例和实验汇总 | `python -B -X utf8 reproduce.py` |
+| 重新求解三种网格 | `python -m pip install -r requirements.txt`，再运行 `python -B -X utf8 reproduce.py --full` |
+| 导出含源码、依赖、输入与论文的独立压缩包 | `python -B build_bundle.py ../agent.zip`，目标文件须不存在 |
+| 用新模型会话选择检验 | 参见[在线实验与本地凭据](sharp_factor/README.md)，显式使用 `--live` 才会发起新的模型请求 |
 
-程序把残差按位置分成 4 × 4 块，读取每块的最小值和最大值，调用预计算的响应模板估计整张温度图的误差区间。若上界超过阈值，策略可以重做完整求解并用结果更新降阶模型。在 48 × 48 网格上，旧轨迹的第 11 个预测仅用位置得到的上界是 0.001022，加上正负后是 0.000926；阈值 0.001 刚好位于二者之间，该次实际误差约为 0.00000173。
+## 智能体怎样改变下一次实验
 
-![不同网格的实际回退次数和误差上界收紧幅度](MoonshineThermalLab/thermal/report/figures/residual_comparison.png)
+第一轮，模型提出检验四格方板上“直接采用参考误差”的猜想。程序算出最坏情形需要放大 **5483/3131** 倍。第二轮，模型把这个分数作为候选值，换到九格方板。中心格把比值推到 **299/155**，四格的最优倍数随即失效。[第二轮模型回复](sharp_factor/results/model_io/02-output.json) · [工具回执与等号样本](sharp_factor/results/agent_trace.json)
 
-三个网格各自使用相同的 256 个工况。固定旧预测做配对比较，原方法报警 47 次，分块符号界报警 29 次；独立部署并更新模型时，实际回退从 47 次降为 40 次，各方法的最终输出均达标。双端点界与单端符号界在这些实际预测上数值相同，增加端点模板后总耗时在本机三个网格上均未下降。[五种方法的实现](MoonshineThermalLab/residual_study/bounds.py) · [逐例数据与运行时间](MoonshineThermalLab/residual_study/results/)
+| 组件 | 分工 |
+| --- | --- |
+| [自研研究控制器](MoonshineThermalLab/integration/bound_agent.py)与[模型接口](sharp_factor/research_agent.py) | 管理实验历史、参数校验、调用预算与停止条件，把已核算的结果交给模型。 |
+| GPT-6.3 | 经 Codex CLI 请求 `gpt-6.3-astra`。在给定范围内选择网格、边界取值和候选倍数，五次提议后用第六次回复归纳结果。 |
+| [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) | 提供工具注册和分派机制，由 `ToolManager.dispatch` 把请求交给项目的检验工具。 |
+| [自研有理数检验器](sharp_factor/factor_tool.py) | 对每组边界精确计算矩阵的最大绝对行和，返回最坏比值、位置和取等向量。 |
 
-## 复算全部数据，或让 Moonshine 做新实验
+[早期的两轮 DeepSeek 4.1 Flash 实验](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)检验了两个预设公式，第 90 组给出条纹残差反例。这里的五轮实验进一步追问，参考误差至少要放大多少倍才能保证安全。
 
-在上面进入的子目录，Windows 首次安装需要联网及 64 位 Python 3.12。安装后可离线完成以下数值复算。
+## 数学结果
 
-```powershell
-.\安装环境.cmd
-.\.venv\Scripts\python.exe -B .\residual_study\run_experiment.py --check-against .\residual_study\results
-.\.venv\Scripts\python.exe -B .\residual_study\fresh_stream.py
-.\.venv\Scripts\python.exe -B .\residual_study\moonshine\replay.py
-```
+设 $r$ 为带符号残差，$e=A_\mu^{-1}r$ 为实际边界下的离散误差，$v=A_{\rm w}^{-1}r$ 为四边散热最弱时的参考误差。求对所有允许的边界和所有非零残差都成立的最小系数。
 
-想让智能体继续研究，在已登录本机 Codex CLI 的环境中双击 `启动热仿真研究.cmd`，在主菜单选 **1**，再选研究阶段 **5**。可以补充自己的问题，例如「找一组同样大小、位置不同的残差，说明为什么某个上界会改变」。新一轮的工具回执和实验文件保存在本机。项目使用上游 Moonshine 的证明、反例搜索、审核和归档流程；本地实现题目入口、模型接入、会话恢复和证据保存。前期运行原版 Moonshine 时，经本机 Codex 适配器调用 `gpt-6-astra`，两轮分别进行了 2,592 和 1,968 组精确检查。11 月 21 日的课程论文和 PPT 由 Codex 依据归档材料整理。同一个 LaTeX 报告技能也可生成最终课程论文，把七轮先期记录、两轮残差研究、四格验证与三网格独立实验放入同一篇文章。[项目技能定义](MoonshineThermalLab/project_skills/latex-research-report/SKILL.md) · [自动报告与本轮证据](MoonshineThermalLab/report_example/)。[使用指南](MoonshineThermalLab/README.md) · [数学研究任务](MoonshineThermalLab/thermal/prompts/05_signed_residual.txt) · [上游源码](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615)
+$$
+\|e\|_\infty \leq C_n\|v\|_\infty,\qquad
+C_n=\begin{cases}
+1 & n=1,\\
+5483/3131 & n=2,\\
+(98n+5)/(50n+5) & n\ge 3.
+\end{cases}
+$$
 
-## 论文与课堂演示
+**所有方格网共用的最小安全倍数是 1.96。** 这里采用单位方板上的四邻接有限体积模型，每边有 $n$ 格，四条边的换热系数各自为常数，独立取自 $[0.2,5]$，面系数为 $2h/(2n+h)$，角格累加。结论控制的是与同一网格完整解的差。五轮检验覆盖有限的边界组合，连续区间上的证明用到了离散最大值原理、行和估计和等号构造。[证明与适用条件](sharp_factor/paper/paper.tex) · [独立有理数核验](sharp_factor/verify_math.py)
 
-徐楷沅（2352163）的课程论文给出分块误差界的推导、两轮模型决策与精确回执，以及三个大网格的独立数值实验。主菜单选 **7** 可根据归档证据重新生成论文。[课程论文 PDF](MoonshineThermalLab/course_paper/paper.pdf) · [LaTeX 源码](MoonshineThermalLab/course_paper/paper.tex)
+## 知道实际散热条件后，误报能减少多少？
 
-课堂演示共 18 张幻灯片，主讲 16 张，约 8 分钟。第 7、8 页展示三个自研模块，第 9、10 页依次展示反例和后续检验。第 16、17 页为隐藏的历史操作演示。现场放映时将 PPT、HTML 与四格实验报告 PDF 保存在同一个文件夹，演示按钮即可找到两个本地文件。[课堂汇报 PPT](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [打印逐字稿 PDF](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.pdf) · [可编辑逐字稿 Word](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [离线演示 HTML](MoonshineThermalLab/classroom/Moonshine现场演示.html) · [四格实验示例报告](MoonshineThermalLab/classroom/moonshine-report.pdf) · [早期备讲稿与研究总结](MoonshineThermalLab/classroom/备讲稿与研究总结.pdf)
+在 [256 组新参数](sharp_factor/protocol.json)上分别计算 24 × 24、48 × 48、96 × 96 三种网格。对同一批 768 个固定预测，容差取 0.001，实际超标 5 例。用实际边界给修正量加上下限，误报从 142 次降至 55 次。
 
-论文采用的前期导热求解器、七轮研究记录和冻结输入均可查阅。[原导热实验](MoonshineThermalLab/thermal/home/projects/thermal-rom/workspace/results/04_final_v1/) · [七轮研究记录](MoonshineThermalLab/evidence/iterations.json)
+| 判据 | 固定预测报警 | 误报 | 漏报 | 各自更新模型后的重算次数 |
+| --- | ---: | ---: | ---: | ---: |
+| 原分块双端点界 | 768 | 763 | 0 | 41 |
+| 最优倍数界 | 147 | 142 | 0 | 3 |
+| 边界修正界 | 60 | 55 | 0 | 3 |
+
+最后一列来自另一项实验。每次重算都会更新降阶基，后续预测随之变化。报警减少并不保证总用时缩短，构造参考解和更新模型都需要计算。[固定预测数据](sharp_factor/results/fixed.csv) · [独立更新数据](sharp_factor/results/adaptive.csv) · [分网格汇总](sharp_factor/results/grid_summary.json)
+
+## 项目资料
+
+- **研究**　[论文 PDF](sharp_factor/paper/paper.pdf) · [LaTeX 源码](sharp_factor/paper/paper.tex) · [实验协议](sharp_factor/protocol.json) · [模型输入和回复](sharp_factor/results/model_io/)
+- **汇报**　[可编辑 PPTX](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [演示 PDF](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pdf) · [逐字稿 Word](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [逐字稿 PDF](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.pdf)
+- **工程背景**　[简化模型与题意](MoonshineThermalLab/thermal/problem.md) · [原始求解器、Moonshine 接入和报告技能](MoonshineThermalLab/) · [前期分块误差界](MoonshineThermalLab/course_paper/)
+- **复现**　[自动检查](.github/workflows/tests.yml) · [材料与数据一致性检查](tools/verify_release.py) · [文件校验清单](SHA256SUMS.txt)
+
+本项目由徐楷沅开发，用于同济大学《人工智能与数学》课程。原创程序的许可和材料使用范围见 [LICENSE](LICENSE)，上游 Moonshine 保留其[原始许可](MoonshineThermalLab/source/LICENSE)。

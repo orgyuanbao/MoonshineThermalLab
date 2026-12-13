@@ -1,0 +1,35 @@
+{
+  "corner_rhs": [
+    "88/21",
+    "-46/21",
+    "-46/21",
+    "-4/21"
+  ],
+  "corner_solution": [
+    "5483/3131",
+    "-555/3131",
+    "-555/3131",
+    "-2829/21917"
+  ],
+  "neighbor_factor": "38/9",
+  "stripe_actual": "399/538",
+  "stripe_weak": "21/46",
+  "stripe_factor_bound": "115143/144026",
+  "corner_only_max": "32319/8096",
+  "noncorner_value": "38686977/9625120",
+  "attained_factors": {
+    "1": "1",
+    "2": "5483/3131",
+    "3": "299/155",
+    "4": "397/205",
+    "5": "33/17",
+    "6": "593/305",
+    "7": "691/355"
+  },
+  "archived_old_counts": [
+    90,
+    1296
+  ],
+  "exact_range_tests": 8649,
+  "independent_row_evaluations": 2557
+}

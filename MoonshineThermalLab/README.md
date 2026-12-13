@@ -1,10 +1,12 @@
-# MoonshineThermalLab 使用指南
+# MoonshineThermalLab 工具与早期实验
+
+> 最新研究入口为 [残差上界研究智能体](../sharp_factor/)，对应[最优误差放大系数论文](../sharp_factor/paper/paper.pdf)和[新版课堂汇报](classroom/课堂汇报与论文.pdf)。本目录同时提供新版所需的共享程序和前期实验的独立运行环境。
 
 MoonshineThermalLab 用 [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) 研究二维稳态导热。给定同一块板、两个固定热源和四条边的散热系数，程序可以求出完整温度场，也可以用少数基向量近似。自适应求解器在误差上界超过阈值时回退到完整求解，并用新解更新基底。[题面与边界条件](thermal/problem.md)
 
 ## 研究残差的位置与正负
 
-当前研究从格子内的热量失衡推断温度场的最大误差。先运行 `python -B residual_study/exact_audit.py` 看四格反例，再按[数学实验指南](residual_study/README.md)复算真实预测或独立更新策略。需要继续做新研究时，主菜单选 **1**、研究阶段选 **5**。上游 Moonshine 本次的实际程序与回执见[原生研究记录](residual_study/moonshine/)。
+前期研究从格子内的热量失衡推断温度场的最大误差。先运行 `python -B residual_study/exact_audit.py` 看四格反例，再按[数学实验指南](residual_study/README.md)复算真实预测或独立更新策略。需要继续做新研究时，主菜单选 **1**、研究阶段选 **5**。上游 Moonshine 本次的实际程序与回执见[原生研究记录](residual_study/moonshine/)。
 
 ## 运行自研残差上界研究智能体
 
@@ -78,7 +80,7 @@ LLM_MODEL=
 
 若研究中断、最后一次审核未通过或缺少归档，先核对本轮记录、补齐研究；终端和生成回执会给出原因。归档齐全但缺少可引用推导时，程序也会明确提示。
 
-### 从归档证据生成最终课程论文
+### 从归档证据生成前期分块误差界论文
 
 安装好项目环境后，双击「启动热仿真研究.cmd」，主菜单选 **7**。也可以在本目录运行：
 
@@ -88,7 +90,7 @@ LLM_MODEL=
 
 论文模式通过 Moonshine 的技能接口加载 `latex-research-report`。它读取七轮前期记录、两轮原生推导、已审核的四格算例、三种网格的逐例数据与额外 128 个工况。表格从实验记录计算，正文交代哪些工作由 Moonshine 执行，哪些是项目侧的独立计算。整个出稿过程无需请求模型。
 
-每次默认写入 `thermal/papers/` 下的新目录，保留已有版本。可用 `--output` 指定空目录，用 `--tex-only` 仅保存可编辑的 LaTeX 和证据。生成 PDF 需要 XeLaTeX 和中文排版支持。[阅读整篇论文](course_paper/paper.pdf) · [可独立编译的 TeX](course_paper/paper.tex) · [技能加载记录](course_paper/load_skill_definition.json) · [出稿回执](course_paper/receipt.json)
+每次默认写入 `thermal/papers/` 下的新目录，保留已有版本。可用 `--output` 指定空目录，用 `--tex-only` 仅保存可编辑的 LaTeX 和证据。生成 PDF 需要 XeLaTeX 和中文排版支持。[阅读分块误差界论文](course_paper/paper.pdf) · [可独立编译的 TeX](course_paper/paper.tex) · [技能加载记录](course_paper/load_skill_definition.json) · [出稿回执](course_paper/receipt.json)
 
 ### 卡住或报错时
 
@@ -124,6 +126,6 @@ LLM_MODEL=
 
 ## 论文与演示
 
-徐楷沅（2352163） · EDA 热仿真加速专题。[最终课程论文 PDF](course_paper/paper.pdf) · [LaTeX 源码](course_paper/paper.tex) · [11 月 21 日的课程论文](thermal/report/Moonshine_Thermal_Report.pdf) · [汇报 PPT](classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿 PDF](classroom/Moonshine课堂汇报_逐字稿.pdf) · [逐字稿 Word](classroom/Moonshine课堂汇报_逐字稿.docx) · [早期备讲稿与操作截图](classroom/备讲稿与研究总结.pdf) · [离线交互演示](classroom/Moonshine现场演示.html)
+徐楷沅（2352163） · EDA 热仿真加速专题。[前期分块误差界论文 PDF](course_paper/paper.pdf) · [LaTeX 源码](course_paper/paper.tex) · [11 月 21 日的课程论文](thermal/report/Moonshine_Thermal_Report.pdf) · [汇报 PPT](classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿 PDF](classroom/Moonshine课堂汇报_逐字稿.pdf) · [逐字稿 Word](classroom/Moonshine课堂汇报_逐字稿.docx) · [早期备讲稿与操作截图](classroom/备讲稿与研究总结.pdf) · [离线交互演示](classroom/Moonshine现场演示.html)
 
-在本机演示时，将 [classroom](classroom/) 里的 PPT、HTML 和 `moonshine-report.pdf` 下载到同一文件夹。四格示例可离线打开。讲自研智能体时，可沿着 PPT 中的原始任务、第一轮返回的反例和第二轮的新调用，逐步解释模型怎样选择下一步。
+新版课堂演示在 [sharp_factor](../sharp_factor/) 中运行。双击 **课堂演示.cmd** 可按顺序复算五轮检验。本目录的 HTML 与 moonshine-report.pdf 配套，展示早期的四格研究。

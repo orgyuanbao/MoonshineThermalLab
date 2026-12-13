@@ -1,0 +1,2 @@
+# Recorded experiment inputs and outputs must retain their exact bytes.
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol

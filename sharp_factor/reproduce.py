@@ -1,0 +1,153 @@
+"""Check the course archive, re-run the five registered tool calls, and audit the arithmetic."""
+from __future__ import annotations
+
+import argparse
+import csv
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import subprocess
+import sys
+from resources import resolve_input
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def verify_files():
+    manifest = (HERE/"SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    seen = set()
+    for record in manifest:
+        key, name = record.split("  ", 1)
+        relative = PurePosixPath(name)
+        if name in seen or relative.is_absolute() or ".." in relative.parts or "\\" in name or ":" in name:
+            raise ValueError("Invalid manifest entry")
+        path = resolve_input(name)
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != key:
+            raise ValueError("Missing or changed file: " + name)
+        seen.add(name)
+    if not {"results/agent_trace.json","results/fixed.csv","results/adaptive.csv","research_agent.py",
+            "verify_math.py","grid_study.py","inputs/frozen.npz","factor_tool.py"}.issubset(seen):
+        raise ValueError("Incomplete file list")
+    return len(seen)
+
+
+def run(entry, *, stdlib=True, capture=True):
+    options = ["-S"] if stdlib else []
+    return subprocess.run([sys.executable,*options,"-B","-X","utf8",str(HERE/entry)],cwd=HERE,
+                          encoding="utf-8",stdout=subprocess.PIPE if capture else None,check=True).stdout
+
+
+def verify_tables():
+    protocol = load(HERE/"protocol.json")
+    summary = load(RESULTS/"grid_summary.json")
+    with (RESULTS/"fixed.csv").open(encoding="utf8",newline="") as f:
+        fixed = list(csv.DictReader(f))
+    with (RESULTS/"adaptive.csv").open(encoding="utf8",newline="") as f:
+        adaptive = list(csv.DictReader(f))
+    if (len(fixed),len(adaptive)) != (1536,4608):
+        raise ArithmeticError("Unexpected table lengths")
+    tau = protocol["threshold"]
+    rows = {}
+    for stream in ("original","holdout"):
+        selected = [r for r in fixed if r["stream"]==stream]
+        keys={(str(n),str(i)) for n in protocol["n"] for i in range(protocol[stream]["count"])}
+        if len(selected)!=len(keys) or {(r["n"],r["index"]) for r in selected}!=keys:
+            raise ValueError("Missing or duplicate fixed case")
+        summary_rows = summary["totals"][stream]
+        for method in protocol["independent_update"]:
+            evaluated = [r for r in adaptive if r["stream"]==stream and r["method"]==method]
+            if len(evaluated)!=len(keys) or {(r["n"],r["index"]) for r in evaluated}!=keys:
+                raise ValueError("Missing or duplicate adaptive case")
+            if any((float(r["estimate"])>tau)!=bool(int(r["fallback"])) for r in evaluated):
+                raise ValueError("Recorded decision does not follow its tolerance")
+            alarms=sum(float(r[method])>tau for r in selected)
+            exceeded=sum(float(r["error"])>tau for r in selected)
+            missed=sum(float(r[method])<=tau<float(r["error"]) for r in selected)
+            false_alarms=sum(float(r["error"])<=tau<float(r[method]) for r in selected)
+            fallbacks=sum(int(r["fallback"]) for r in evaluated)
+            results = dict(alarms=alarms,exceedances=exceeded,missed=missed,false_alarms=false_alarms)
+            if (any(summary_rows["fixed"][method][k]!=v for k,v in results.items())
+                or summary_rows["adaptive"][method]["fallbacks"]!=fallbacks
+                or missed or alarms!=false_alarms+exceeded
+                or any(float(r["returned_error"])>tau for r in evaluated)):
+                raise ArithmeticError("Table summary mismatch")
+            rows[stream,method]=(alarms,exceeded,false_alarms,fallbacks)
+    return rows
+
+
+def wait_for_next(stepping):
+    if stepping:
+        try:
+            if input("按回车继续，输入 A 后直接看完。  ").strip().lower()=="a":
+                return False
+        except EOFError:
+            return False
+    return stepping
+
+
+def show_demo(stepping):
+    import research_agent as agent
+    trace = load(RESULTS/"agent_trace.json")
+    manager = agent.make_manager(RESULTS/"offline_home")
+    print("\n人工智能与数学  /  残差上界研究智能体")
+    print("这是一场离线复演。读取已保存的模型提议，现场重算每个分数，不发起网络请求。")
+    print("原始模型请求为",trace["requested_model"],"。四条边依次为左、右、下、上。")
+    print("任务是给最弱散热模型算出的参考误差乘一个安全倍数。倍数过小会低估真实误差。")
+    for step in trace["outcome"]["history"]:
+        stepping=wait_for_next(stepping)
+        print("\n第",step["round"],"轮   模型的检验计划")
+        print(step["reason"],flush=True)
+        a=step["arguments"]
+        print("Moonshine 调用",agent.NAME,"  n =",a["n"],"  候选倍数 =",a["scale"],flush=True)
+        result=agent.dispatch(manager,a)
+        if result!=step["result"]:
+            raise ArithmeticError("Live local calculation disagrees with the recorded tool result")
+        best=Fraction(result["max_ratio_on_grid"])
+        point=result["maximizer"]
+        row,col=divmod(point["target_zero_based"],a["n"])
+        relation = "低估" if best>Fraction(a["scale"]) else "取等" if best==Fraction(a["scale"]) else "保守"
+        print("程序精算",result["total_cases"],"组边界，最大误差比",str(best),f"≈ {float(best):.6f}。本轮{relation}。")
+        print("一组最坏边界为",", ".join(point["boundaries"]),"。目标格从左下角数起，横向第",col+1,"格，纵向第",row+1,"格。")
+    print("\n上面只枚举了有限组散热系数。论文第 4、5 节另行给出连续区间的证明。")
+    print("每边至少三格时，最优倍数为 (98n+5)/(50n+5)。全部方格网共用的最小安全倍数为 1.96。")
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--full",action="store_true",help="also recompute all three grid sizes using NumPy/SciPy")
+    cli.add_argument("--demo",action="store_true",help="show the recorded model choices and re-evaluate them interactively in Chinese")
+    cli.add_argument("--auto",action="store_true",help="run the demo without waiting for Enter")
+    args=cli.parse_args()
+    if args.auto and not args.demo:
+        cli.error("--auto needs --demo")
+    print("已核对",verify_files(),"个文件的 SHA-256 校验值。",flush=True)
+    if args.demo:
+        show_demo(not args.auto)
+    print("正在逐轮核对模型输入、输出和本地工具的计算结果。",flush=True)
+    run("research_agent.py")
+    exact=json.loads(run("verify_math.py"))
+    if exact!=load(RESULTS/"exact_checks.json"):
+        raise ArithmeticError("Independent exact arithmetic did not reproduce the archive")
+    print("五次工具检验已复算。独立核对",exact["independent_row_evaluations"],"行矩阵，完成",exact["exact_range_tests"],"个补充算例。")
+    print("早期两轮记录已复核。第一式在第 90 组失效，分块式通过指定的 1296 组检验。")
+    rows=verify_tables()
+    print("\n另取 256 组四边参数，在三个网格上共得 768 个算例。下表从逐例记录独立汇总。")
+    print("方法             固定预测报警  实际超标  误报   独立更新后重算")
+    for key,zh in (("two_endpoint","原分块双端点界"),("sharp_factor","最优倍数界    "),("boundary_range","边界修正界    ")):
+        print(zh, " ".join(f"{x:8d}" for x in rows["holdout",key]))
+    if args.full:
+        print("\n正在从训练快照与参数复算大网格的完整解、预测、上界及更新轨迹。",flush=True)
+        run("grid_study.py",stdlib=False,capture=False)
+    else:
+        print("\n本次汇总读取了大网格的 CSV。加 --full 可重新求解全部大网格算例。")
+    print("复核通过。全程未请求新的语言模型。")
+
+
+if __name__=="__main__":
+    main()

@@ -1,8 +1,10 @@
 # 变散热边界下离散温度场的残差误差上界
 
-《人工智能与数学》课程论文，徐楷沅（2352163）。给定一张近似温度图，哪些残差信息能帮助我们估计最大误差？论文给出分块误差界的证明，展示自研智能体怎样从一个精确反例决定下一轮检验，再用大网格检查实际回退次数。[阅读论文 PDF](paper.pdf) · [可独立编译的 LaTeX 源码](paper.tex)
+> 这是早期分块误差界研究的归档。新版请阅读[最优误差放大系数论文](../../sharp_factor/paper/paper.pdf)与[配套汇报](../classroom/课堂汇报与论文.pdf)。
 
-开发过程一节从本地有理数求解器写起，说明我们怎样将它注册为 Moonshine 工具、编写研究控制器和模型接口，再用真实回执检验整个流程。论文和课堂汇报的流程图沿用同样的分工标识，读者可以把图上的每一步与两次模型调用对照阅读。[课堂汇报 PPT](../classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿 PDF](../classroom/Moonshine课堂汇报_逐字稿.pdf) · [逐字稿 Word](../classroom/Moonshine课堂汇报_逐字稿.docx) · [研究控制器](../integration/bound_agent.py) · [真实模型决策与工具结果](../residual_study/agent_extension/live_trace.json)
+《人工智能与数学》前期课程论文，徐楷沅（2352163）。给定一张近似温度图，哪些残差信息能帮助我们估计最大误差？论文给出分块误差界的证明，展示自研智能体怎样从一个精确反例决定下一轮检验，再用大网格检查实际回退次数。[阅读论文 PDF](paper.pdf) · [可独立编译的 LaTeX 源码](paper.tex)
+
+开发过程一节从本地有理数求解器写起，说明我们怎样将它注册为 Moonshine 工具、编写研究控制器和模型接口，再用真实回执检验整个流程。论文和课堂汇报的流程图沿用同样的分工标识，读者可以把图上的每一步与两次模型调用对照阅读。[前期汇报 PPT](https://github.com/orgyuanbao/MoonshineThermalLab/blob/6a5d3b5407bb247be366d3b30a0f52eeeebb410f/MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [前期逐字稿 PDF](https://github.com/orgyuanbao/MoonshineThermalLab/blob/6a5d3b5407bb247be366d3b30a0f52eeeebb410f/MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.pdf) · [前期逐字稿 Word](https://github.com/orgyuanbao/MoonshineThermalLab/blob/6a5d3b5407bb247be366d3b30a0f52eeeebb410f/MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [研究控制器](../integration/bound_agent.py) · [真实模型决策与工具结果](../residual_study/agent_extension/live_trace.json)
 
 ## 论文采用哪些研究材料
 

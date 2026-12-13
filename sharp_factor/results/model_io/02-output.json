@@ -1,0 +1,1 @@
+{"content":"将 n=2 时弱边交角第 0 行的最坏比值 5483/3131 作为候选倍数，在 n=3 的端点组合上检验其能否外推，并比较最坏行和符号见证。","tool_calls":[{"name":"check_operator_factor","arguments_json":"{\"n\":3,\"scale\":\"5483/3131\",\"levels\":\"ends\"}"}]}

@@ -1,0 +1,862 @@
+{
+  "protocol_sha256": "674ea4fa143eb9a0896cd56d5f8e57e9499b352760c3952027c2f9d04a065227",
+  "nonspeed_study": true,
+  "grids": {
+    "24": {
+      "factor": "2357/1205",
+      "basis_reproduction_error": 2.220446049250313e-16,
+      "original": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 256,
+            "false_alarms": 250,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.002492797212072367,
+            "median_bound_over_error": 97.18609884877361,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 11,
+            "false_alarms": 5,
+            "missed": 0,
+            "underestimates_beyond_slack": 9,
+            "min_margin": -1.7593565170549025e-05,
+            "median_bound_over_error": 1.3433385942177565,
+            "max_accepted_error": 0.0008659865046992538
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 49,
+            "false_alarms": 43,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.877952254592712e-05,
+            "median_bound_over_error": 2.627592586366184,
+            "max_accepted_error": 0.00044756243773490245
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 24,
+            "false_alarms": 18,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.154700018149996e-05,
+            "median_bound_over_error": 1.9753213207773805,
+            "max_accepted_error": 0.0006312958047946932
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 24,
+            "false_alarms": 18,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.154700018149996e-05,
+            "median_bound_over_error": 1.9753213207773805,
+            "max_accepted_error": 0.0006312958047946932
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 12,
+            "false_alarms": 12,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.8734752743423766e-05,
+            "median_bound_over_error": 275.8506933683286,
+            "max_accepted_error": 5.93568900379704e-06,
+            "fallbacks": 12,
+            "final_rank": 20,
+            "max_returned_error": 5.93568900379704e-06,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.1656834628214125e-05,
+            "median_bound_over_error": 2.2538656274556113,
+            "max_accepted_error": 0.00038436310666826665,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.00038436310666826665,
+            "auxiliary_rhs": 37
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 2,
+            "false_alarms": 2,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 9.330548022999946e-06,
+            "median_bound_over_error": 2.0378995992903928,
+            "max_accepted_error": 0.0005548069629049135,
+            "fallbacks": 2,
+            "final_rank": 10,
+            "max_returned_error": 0.0005548069629049135,
+            "auxiliary_rhs": 41
+          }
+        },
+        "weak_expansion_max_error": 1.225948054010828e-15
+      },
+      "holdout": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 1,
+            "alarms": 256,
+            "false_alarms": 255,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.002276185626388479,
+            "median_bound_over_error": 94.1689298930909,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 1,
+            "alarms": 7,
+            "false_alarms": 6,
+            "missed": 0,
+            "underestimates_beyond_slack": 10,
+            "min_margin": -2.7899955363454645e-05,
+            "median_bound_over_error": 1.2914484231675578,
+            "max_accepted_error": 0.0007932413058304166
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 1,
+            "alarms": 39,
+            "false_alarms": 38,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.677266437212053e-05,
+            "median_bound_over_error": 2.526094550544343,
+            "max_accepted_error": 0.0004288173660861455
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 1,
+            "alarms": 15,
+            "false_alarms": 14,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 9.898279152182461e-06,
+            "median_bound_over_error": 1.9030659194465138,
+            "max_accepted_error": 0.0007416307052172666
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 1,
+            "alarms": 15,
+            "false_alarms": 14,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 9.898279152182461e-06,
+            "median_bound_over_error": 1.9030659194465138,
+            "max_accepted_error": 0.0007416307052172666
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 12,
+            "false_alarms": 12,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.3273385983385167e-05,
+            "median_bound_over_error": 281.6756848993697,
+            "max_accepted_error": 5.145236450437157e-06,
+            "fallbacks": 12,
+            "final_rank": 20,
+            "max_returned_error": 5.145236450437157e-06,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.344437930711653e-05,
+            "median_bound_over_error": 2.2606560307959263,
+            "max_accepted_error": 0.0003162014355133566,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.0003162014355133566,
+            "auxiliary_rhs": 37
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 9.716757631276882e-06,
+            "median_bound_over_error": 2.059160547167159,
+            "max_accepted_error": 0.0007416307052172666,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.0007416307052172666,
+            "auxiliary_rhs": 37
+          }
+        },
+        "weak_expansion_max_error": 1.228509481643325e-15
+      }
+    },
+    "48": {
+      "factor": "4709/2405",
+      "basis_reproduction_error": 1.8041124150158794e-16,
+      "original": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 256,
+            "false_alarms": 250,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.005316951856394114,
+            "median_bound_over_error": 181.8210116993536,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 15,
+            "false_alarms": 9,
+            "missed": 0,
+            "underestimates_beyond_slack": 8,
+            "min_margin": -1.3857767802383345e-05,
+            "median_bound_over_error": 1.3510522919657544,
+            "max_accepted_error": 0.0008781602748181849
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 61,
+            "false_alarms": 55,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 3.171141421312684e-05,
+            "median_bound_over_error": 2.6453660053499948,
+            "max_accepted_error": 0.000415060907032562
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 33,
+            "false_alarms": 27,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.3826185208560496e-05,
+            "median_bound_over_error": 1.9806788540490294,
+            "max_accepted_error": 0.0007098298879655157
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 6,
+            "alarms": 33,
+            "false_alarms": 27,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.3826185208560496e-05,
+            "median_bound_over_error": 1.9806788540490294,
+            "max_accepted_error": 0.0007098298879655157
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 14,
+            "false_alarms": 14,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 7.021015934896333e-06,
+            "median_bound_over_error": 681.8493269178371,
+            "max_accepted_error": 2.047712399932261e-06,
+            "fallbacks": 14,
+            "final_rank": 22,
+            "max_returned_error": 2.047712399932261e-06,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 2,
+            "false_alarms": 2,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.2930117214492507e-05,
+            "median_bound_over_error": 2.2165087477397423,
+            "max_accepted_error": 0.00033756877159874486,
+            "fallbacks": 2,
+            "final_rank": 10,
+            "max_returned_error": 0.00033756877159874486,
+            "auxiliary_rhs": 41
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 2,
+            "false_alarms": 2,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.113415950978371e-05,
+            "median_bound_over_error": 2.0293010864467425,
+            "max_accepted_error": 0.0006247525381717217,
+            "fallbacks": 2,
+            "final_rank": 10,
+            "max_returned_error": 0.0006247525381717217,
+            "auxiliary_rhs": 41
+          }
+        },
+        "weak_expansion_max_error": 9.895635201019604e-15
+      },
+      "holdout": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 256,
+            "false_alarms": 254,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.004759968912269612,
+            "median_bound_over_error": 174.2215054027442,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 12,
+            "false_alarms": 10,
+            "missed": 0,
+            "underestimates_beyond_slack": 8,
+            "min_margin": -3.50798197696579e-05,
+            "median_bound_over_error": 1.2936867362023583,
+            "max_accepted_error": 0.0008532077558794787
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 53,
+            "false_alarms": 51,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.040199103163801e-05,
+            "median_bound_over_error": 2.5330440086390458,
+            "max_accepted_error": 0.0004029758292205393
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 22,
+            "false_alarms": 20,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.1251592956350732e-05,
+            "median_bound_over_error": 1.8994308600042247,
+            "max_accepted_error": 0.0006817055533831495
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 22,
+            "false_alarms": 20,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.1251592956350732e-05,
+            "median_bound_over_error": 1.8994308600042247,
+            "max_accepted_error": 0.0006817055533831495
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 14,
+            "false_alarms": 14,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 5.016618161504755e-06,
+            "median_bound_over_error": 513.9341741625656,
+            "max_accepted_error": 1.8576897911938561e-06,
+            "fallbacks": 14,
+            "final_rank": 22,
+            "max_returned_error": 1.8576897911938561e-06,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.4982948275109335e-05,
+            "median_bound_over_error": 2.280938178725508,
+            "max_accepted_error": 0.0003448254679533913,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.0003448254679533913,
+            "auxiliary_rhs": 37
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.0125551429775975e-05,
+            "median_bound_over_error": 2.099673249138566,
+            "max_accepted_error": 0.0003448254679533913,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.0003448254679533913,
+            "auxiliary_rhs": 37
+          }
+        },
+        "weak_expansion_max_error": 9.548243272428092e-15
+      }
+    },
+    "96": {
+      "factor": "9413/4805",
+      "basis_reproduction_error": 5.898059818321144e-17,
+      "original": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 7,
+            "alarms": 256,
+            "false_alarms": 249,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.011087570162845764,
+            "median_bound_over_error": 351.9282138860455,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 7,
+            "alarms": 18,
+            "false_alarms": 11,
+            "missed": 0,
+            "underestimates_beyond_slack": 6,
+            "min_margin": -1.525873929989071e-05,
+            "median_bound_over_error": 1.3575045014302183,
+            "max_accepted_error": 0.000752577144152819
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 7,
+            "alarms": 67,
+            "false_alarms": 60,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 3.466516715991763e-05,
+            "median_bound_over_error": 2.6593527308975324,
+            "max_accepted_error": 0.0004415426158728003
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 7,
+            "alarms": 36,
+            "false_alarms": 29,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.5121007831192663e-05,
+            "median_bound_over_error": 1.9756133617718596,
+            "max_accepted_error": 0.0006742664276952193
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 7,
+            "alarms": 36,
+            "false_alarms": 29,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.5121007831192663e-05,
+            "median_bound_over_error": 1.9756133617718596,
+            "max_accepted_error": 0.0006742664276952193
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 14,
+            "false_alarms": 14,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.219575559272809e-05,
+            "median_bound_over_error": 1289.2881491920282,
+            "max_accepted_error": 7.878293747445864e-07,
+            "fallbacks": 14,
+            "final_rank": 22,
+            "max_returned_error": 7.878293747445864e-07,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 2,
+            "false_alarms": 2,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.3653723298910487e-05,
+            "median_bound_over_error": 2.2351429722254768,
+            "max_accepted_error": 0.0003632896694070204,
+            "fallbacks": 2,
+            "final_rank": 10,
+            "max_returned_error": 0.0003632896694070204,
+            "auxiliary_rhs": 41
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 2,
+            "false_alarms": 2,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.2076215023036964e-05,
+            "median_bound_over_error": 2.036234750998885,
+            "max_accepted_error": 0.0006628730189980059,
+            "fallbacks": 2,
+            "final_rank": 10,
+            "max_returned_error": 0.0006628730189980059,
+            "auxiliary_rhs": 41
+          }
+        },
+        "weak_expansion_max_error": 2.5760616513201273e-14
+      },
+      "holdout": {
+        "fixed": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 256,
+            "false_alarms": 254,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 0.009817916354958827,
+            "median_bound_over_error": 336.08625747375766,
+            "max_accepted_error": 0.0
+          },
+          "weak_unscaled": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 13,
+            "false_alarms": 11,
+            "missed": 0,
+            "underestimates_beyond_slack": 8,
+            "min_margin": -3.77442167664643e-05,
+            "median_bound_over_error": 1.2954404769986332,
+            "max_accepted_error": 0.0008866713518766584
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 55,
+            "false_alarms": 53,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 2.2204856586278308e-05,
+            "median_bound_over_error": 2.537769242453306,
+            "max_accepted_error": 0.00042866842872178734
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 23,
+            "false_alarms": 21,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.2819047337764338e-05,
+            "median_bound_over_error": 1.8997506980189787,
+            "max_accepted_error": 0.0007247889792669632
+          },
+          "joint": {
+            "cases": 256,
+            "exceedances": 2,
+            "alarms": 23,
+            "false_alarms": 21,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.2819047337764338e-05,
+            "median_bound_over_error": 1.8997506980189787,
+            "max_accepted_error": 0.0007247889792669632
+          }
+        },
+        "adaptive": {
+          "two_endpoint": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 15,
+            "false_alarms": 15,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 5.532438728710708e-06,
+            "median_bound_over_error": 1208.1257028933792,
+            "max_accepted_error": 8.411709585681715e-07,
+            "fallbacks": 15,
+            "final_rank": 23,
+            "max_returned_error": 8.411709585681715e-07,
+            "auxiliary_rhs": 32
+          },
+          "sharp_factor": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.5571923248584423e-05,
+            "median_bound_over_error": 2.3049510950619556,
+            "max_accepted_error": 0.00035847693524909685,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.00035847693524909685,
+            "auxiliary_rhs": 37
+          },
+          "boundary_range": {
+            "cases": 256,
+            "exceedances": 0,
+            "alarms": 1,
+            "false_alarms": 1,
+            "missed": 0,
+            "underestimates_beyond_slack": 0,
+            "min_margin": 1.054988096321695e-05,
+            "median_bound_over_error": 2.103466622996631,
+            "max_accepted_error": 0.00035847693524909685,
+            "fallbacks": 1,
+            "final_rank": 9,
+            "max_returned_error": 0.00035847693524909685,
+            "auxiliary_rhs": 37
+          }
+        },
+        "weak_expansion_max_error": 1.9373100400375126e-14
+      }
+    }
+  },
+  "totals": {
+    "original": {
+      "fixed": {
+        "two_endpoint": {
+          "cases": 768,
+          "exceedances": 19,
+          "alarms": 768,
+          "false_alarms": 749,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 0.002492797212072367,
+          "median_bound_over_error": 181.8210116993536,
+          "max_accepted_error": 0.0
+        },
+        "weak_unscaled": {
+          "cases": 768,
+          "exceedances": 19,
+          "alarms": 44,
+          "false_alarms": 25,
+          "missed": 0,
+          "underestimates_beyond_slack": 23,
+          "min_margin": -1.7593565170549025e-05,
+          "median_bound_over_error": 1.3504798005123242,
+          "max_accepted_error": 0.0008781602748181849
+        },
+        "sharp_factor": {
+          "cases": 768,
+          "exceedances": 19,
+          "alarms": 177,
+          "false_alarms": 158,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 2.877952254592712e-05,
+          "median_bound_over_error": 2.6437526757496044,
+          "max_accepted_error": 0.00044756243773490245
+        },
+        "boundary_range": {
+          "cases": 768,
+          "exceedances": 19,
+          "alarms": 93,
+          "false_alarms": 74,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 2.154700018149996e-05,
+          "median_bound_over_error": 1.9771870379225893,
+          "max_accepted_error": 0.0007098298879655157
+        },
+        "joint": {
+          "cases": 768,
+          "exceedances": 19,
+          "alarms": 93,
+          "false_alarms": 74,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 2.154700018149996e-05,
+          "median_bound_over_error": 1.9771870379225893,
+          "max_accepted_error": 0.0007098298879655157
+        }
+      },
+      "adaptive": {
+        "two_endpoint": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 40,
+          "false_alarms": 40,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 7.021015934896333e-06,
+          "median_bound_over_error": 673.4062814073704,
+          "max_accepted_error": 5.93568900379704e-06,
+          "fallbacks": 40,
+          "max_returned_error": 5.93568900379704e-06
+        },
+        "sharp_factor": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 5,
+          "false_alarms": 5,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 1.1656834628214125e-05,
+          "median_bound_over_error": 2.2307944888041558,
+          "max_accepted_error": 0.00038436310666826665,
+          "fallbacks": 5,
+          "max_returned_error": 0.00038436310666826665
+        },
+        "boundary_range": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 6,
+          "false_alarms": 6,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 9.330548022999946e-06,
+          "median_bound_over_error": 2.035511407147742,
+          "max_accepted_error": 0.0006628730189980059,
+          "fallbacks": 6,
+          "max_returned_error": 0.0006628730189980059
+        }
+      }
+    },
+    "holdout": {
+      "fixed": {
+        "two_endpoint": {
+          "cases": 768,
+          "exceedances": 5,
+          "alarms": 768,
+          "false_alarms": 763,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 0.002276185626388479,
+          "median_bound_over_error": 174.2215054027442,
+          "max_accepted_error": 0.0
+        },
+        "weak_unscaled": {
+          "cases": 768,
+          "exceedances": 5,
+          "alarms": 32,
+          "false_alarms": 27,
+          "missed": 0,
+          "underestimates_beyond_slack": 26,
+          "min_margin": -3.77442167664643e-05,
+          "median_bound_over_error": 1.2940235296483884,
+          "max_accepted_error": 0.0008866713518766584
+        },
+        "sharp_factor": {
+          "cases": 768,
+          "exceedances": 5,
+          "alarms": 147,
+          "false_alarms": 142,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 1.677266437212053e-05,
+          "median_bound_over_error": 2.533528530304028,
+          "max_accepted_error": 0.0004288173660861455
+        },
+        "boundary_range": {
+          "cases": 768,
+          "exceedances": 5,
+          "alarms": 60,
+          "false_alarms": 55,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 9.898279152182461e-06,
+          "median_bound_over_error": 1.9008847386607997,
+          "max_accepted_error": 0.0007416307052172666
+        },
+        "joint": {
+          "cases": 768,
+          "exceedances": 5,
+          "alarms": 60,
+          "false_alarms": 55,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 9.898279152182461e-06,
+          "median_bound_over_error": 1.9008847386607997,
+          "max_accepted_error": 0.0007416307052172666
+        }
+      },
+      "adaptive": {
+        "two_endpoint": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 41,
+          "false_alarms": 41,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 5.016618161504755e-06,
+          "median_bound_over_error": 512.6413506827932,
+          "max_accepted_error": 5.145236450437157e-06,
+          "fallbacks": 41,
+          "max_returned_error": 5.145236450437157e-06
+        },
+        "sharp_factor": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 3,
+          "false_alarms": 3,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 1.344437930711653e-05,
+          "median_bound_over_error": 2.2782705168256703,
+          "max_accepted_error": 0.00035847693524909685,
+          "fallbacks": 3,
+          "max_returned_error": 0.00035847693524909685
+        },
+        "boundary_range": {
+          "cases": 768,
+          "exceedances": 0,
+          "alarms": 3,
+          "false_alarms": 3,
+          "missed": 0,
+          "underestimates_beyond_slack": 0,
+          "min_margin": 9.716757631276882e-06,
+          "median_bound_over_error": 2.0915583107423235,
+          "max_accepted_error": 0.0007416307052172666,
+          "fallbacks": 3,
+          "max_returned_error": 0.0007416307052172666
+        }
+      }
+    }
+  }
+}

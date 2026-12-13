@@ -1,0 +1,1 @@
+{"content":"鉴于 n=2 加入中间档后最坏比值不变，且 n=4 仍由全强边界的内点行达到最大值，最后在 n=3 补齐三档枚举，检验倍数 299/155 及其中心行见证是否保持最优。","tool_calls":[{"name":"check_operator_factor","arguments_json":"{\"n\":3,\"scale\":\"299/155\",\"levels\":\"three\"}"}]}

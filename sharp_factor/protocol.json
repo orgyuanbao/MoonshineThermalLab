@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "research_question": "What is the smallest multiplier of ||A_w^{-1} r||_infinity valid for every signed residual and four independent constant-on-each-side Robin parameters? Can a boundary range reduce conservative decisions?",
+  "n": [
+    24,
+    48,
+    96
+  ],
+  "rank": 8,
+  "threshold": 0.001,
+  "original": {
+    "seed": 20261027,
+    "count": 256,
+    "role": "paired historical comparison, inputs seen previously"
+  },
+  "holdout": {
+    "seed": 20261213,
+    "count": 256,
+    "role": "new parameter stream, previously unused; same 256 tuples evaluated on each of the three grids"
+  },
+  "sampler": "exp(default_rng(seed).uniform(log(0.2),log(5),size=(256,4)))",
+  "reference": "sparse full solve on the same discrete grid; field infinity error",
+  "paired": [
+    "two_endpoint",
+    "weak_unscaled",
+    "sharp_factor",
+    "boundary_range",
+    "joint"
+  ],
+  "independent_update": [
+    "two_endpoint",
+    "sharp_factor",
+    "boundary_range"
+  ],
+  "training": "frozen 24-training-snapshot POD basis of dimension 8, re-checked by subspace projection",
+  "decision": "fallback exactly when the computed estimate exceeds 0.001; no reference data passed to the decision; reference evaluation is a separate diagnostic",
+  "guard": "1e-9 absolute tolerance used only for double-precision diagnostic assertions, never for the acceptance decision",
+  "timing": "No speed claim. Count decisions separately from factorization and response updates, return no machine-dependent timing as a mathematical result."
+}

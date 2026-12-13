@@ -1,0 +1,17 @@
+{
+  "original_project": "orgyuanbao/MoonshineThermalLab",
+  "commit": "6a5d3b5407bb247be366d3b30a0f52eeeebb410f",
+  "pinned_moonshine": "bb0e4aa025fdcc5297fff1025ab4876f120ed615",
+  "files": {
+    "workspace/results/04_final_v1/n24/repeat01/worst_fields_and_bases.npz": "7aa66ce90f300348563d0e73bda9fb47d30901b251fc212c7556de9fc8b42fd3",
+    "workspace/results/04_final_v1/n48/repeat01/worst_fields_and_bases.npz": "f509d60d7e0716cd404266de9559b6e16c9cc2db98743bc5b0f58313684db599",
+    "workspace/results/04_final_v1/n96/repeat01/worst_fields_and_bases.npz": "2e7dff5346c04a282e005c6bba17dc05a8d8425bc4eed20ff6f0472b3d790bd9",
+    "test_parameters.npy": "102f4acfdbbec238507f679b0b5d47554e291617cd1f7865f207cbed3bf44eeb",
+    "training_basis.npz": "0e76f99058f4d9f0c93bfe0abb089bc6ecd1c8302c738f32652e681890fe90d2"
+  },
+  "sources": {
+    "stage4_kernels_v1.py": "7369b7c457af81389f296dabcde98168c9ce8bf07dd0da7e6578a58fae8c4712",
+    "thermal_solver.py": "67f3b1bd3adfd34b28c6c449a782438be2e1104a444c08c46e8fb66589b63ab6"
+  },
+  "bundle_sha256": "470866c0d0026cdd3f710c88bf4bb68c384949cdd99eff94ad1bb14404645ca3"
+}

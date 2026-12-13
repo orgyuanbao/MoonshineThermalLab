@@ -1,0 +1,813 @@
+{
+  "mode": "live_codex_policy",
+  "requested_model": "gpt-6.3-astra",
+  "moonshine_commit": "bb0e4aa025fdcc5297fff1025ab4876f120ed615",
+  "dispatcher": "moonshine.tools.manager.ToolManager.dispatch",
+  "controller": "integration.bound_agent.run_agent",
+  "tool": "check_operator_factor",
+  "system_prompt": "你是自研残差上界研究智能体的模型决策模块。每轮只提议调用一次已注册的精确检验工具，或在证据足够时零次调用并结束。工具由外部 Moonshine 调度。每次 content 用中文写一句实验目的或最终可核实的数学小结。禁止虚构结果。初次不要复述任务。",
+  "goal": "研究方板四邻接网格上 ||A(h)^(-1) r||∞ ≤ C_n ||A_w^(-1)r||∞ 的最小安全系数。\nA=K+diag(d)，K 是 n×n 网格的图拉普拉斯，每条边共用一个 h∈[1/5,5]，每个接触面贡献 β=2h/(2n+h)，角点累加。w 为四边全弱。已知 n=2 时直接取 C=1 会失败。\n请用工具检验 n=2、3 和 4；根据每次返回的最坏行及见证选择下一组参数与倍数，至少有一次尝试加入中间散热档。用 3 至 5 次调用判断从小网格外推是否可靠。最后简要提出连续参数下的猜想、可检验的证明思路及枚举的限制。",
+  "calls": [
+    {
+      "call_number": 1,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 17906,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 83,
+        "reasoning_output_tokens": 0
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:38:39.863222+00:00",
+      "elapsed_seconds": 10.219,
+      "parsed_result": {
+        "content": "先在 n=2 的端点组合上检验倍数 1，确定最坏边界配置、最坏行及符号见证，为下一轮选取倍数。",
+        "tool_calls": [
+          {
+            "name": "check_operator_factor",
+            "arguments": {
+              "n": 2,
+              "scale": "1",
+              "levels": "ends"
+            },
+            "call_id": "moonshine-28e6fd3b52ab43e18b2b117edd28900d"
+          }
+        ]
+      },
+      "output.json_sha256": "48a0e7301466a197ceab5b023fa51c4ca194e08a7efc0f2f3d299e0c15b7d572",
+      "prompt.json_sha256": "6a955f549d08b19a118f370d1837a51408df852dc3cbd99c0d07e3f247f5df86",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    },
+    {
+      "call_number": 2,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 18415,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 121,
+        "reasoning_output_tokens": 15
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:38:50.104827+00:00",
+      "elapsed_seconds": 11.969,
+      "parsed_result": {
+        "content": "将 n=2 时弱边交角第 0 行的最坏比值 5483/3131 作为候选倍数，在 n=3 的端点组合上检验其能否外推，并比较最坏行和符号见证。",
+        "tool_calls": [
+          {
+            "name": "check_operator_factor",
+            "arguments": {
+              "n": 3,
+              "scale": "5483/3131",
+              "levels": "ends"
+            },
+            "call_id": "moonshine-1e95f96d54f949e8822873899c3be5ea"
+          }
+        ]
+      },
+      "output.json_sha256": "2e5533e6de14fa90692739747d942fa9a217876d1a9590069db4bd14bbc53a34",
+      "prompt.json_sha256": "6a349490408f7972943d4d876b1798460477f3b57ef1c059af7d5965cc027475",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    },
+    {
+      "call_number": 3,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 19032,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 117,
+        "reasoning_output_tokens": 0
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:39:02.101742+00:00",
+      "elapsed_seconds": 12.359,
+      "parsed_result": {
+        "content": "鉴于 n=3 的最坏见证已转为四边全强、中心第 4 行取正而其余取负，本轮在 n=4 加入中间散热档 h=1，检验倍数 299/155 能否继续外推，并观察最坏行及边界配置的变化。",
+        "tool_calls": [
+          {
+            "name": "check_operator_factor",
+            "arguments": {
+              "n": 4,
+              "scale": "299/155",
+              "levels": "three"
+            },
+            "call_id": "moonshine-0864b436ddaf44728d0e782b09681197"
+          }
+        ]
+      },
+      "output.json_sha256": "95560cbbf42ffa1a246ddc975db2ad1f74b5fec4c90a32919f519ad512acf8bd",
+      "prompt.json_sha256": "3db9117eb54b3cfa11b83959b8200486a71fa3113c4f15aea04ee1f3ee4323f9",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    },
+    {
+      "call_number": 4,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 19884,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 162,
+        "reasoning_output_tokens": 46
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:39:15.046383+00:00",
+      "elapsed_seconds": 13.657,
+      "parsed_result": {
+        "content": "鉴于 n=3、4 的最坏见证均为四边全强且仅内点取正，回到没有内点的 n=2，加入中间散热档 h=1，检验原角点见证对应的倍数 5483/3131 是否仍然安全。",
+        "tool_calls": [
+          {
+            "name": "check_operator_factor",
+            "arguments": {
+              "n": 2,
+              "scale": "5483/3131",
+              "levels": "three"
+            },
+            "call_id": "moonshine-98729e7c2ad64c68807b4f319a8c4c32"
+          }
+        ]
+      },
+      "output.json_sha256": "4f133b8e7682c9ded9e7b22d6bc1ffbe09bc7d0d9696dca6ce1500e7b4c91b95",
+      "prompt.json_sha256": "3f4c793280cd1e32be0d503a214fd49e699f7310922b2ef49ef577b8458190db",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    },
+    {
+      "call_number": 5,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 20270,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 203,
+        "reasoning_output_tokens": 86
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:39:28.720724+00:00",
+      "elapsed_seconds": 14.531,
+      "parsed_result": {
+        "content": "鉴于 n=2 加入中间档后最坏比值不变，且 n=4 仍由全强边界的内点行达到最大值，最后在 n=3 补齐三档枚举，检验倍数 299/155 及其中心行见证是否保持最优。",
+        "tool_calls": [
+          {
+            "name": "check_operator_factor",
+            "arguments": {
+              "n": 3,
+              "scale": "299/155",
+              "levels": "three"
+            },
+            "call_id": "moonshine-1239363d19c640aab25f6165df2ea628"
+          }
+        ]
+      },
+      "output.json_sha256": "cbd5f56287b1c3d9f4d3e69d774e81760b9381e59f12cdbf5a7dfd214591354a",
+      "prompt.json_sha256": "5c0a5ceb8b9a8c88d8b7f80e4c390ba0dbc454b7c5b08afa365eb8b8fa8e90fa",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    },
+    {
+      "call_number": 6,
+      "model": "gpt-6.3-astra",
+      "status": "accepted",
+      "native_tool_audit": "passed",
+      "transport": "official-codex-cli",
+      "usage": {
+        "input_tokens": 20450,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 418,
+        "reasoning_output_tokens": 131
+      },
+      "adapter_sha256": "3d5f0f345adc03053fe407153760d6f10acceedbbac0b63bfccf9fa4ff16e9f1",
+      "created_at": "2026-12-13T10:39:43.378227+00:00",
+      "elapsed_seconds": 24.328,
+      "parsed_result": {
+        "content": "5 次精确检验表明，三档散热参数下 n=2、3、4 的最优倍数依次为 5483/3131、299/155、397/205，最坏见证由两弱边交角第 0 行转为四边全强的内点第 4、5 行，均仅目标分量取正，其余取负，前两次跨网格外推均失败；连续参数下猜想 n=2 保持上述值，而 n≥3 可证明 C_n=2−β(1/5)/β(5)=2−(2n+5)/(5(10n+1))，因为令 Δ=A−A_w，则 A⁻¹A_w=I−A⁻¹Δ，利用逆矩阵非负性及 A_w1≥[β(1/5)/β(5)]A1 可得该上界，且四边全强时任一内点行达到等号；n=2 可进一步利用格林函数的离散最大值原理比较角点行随各边参数的变化，有限枚举虽覆盖全部实残差，却不能单独排除连续参数内部出现更大比值。",
+        "tool_calls": []
+      },
+      "output.json_sha256": "a78931a8dcf6acbf13af86866ffae4e41779de8c53506547f021713e6e2fcf5e",
+      "prompt.json_sha256": "efac833d5fbce54c36ef77a0ac4e35cb217aadf1503e71ffc8107e734e050d23",
+      "transport_notices": [
+        "Configured service tier `ultrafast` is not advertised as supported for model `gpt-6.3-astra` and will be omitted from requests."
+      ]
+    }
+  ],
+  "outcome": {
+    "goal": "研究方板四邻接网格上 ||A(h)^(-1) r||∞ ≤ C_n ||A_w^(-1)r||∞ 的最小安全系数。\nA=K+diag(d)，K 是 n×n 网格的图拉普拉斯，每条边共用一个 h∈[1/5,5]，每个接触面贡献 β=2h/(2n+h)，角点累加。w 为四边全弱。已知 n=2 时直接取 C=1 会失败。\n请用工具检验 n=2、3 和 4；根据每次返回的最坏行及见证选择下一组参数与倍数，至少有一次尝试加入中间散热档。用 3 至 5 次调用判断从小网格外推是否可靠。最后简要提出连续参数下的猜想、可检验的证明思路及枚举的限制。",
+    "history": [
+      {
+        "round": 1,
+        "arguments": {
+          "n": 2,
+          "scale": "1",
+          "levels": "ends"
+        },
+        "result": {
+          "candidate": "weak_solution_factor",
+          "grid": [
+            2,
+            2
+          ],
+          "partition": "all_cells",
+          "residual_values": null,
+          "input_scope": "all real residual vectors by the induced infinity norm",
+          "scale": "1",
+          "arithmetic": "fractions.Fraction",
+          "boundary_order": [
+            "left",
+            "right",
+            "bottom",
+            "top"
+          ],
+          "boundary_levels": [
+            "1/5",
+            "5"
+          ],
+          "checked_cases": 16,
+          "total_cases": 16,
+          "operator_rows": 64,
+          "status": "counterexample",
+          "max_ratio_on_grid": "5483/3131",
+          "maximizer": {
+            "boundaries": [
+              "1/5",
+              "5",
+              "1/5",
+              "5"
+            ],
+            "target_zero_based": 0,
+            "weak_solution": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "88/21",
+              "-46/21",
+              "-46/21",
+              "-4/21"
+            ],
+            "error": [
+              "5483/3131",
+              "-555/3131",
+              "-555/3131",
+              "-2829/21917"
+            ],
+            "true_error_inf": "5483/3131"
+          },
+          "witness": {
+            "boundaries": [
+              "1/5",
+              "5",
+              "1/5",
+              "5"
+            ],
+            "target_zero_based": 0,
+            "weak_solution": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "88/21",
+              "-46/21",
+              "-46/21",
+              "-4/21"
+            ],
+            "error": [
+              "5483/3131",
+              "-555/3131",
+              "-555/3131",
+              "-2829/21917"
+            ],
+            "true_error_inf": "5483/3131",
+            "candidate_bound": "1",
+            "violation_margin": "2352/3131"
+          }
+        },
+        "reason": "先在 n=2 的端点组合上检验倍数 1，确定最坏边界配置、最坏行及符号见证，为下一轮选取倍数。"
+      },
+      {
+        "round": 2,
+        "arguments": {
+          "n": 3,
+          "scale": "5483/3131",
+          "levels": "ends"
+        },
+        "result": {
+          "candidate": "weak_solution_factor",
+          "grid": [
+            3,
+            3
+          ],
+          "partition": "all_cells",
+          "residual_values": null,
+          "input_scope": "all real residual vectors by the induced infinity norm",
+          "scale": "5483/3131",
+          "arithmetic": "fractions.Fraction",
+          "boundary_order": [
+            "left",
+            "right",
+            "bottom",
+            "top"
+          ],
+          "boundary_levels": [
+            "1/5",
+            "5"
+          ],
+          "checked_cases": 16,
+          "total_cases": 16,
+          "operator_rows": 144,
+          "status": "counterexample",
+          "max_ratio_on_grid": "299/155",
+          "maximizer": {
+            "boundaries": [
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            "target_zero_based": 4,
+            "weak_solution": [
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "-4/31",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "8",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "-4/31"
+            ],
+            "error": [
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "299/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155"
+            ],
+            "true_error_inf": "299/155"
+          },
+          "witness": {
+            "boundaries": [
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            "target_zero_based": 4,
+            "weak_solution": [
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "-4/31",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "8",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "-4/31"
+            ],
+            "error": [
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "299/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155"
+            ],
+            "true_error_inf": "299/155",
+            "candidate_bound": "5483/3131",
+            "violation_margin": "2784/15655"
+          }
+        },
+        "reason": "将 n=2 时弱边交角第 0 行的最坏比值 5483/3131 作为候选倍数，在 n=3 的端点组合上检验其能否外推，并比较最坏行和符号见证。"
+      },
+      {
+        "round": 3,
+        "arguments": {
+          "n": 4,
+          "scale": "299/155",
+          "levels": "three"
+        },
+        "result": {
+          "candidate": "weak_solution_factor",
+          "grid": [
+            4,
+            4
+          ],
+          "partition": "all_cells",
+          "residual_values": null,
+          "input_scope": "all real residual vectors by the induced infinity norm",
+          "scale": "299/155",
+          "arithmetic": "fractions.Fraction",
+          "boundary_order": [
+            "left",
+            "right",
+            "bottom",
+            "top"
+          ],
+          "boundary_levels": [
+            "1/5",
+            "1",
+            "5"
+          ],
+          "checked_cases": 81,
+          "total_cases": 81,
+          "operator_rows": 1296,
+          "status": "counterexample",
+          "max_ratio_on_grid": "397/205",
+          "maximizer": {
+            "boundaries": [
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            "target_zero_based": 5,
+            "weak_solution": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "-4/41",
+              "-84/41",
+              "-2/41",
+              "-4/41",
+              "-84/41",
+              "8",
+              "-2",
+              "-2/41",
+              "-2/41",
+              "-2",
+              "0",
+              "-2/41",
+              "-4/41",
+              "-2/41",
+              "-2/41",
+              "-4/41"
+            ],
+            "error": [
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "397/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205"
+            ],
+            "true_error_inf": "397/205"
+          },
+          "witness": {
+            "boundaries": [
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            "target_zero_based": 5,
+            "weak_solution": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "-4/41",
+              "-84/41",
+              "-2/41",
+              "-4/41",
+              "-84/41",
+              "8",
+              "-2",
+              "-2/41",
+              "-2/41",
+              "-2",
+              "0",
+              "-2/41",
+              "-4/41",
+              "-2/41",
+              "-2/41",
+              "-4/41"
+            ],
+            "error": [
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "397/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205",
+              "-13/205"
+            ],
+            "true_error_inf": "397/205",
+            "candidate_bound": "299/155",
+            "violation_margin": "48/6355"
+          }
+        },
+        "reason": "鉴于 n=3 的最坏见证已转为四边全强、中心第 4 行取正而其余取负，本轮在 n=4 加入中间散热档 h=1，检验倍数 299/155 能否继续外推，并观察最坏行及边界配置的变化。"
+      },
+      {
+        "round": 4,
+        "arguments": {
+          "n": 2,
+          "scale": "5483/3131",
+          "levels": "three"
+        },
+        "result": {
+          "candidate": "weak_solution_factor",
+          "grid": [
+            2,
+            2
+          ],
+          "partition": "all_cells",
+          "residual_values": null,
+          "input_scope": "all real residual vectors by the induced infinity norm",
+          "scale": "5483/3131",
+          "arithmetic": "fractions.Fraction",
+          "boundary_order": [
+            "left",
+            "right",
+            "bottom",
+            "top"
+          ],
+          "boundary_levels": [
+            "1/5",
+            "1",
+            "5"
+          ],
+          "checked_cases": 81,
+          "total_cases": 81,
+          "operator_rows": 324,
+          "status": "no_counterexample_in_domain",
+          "max_ratio_on_grid": "5483/3131",
+          "maximizer": {
+            "boundaries": [
+              "1/5",
+              "5",
+              "1/5",
+              "5"
+            ],
+            "target_zero_based": 0,
+            "weak_solution": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "88/21",
+              "-46/21",
+              "-46/21",
+              "-4/21"
+            ],
+            "error": [
+              "5483/3131",
+              "-555/3131",
+              "-555/3131",
+              "-2829/21917"
+            ],
+            "true_error_inf": "5483/3131"
+          },
+          "witness": null
+        },
+        "reason": "鉴于 n=3、4 的最坏见证均为四边全强且仅内点取正，回到没有内点的 n=2，加入中间散热档 h=1，检验原角点见证对应的倍数 5483/3131 是否仍然安全。"
+      },
+      {
+        "round": 5,
+        "arguments": {
+          "n": 3,
+          "scale": "299/155",
+          "levels": "three"
+        },
+        "result": {
+          "candidate": "weak_solution_factor",
+          "grid": [
+            3,
+            3
+          ],
+          "partition": "all_cells",
+          "residual_values": null,
+          "input_scope": "all real residual vectors by the induced infinity norm",
+          "scale": "299/155",
+          "arithmetic": "fractions.Fraction",
+          "boundary_order": [
+            "left",
+            "right",
+            "bottom",
+            "top"
+          ],
+          "boundary_levels": [
+            "1/5",
+            "1",
+            "5"
+          ],
+          "checked_cases": 81,
+          "total_cases": 81,
+          "operator_rows": 729,
+          "status": "no_counterexample_in_domain",
+          "max_ratio_on_grid": "299/155",
+          "maximizer": {
+            "boundaries": [
+              "5",
+              "5",
+              "5",
+              "5"
+            ],
+            "target_zero_based": 4,
+            "weak_solution": [
+              -1,
+              -1,
+              -1,
+              -1,
+              1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "residual": [
+              "-4/31",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "8",
+              "-64/31",
+              "-4/31",
+              "-64/31",
+              "-4/31"
+            ],
+            "error": [
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "299/155",
+              "-11/155",
+              "-11/155",
+              "-11/155",
+              "-11/155"
+            ],
+            "true_error_inf": "299/155"
+          },
+          "witness": null
+        },
+        "reason": "鉴于 n=2 加入中间档后最坏比值不变，且 n=4 仍由全强边界的内点行达到最大值，最后在 n=3 补齐三档枚举，检验倍数 299/155 及其中心行见证是否保持最优。"
+      }
+    ],
+    "status": "finite_search_completed",
+    "reason": "5 次精确检验表明，三档散热参数下 n=2、3、4 的最优倍数依次为 5483/3131、299/155、397/205，最坏见证由两弱边交角第 0 行转为四边全强的内点第 4、5 行，均仅目标分量取正，其余取负，前两次跨网格外推均失败；连续参数下猜想 n=2 保持上述值，而 n≥3 可证明 C_n=2−β(1/5)/β(5)=2−(2n+5)/(5(10n+1))，因为令 Δ=A−A_w，则 A⁻¹A_w=I−A⁻¹Δ，利用逆矩阵非负性及 A_w1≥[β(1/5)/β(5)]A1 可得该上界，且四边全强时任一内点行达到等号；n=2 可进一步利用格林函数的离散最大值原理比较角点行随各边参数的变化，有限枚举虽覆盖全部实残差，却不能单独排除连续参数内部出现更大比值。",
+    "decisions": [
+      {
+        "action": "check",
+        "arguments": {
+          "n": 2,
+          "scale": "1",
+          "levels": "ends"
+        },
+        "reason": "先在 n=2 的端点组合上检验倍数 1，确定最坏边界配置、最坏行及符号见证，为下一轮选取倍数。"
+      },
+      {
+        "action": "check",
+        "arguments": {
+          "n": 3,
+          "scale": "5483/3131",
+          "levels": "ends"
+        },
+        "reason": "将 n=2 时弱边交角第 0 行的最坏比值 5483/3131 作为候选倍数，在 n=3 的端点组合上检验其能否外推，并比较最坏行和符号见证。"
+      },
+      {
+        "action": "check",
+        "arguments": {
+          "n": 4,
+          "scale": "299/155",
+          "levels": "three"
+        },
+        "reason": "鉴于 n=3 的最坏见证已转为四边全强、中心第 4 行取正而其余取负，本轮在 n=4 加入中间散热档 h=1，检验倍数 299/155 能否继续外推，并观察最坏行及边界配置的变化。"
+      },
+      {
+        "action": "check",
+        "arguments": {
+          "n": 2,
+          "scale": "5483/3131",
+          "levels": "three"
+        },
+        "reason": "鉴于 n=3、4 的最坏见证均为四边全强且仅内点取正，回到没有内点的 n=2，加入中间散热档 h=1，检验原角点见证对应的倍数 5483/3131 是否仍然安全。"
+      },
+      {
+        "action": "check",
+        "arguments": {
+          "n": 3,
+          "scale": "299/155",
+          "levels": "three"
+        },
+        "reason": "鉴于 n=2 加入中间档后最坏比值不变，且 n=4 仍由全强边界的内点行达到最大值，最后在 n=3 补齐三档枚举，检验倍数 299/155 及其中心行见证是否保持最优。"
+      },
+      {
+        "action": "finish",
+        "reason": "5 次精确检验表明，三档散热参数下 n=2、3、4 的最优倍数依次为 5483/3131、299/155、397/205，最坏见证由两弱边交角第 0 行转为四边全强的内点第 4、5 行，均仅目标分量取正，其余取负，前两次跨网格外推均失败；连续参数下猜想 n=2 保持上述值，而 n≥3 可证明 C_n=2−β(1/5)/β(5)=2−(2n+5)/(5(10n+1))，因为令 Δ=A−A_w，则 A⁻¹A_w=I−A⁻¹Δ，利用逆矩阵非负性及 A_w1≥[β(1/5)/β(5)]A1 可得该上界，且四边全强时任一内点行达到等号；n=2 可进一步利用格林函数的离散最大值原理比较角点行随各边参数的变化，有限枚举虽覆盖全部实残差，却不能单独排除连续参数内部出现更大比值。"
+      }
+    ],
+    "scale_bracket": {
+      "lower": "0",
+      "upper": "299/155",
+      "no_finite_scale": false
+    }
+  }
+}

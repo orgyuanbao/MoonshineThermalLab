@@ -1,0 +1,46 @@
+{
+  "mode": "generate",
+  "system_prompt": "你是自研残差上界研究智能体的模型决策模块。每轮只提议调用一次已注册的精确检验工具，或在证据足够时零次调用并结束。工具由外部 Moonshine 调度。每次 content 用中文写一句实验目的或最终可核实的数学小结。禁止虚构结果。初次不要复述任务。",
+  "messages": [
+    {
+      "role": "user",
+      "content": "研究方板四邻接网格上 ||A(h)^(-1) r||∞ ≤ C_n ||A_w^(-1)r||∞ 的最小安全系数。\nA=K+diag(d)，K 是 n×n 网格的图拉普拉斯，每条边共用一个 h∈[1/5,5]，每个接触面贡献 β=2h/(2n+h)，角点累加。w 为四边全弱。已知 n=2 时直接取 C=1 会失败。\n请用工具检验 n=2、3 和 4；根据每次返回的最坏行及见证选择下一组参数与倍数，至少有一次尝试加入中间散热档。用 3 至 5 次调用判断从小网格外推是否可靠。最后简要提出连续参数下的猜想、可检验的证明思路及枚举的限制。\n本次已完成的实验（按时间顺序）\n[{\"round\": 1, \"arguments\": {\"n\": 2, \"scale\": \"1\", \"levels\": \"ends\"}, \"result\": {\"candidate\": \"weak_solution_factor\", \"grid\": [2, 2], \"partition\": \"all_cells\", \"residual_values\": null, \"input_scope\": \"all real residual vectors by the induced infinity norm\", \"scale\": \"1\", \"arithmetic\": \"fractions.Fraction\", \"boundary_order\": [\"left\", \"right\", \"bottom\", \"top\"], \"boundary_levels\": [\"1/5\", \"5\"], \"checked_cases\": 16, \"total_cases\": 16, \"operator_rows\": 64, \"status\": \"counterexample\", \"max_ratio_on_grid\": \"5483/3131\", \"maximizer\": {\"boundaries\": [\"1/5\", \"5\", \"1/5\", \"5\"], \"target_zero_based\": 0, \"weak_solution\": [1, -1, -1, -1], \"residual\": [\"88/21\", \"-46/21\", \"-46/21\", \"-4/21\"], \"error\": [\"5483/3131\", \"-555/3131\", \"-555/3131\", \"-2829/21917\"], \"true_error_inf\": \"5483/3131\"}, \"witness\": {\"boundaries\": [\"1/5\", \"5\", \"1/5\", \"5\"], \"target_zero_based\": 0, \"weak_solution\": [1, -1, -1, -1], \"residual\": [\"88/21\", \"-46/21\", \"-46/21\", \"-4/21\"], \"error\": [\"5483/3131\", \"-555/3131\", \"-555/3131\", \"-2829/21917\"], \"true_error_inf\": \"5483/3131\", \"candidate_bound\": \"1\", \"violation_margin\": \"2352/3131\"}}, \"reason\": \"先在 n=2 的端点组合上检验倍数 1，确定最坏边界配置、最坏行及符号见证，为下一轮选取倍数。\"}, {\"round\": 2, \"arguments\": {\"n\": 3, \"scale\": \"5483/3131\", \"levels\": \"ends\"}, \"result\": {\"candidate\": \"weak_solution_factor\", \"grid\": [3, 3], \"partition\": \"all_cells\", \"residual_values\": null, \"input_scope\": \"all real residual vectors by the induced infinity norm\", \"scale\": \"5483/3131\", \"arithmetic\": \"fractions.Fraction\", \"boundary_order\": [\"left\", \"right\", \"bottom\", \"top\"], \"boundary_levels\": [\"1/5\", \"5\"], \"checked_cases\": 16, \"total_cases\": 16, \"operator_rows\": 144, \"status\": \"counterexample\", \"max_ratio_on_grid\": \"299/155\", \"maximizer\": {\"boundaries\": [\"5\", \"5\", \"5\", \"5\"], \"target_zero_based\": 4, \"weak_solution\": [-1, -1, -1, -1, 1, -1, -1, -1, -1], \"residual\": [\"-4/31\", \"-64/31\", \"-4/31\", \"-64/31\", \"8\", \"-64/31\", \"-4/31\", \"-64/31\", \"-4/31\"], \"error\": [\"-11/155\", \"-11/155\", \"-11/155\", \"-11/155\", \"299/155\", \"-11/155\", \"-11/155\", \"-11/155\", \"-11/155\"], \"true_error_inf\": \"299/155\"}, \"witness\": {\"boundaries\": [\"5\", \"5\", \"5\", \"5\"], \"target_zero_based\": 4, \"weak_solution\": [-1, -1, -1, -1, 1, -1, -1, -1, -1], \"residual\": [\"-4/31\", \"-64/31\", \"-4/31\", \"-64/31\", \"8\", \"-64/31\", \"-4/31\", \"-64/31\", \"-4/31\"], \"error\": [\"-11/155\", \"-11/155\", \"-11/155\", \"-11/155\", \"299/155\", \"-11/155\", \"-11/155\", \"-11/155\", \"-11/155\"], \"true_error_inf\": \"299/155\", \"candidate_bound\": \"5483/3131\", \"violation_margin\": \"2784/15655\"}}, \"reason\": \"将 n=2 时弱边交角第 0 行的最坏比值 5483/3131 作为候选倍数，在 n=3 的端点组合上检验其能否外推，并比较最坏行和符号见证。\"}]"
+    }
+  ],
+  "tool_schemas": [
+    {
+      "name": "check_operator_factor",
+      "description": "Compute max ||A(h)^-1 A_weak||_infinity over the selected boundary grid by exact row sums and produce a sign-vector witness. For this finite set of boundary tuples, all real residuals are covered. No conclusion about unsampled boundary coefficients.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "n",
+          "scale",
+          "levels"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "n by n cells, n=1,2,3 or 4."
+          },
+          "levels": {
+            "type": "string",
+            "enum": [
+              "ends",
+              "three"
+            ],
+            "description": "ends uses 1/5 and 5, three also includes h=1 on each side."
+          },
+          "scale": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,6}(/[1-9][0-9]{0,6})?$",
+            "description": "Positive rational factor, e.g. 1 or 3/2, at most 10."
+          }
+        }
+      }
+    }
+  ]
+}

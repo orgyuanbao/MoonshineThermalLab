@@ -1,0 +1,1 @@
+{"content":"先在 n=2 的端点组合上检验倍数 1，确定最坏边界配置、最坏行及符号见证，为下一轮选取倍数。","tool_calls":[{"name":"check_operator_factor","arguments_json":"{\"n\":2,\"scale\":\"1\",\"levels\":\"ends\"}"}]}
