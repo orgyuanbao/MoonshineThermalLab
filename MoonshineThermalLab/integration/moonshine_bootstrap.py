@@ -45,7 +45,7 @@ def _check_registered_modules(source: Path, identity: dict) -> None:
 
 
 def bootstrap_moonshine(source: Path | str, manifest_path: Path | str) -> ModuleType:
-    """Verify 163 source files, register/reuse their package, reject collisions.
+    """Verify the pinned runtime, register its package and reject collisions.
 
     Call during single-threaded application startup, before building the app.
     Existing foreign Moonshine registrations are never silently replaced.

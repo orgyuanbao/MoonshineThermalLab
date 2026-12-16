@@ -1,6 +1,6 @@
 """Pinned upstream source identity for a real clone or a Git-free vendor copy.
 
-Candidate only until deployed into integration/. This module never writes files
+The full upstream manifest stays pinned. This module never writes files
 or reads credentials. Bytecode caches for listed Python sources are tolerated,
 but are not part of the source identity and must be excluded from distribution.
 """
@@ -18,6 +18,15 @@ PINNED_REPOSITORY = "https://github.com/DeepMathLLM/Moonshine"
 PINNED_COMMIT = "bb0e4aa025fdcc5297fff1025ab4876f120ed615"
 PINNED_FILE_COUNT = 163
 PINNED_MANIFEST_CANONICAL_SHA256 = "5f5314b9e29d1cde2ce777db00d5681b6b42eac3ce2bf259ea2e17401be8c925"
+
+# The course distribution excludes only the upstream sample papers, not code or skills.
+# Names and hashes still belong to the original pinned 163-file upstream manifest.
+VENDOR_OMISSIONS = frozenset({
+    'Neural Jacobian Conjecture/Research Report on the Neural Jacobian Conjecture.pdf',
+    'Neural Jacobian Conjecture/nn-functions-Jacobian-theorem.md',
+    'OPEN MATHEMATICAL PROBLEMS/OPEN MATHEMATICAL PROBLEMS.tex',
+    'OPEN MATHEMATICAL PROBLEMS/README.md',
+})
 
 
 def _sha(path: Path) -> str:
@@ -98,7 +107,7 @@ def _is_allowed_cache(path: Path, source: Path, declared: dict) -> bool:
 
 
 def source_identity(source: Path | str, manifest_path: Path | str) -> dict:
-    """Return the same verified 163-file identity in clone and vendor modes.
+    """Verify the complete upstream clone or the exact course runtime subset.
 
     Git-free vendor mode never invokes Git, even inside an unrelated parent
     repository. A .git marker that exists but is invalid never falls back.
@@ -125,6 +134,10 @@ def source_identity(source: Path | str, manifest_path: Path | str) -> dict:
         if tracked != set(declared):
             raise ValueError("Git tracked file set differs from the pinned source manifest.")
 
+    if not has_own_git:
+        if not VENDOR_OMISSIONS.issubset(declared):
+            raise ValueError("Pinned manifest does not match the course distribution.")
+        declared = {name: digest for name, digest in declared.items() if name not in VENDOR_OMISSIONS}
     found = {}
     for directory, directory_names, filenames in os.walk(source, followlinks=False):
         parent = Path(directory)

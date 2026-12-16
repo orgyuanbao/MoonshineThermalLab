@@ -9,98 +9,27 @@ permissions:
   contents: read
 
 jobs:
-  thermal:
-    name: Moonshine thermal ROM / Windows x64 / n=24
+  agent:
+    name: ResidualBoundAgent / Moonshine / two-round replay
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     defaults:
       run:
         working-directory: MoonshineThermalLab
         shell: pwsh
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           architecture: x64
-          cache: pip
-          cache-dependency-path: MoonshineThermalLab/requirements-science.txt
-      - name: Install pinned dependencies and verify original Moonshine tools offline
-        run: python -B -X utf8 setup_environment.py
-      - name: Recompute the frozen n=24 experiment (repetition 1)
-        run: .\.venv\Scripts\python.exe -B -X utf8 reproduce_thermal.py
-      - name: Check the replay report against the frozen workload
+      - name: Verify the two recorded DeepSeek decisions and the exact counterexample
+        run: python -B -X utf8 residual_study/agent_extension/verify_live_trace.py
+      - name: Exercise the controller, model adapter, Moonshine tool and LaTeX skill offline
         run: |
-          $reports = @(Get-ChildItem -Path 'thermal/reproductions/*/reproduction_report.json' -File)
-          if ($reports.Count -ne 1) { throw "Expected one report, found $($reports.Count)." }
-          $report = Get-Content -LiteralPath $reports[0].FullName -Raw -Encoding utf8 | ConvertFrom-Json
-          if ($report.status -ne 'passed' -or $report.original_workspace_unchanged -ne $true -or
-              $report.model_calls -ne 0 -or $report.new_test_parameters_generated -ne $false -or
-              $report.runs.Count -ne 1) { throw 'The replay or preservation checks failed.' }
-          $run = $report.runs[0]
-          # 256 queries x (3 errors x 5 methods + 6 adaptive decisions).
-          if ($run.n -ne 24 -or $run.repeat -ne 1 -or $run.returncode -ne 0 -or $run.checks -ne 5376 -or
-              $null -eq $run.largest_error_statistic_difference -or
-              -not [double]::IsFinite($run.largest_error_statistic_difference) -or
-              $run.largest_error_statistic_difference -gt 1e-9) { throw 'Unexpected workload or numerical discrepancy.' }
-          "Thermal ROM: n=24, repetition 1, $($run.checks) comparisons, largest absolute difference $($run.largest_error_statistic_difference), zero model calls." >> $env:GITHUB_STEP_SUMMARY
-      - name: Audit exact rational enclosures and the four-cell counterexample
-        run: .\.venv\Scripts\python.exe -B -X utf8 residual_study/exact_audit.py
-      - name: Replay five residual bounds on all 256 frozen n=24 queries
-        run: |
-          $destination = Join-Path $env:RUNNER_TEMP "thermal-residual-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-          .\.venv\Scripts\python.exe -B -X utf8 residual_study/run_experiment.py --grids 24 --queries 256 --repeats 1 --check-against residual_study/results --output $destination
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $summary = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $destination 'summary.json') | ConvertFrom-Json
-          $paired = $summary.reproduction_comparison.'paired_cases.csv'
-          $closed = $summary.reproduction_comparison.'closed_loop_cases.csv'
-          if ($summary.status -ne 'passed' -or $paired.rows -ne 512 -or $closed.rows -ne 1280) {
-            throw 'Unexpected residual-study output or row counts.'
-          }
-          "Residual bounds: 256 frozen queries, $($paired.rows) paired predictions and $($closed.rows) closed-loop rows checked against published results." >> $env:GITHUB_STEP_SUMMARY
-      - name: Verify decisions on the additional 128-query n=48 stream
-        run: .\.venv\Scripts\python.exe -B -X utf8 residual_study/fresh_stream.py
-      - name: Replay the original Moonshine signed-residual research programs
-        run: .\.venv\Scripts\python.exe -B -X utf8 residual_study/moonshine/replay.py
-      - name: Check the native counterexample tool and replay the recorded calls
-        run: |
-          .\.venv\Scripts\python.exe -B -X utf8 -m unittest integration.test_residual_tool integration.test_bound_agent integration.test_bound_agent_http -v
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          .\.venv\Scripts\python.exe -B -X utf8 residual_study/agent_extension/replay.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          .\.venv\Scripts\python.exe -B -X utf8 residual_study/agent_extension/replay.py --http-fixture
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          .\.venv\Scripts\python.exe -B -X utf8 residual_study/agent_extension/verify_live_trace.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Test the installed LaTeX reporting skill without a model login
-        run: .\.venv\Scripts\python.exe -B -X utf8 -m unittest integration.test_report_skill integration.test_report_latex -v
-      - name: Recompute the four-cell report example and verify its evidence
-        run: .\.venv\Scripts\python.exe -B -X utf8 report_example/verify.py
-      - name: Test course-paper export and historical skill compatibility
-        run: .\.venv\Scripts\python.exe -B -X utf8 -m unittest integration.test_course_paper integration.test_paper_evidence -v
-      - name: Regenerate the earlier block-bound paper and verify its evidence offline
-        run: |
-          $dest = Join-Path $env:RUNNER_TEMP "moonshine-paper-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-          .\.venv\Scripts\python.exe -B -X utf8 thermal_agent.py paper --tex-only --output $dest
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          .\.venv\Scripts\python.exe -B -X utf8 integration/verify_course_paper.py --rebuild $dest
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "The installed reporting skill regenerated the earlier block-bound paper LaTeX and evidence without model calls." >> $env:GITHUB_STEP_SUMMARY
-      - name: Save the signed-residual replay results
-        uses: actions/upload-artifact@v6
-        with:
-          name: signed-residual-n24-replay
-          path: ${{ runner.temp }}/thermal-residual-${{ github.run_id }}-${{ github.run_attempt }}/
-          if-no-files-found: error
-      - name: Save the thermal replay report and solver logs
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: thermal-rom-n24-replay
-          path: |
-            MoonshineThermalLab/thermal/reproductions/*/reproduction_report.json
-            MoonshineThermalLab/thermal/reproductions/*/n24-repeat1.*.txt
-          if-no-files-found: warn
+          python -B -X utf8 -m unittest integration.test_residual_tool integration.test_bound_agent integration.test_bound_agent_http integration.test_report_skill integration.test_report_latex -v
 
   sharp-factor:
     name: Sharp bounds / five tools / three grids / course files

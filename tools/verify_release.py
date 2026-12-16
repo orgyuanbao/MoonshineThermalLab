@@ -134,7 +134,7 @@ def slides(path):
     source = "ppt/presentation.xml"
     targets = relations(parts, source, "slide")
     order = [targets[s.get(REL_ID)] for s in parts[source].findall("./{*}sldIdLst/{*}sldId")]
-    check(len(order) == len(set(order)) == 11, "PPTX: expected 11 distinct slides")
+    check(len(order) == len(set(order)) == 14, "PPTX: expected 14 distinct slides")
     # Relationship order matters. Slide/notes filenames may be renumbered by PowerPoint.
     for name in order:
         slide = parts[name]
@@ -182,7 +182,7 @@ def script_sections(text, label, items):
     # A printed page may contain several slide sections. Do not hard-code page breaks.
     text = compact(text)
     heads = list(re.finditer(r"第0*(\d+)页", text))
-    check([int(h[1]) for h in heads] == list(range(1, 12)), f"{label}: slide section order")
+    check([int(h[1]) for h in heads] == list(range(1, len(items) + 1)), f"{label}: slide section order")
     for i, head in enumerate(heads):
         section = text[head.end():heads[i + 1].start() if i + 1 < len(heads) else None]
         expected = cues(items[i])
@@ -275,7 +275,9 @@ def fixed_predictions(base, paper):
     row = next(r for r in fixed if (r["stream"], r["n"], r["index"]) == ("holdout", "48", "37"))
     ratios = [float(row[k]) / tau for k in (*METRICS[1:], "error")]
     check(all(f"{v:.4f}" in report[5] for v in ratios), "Paper page 6: example mismatch")
-    return {8: [("误差或上界与容差之比", CHART_LABELS + ["实际误差"], ratios)], 10: plot}
+    peaks = [float(row[k]) / tau for k in ("pos", "neg")]
+    check([f"{x:.2%}" for x in peaks] == ["63.16%", "22.15%"], "Slide 7: peak values")
+    return {7: [("相当于允许误差的百分比", CHART_LABELS + ["实际误差"], ratios)], 8: plot}
 
 
 def check_chart(chart, workbook, spec, page, no):
@@ -305,35 +307,43 @@ def check_chart(chart, workbook, spec, page, no):
             check(len(actual) == 2*len(numbers)+1 and actual[:end] == [title, *categories]
                   and all(abs(float(a)-b) < 1e-12 for a, b in zip(actual[end:], numbers)),
                   f"Slide {no}: chart or workbook does not match experimental data")
-        shown = [f"{x:.3f}" if no == 8 else str(x) for x in numbers]
+        shown = [f"{x:.2%}" if no == 7 else str(x) for x in numbers]
         check(all(x in page for x in shown + categories), f"Slide PDF {no}: chart labels or values")
 
 
 def experiment_table(slide, history, page):
     table = slide.find(".//{*}tbl")
-    check(table is not None, "Slide 6: missing experiment table")
+    check(table is not None, "Slide 11: missing experiment table")
     records = [[compact(text_of(c)) for c in row.findall("./{*}tc")]
                for row in table.findall("./{*}tr")][1:]
-    check(len(records) == len(history), "Slide 6: incorrect number of rows")
+    check(len(records) == len(history), "Slide 11: incorrect number of rows")
     for i, (row, entry) in enumerate(zip(records, history), 1):
         res = entry["result"]
         ratio = res["max_ratio_on_grid"]
         grid = "×".join(map(str, res["grid"]))
         position = {2: "角格", 3: "中心格", 4: "内格"}[res["grid"][0]]
-        expected = [str(i), grid, str(len(res["boundary_levels"])), entry["arguments"]["scale"],
-                    ratio, f"{float(Fraction(ratio)):.3f}", position]
-        check(row == expected and "".join(row) in page, f"Slide 6: tool result {i} mismatch")
+        expected = [str(i), grid, str(len(res["boundary_levels"])),
+                    f"{float(Fraction(entry['arguments']['scale'])):.3f}",
+                    f"{float(Fraction(ratio)):.3f}", position]
+        check(row == expected and "".join(row) in page, f"Slide 11: tool result {i} mismatch")
 
 
 def presentation_page(text, n, where):
     text = compact(text)
-    landmarks = ("一张温度图", "38格", "22倍", "参考误差", "GPT-6.3", "待检倍数",
-                 "1.96", "原测试批第38组", "第90组", "误报减少一半以上", "1.96")
+    landmarks = ("一张温度图", "38格", "残差和误差", "原来的倍数界", "11.92", "离散最大值原理",
+                 "原测试批第38组", "55.9%", "第90组", "GPT-6.3", "待检倍数", "11.86", "1.96",
+                 "ResidualBoundAgent")
     check(landmarks[n-1] in text, f"{where}: wrong or missing content")
-    if n in (1, 11):
+    if n in (1, 14):
         check(all(x in text for x in PRESENTER), f"{where}: presenter")
     if n == 1:
-        check(COURSE in text and "数学智能体" in text, f"{where}: cover")
+        check("一张温度图最多会错多少" in text, f"{where}: cover")
+    if n == 7:
+        check(all(t in text for t in ("63.16%", "22.15%", "84.38%", "57.63%")), f"{where}: example")
+    if n == 8:
+        check(all(t in text for t in ("127次", "56次", "21次")), f"{where}: extension batch")
+    if n == 10:
+        check(text.count("5483/3131") == 2 and "299/155" in text, f"{where}: agent decisions")
     if n < 9:
         check(not CASE_90.search(text), f"{where}: early counterexample")
     if n == 9:
@@ -356,14 +366,17 @@ def deck_content(path, charts, deck):
         check(len(layouts) == 1, f"Slide {no}: missing layout")
         headings = [compact(e.get("descr", "")) for e in parts[layouts[0]].findall(".//{*}cNvPr")
                     if e.get("descr", "").startswith("PART")]
-        if no in (1, 11):
+        if no in (1, 14):
             check(not headings, f"Slide {no}: unexpected section")
         else:
-            check(headings == ["PART1选题介绍" if no < 5 else "PART2目前进展"],
+            check(headings == ["PART1选题介绍" if no <= 5 else "PART2目前进展"],
                   f"Slide {no}: wrong section")
-        if no == 11:
+        if no == 1:
+            check(any(COURSE in e.get("descr", "") for e in parts[source].findall(".//{*}cNvPr")),
+                  "Slide 1: missing course wordmark")
+        if no == 14:
             check(any(e.get("descr") == "ENDING" for e in parts[source].findall(".//{*}cNvPr")),
-                  "Slide 11: missing closing wordmark")
+                  "Slide 14: missing closing wordmark")
         chart_links = relations(parts, source, "chart")
         refs = parts[source].findall(".//{*}chart")
         check(len(refs) == len(chart_links) == int(no in charts), f"Slide {no}: chart count")
@@ -376,36 +389,50 @@ def deck_content(path, charts, deck):
             check_chart(parts[name], workbook, charts[no], deck[no-1][0], no)
 
 
-def verify_jumps(room, base):
-    """Resolve destinations in the combined PDF, including all 23 added navigation links."""
-    combined = PdfReader(room / "课堂汇报与论文.pdf")
-    deck = PdfReader(room / (TALK + ".pdf"))
-    paper = PdfReader(base / "paper/paper.pdf")
-    check([len(combined.outline[i]) for i in (1, 3)] == [11, 8], "Combined PDF: bookmark count")
-    pages = {p.indirect_reference.idnum: i for i, p in enumerate(combined.pages, 1)}
-    links = []
-    for i, original in enumerate([*deck.pages, *paper.pages], 1):
-        old_count = len(original["/Annots"]) if "/Annots" in original else 0
-        page = combined.pages[i-1]
-        annotations = page["/Annots"] if "/Annots" in page else []
-        for ref in annotations[old_count:]:
-            dest = ref.get_object()["/Dest"][0]
-            links.append((i, pages[dest.idnum]))
-    check(links == [(1, 12), (2, 12), (3, 13), (4, 13), (5, 14), (6, 14), (7, 15), (7, 16),
-                    (8, 17), (8, 15), (8, 17), (9, 16), (9, 14), (10, 18), (11, 19),
-                    (12, 2), (13, 3), (14, 6), (15, 7), (16, 9), (17, 8), (18, 10), (19, 11)],
-          "Combined PDF: incorrect slide-to-paper links")
-    for name, dest in paper.named_destinations.items():
-        index = paper.get_destination_page_number(dest)
-        if index >= 0:
-            check(combined.get_destination_page_number(combined.named_destinations[name]) == index + 11,
-                  "Combined PDF: broken original paper destination")
+def teaching_example(slide, history, n):
+    """Check the editable boards against the certified second-round maximizer."""
+    witness = history[1]["result"]["maximizer"]
+    v = witness["weak_solution"]
+    check(v == [-1] * 4 + [1] + [-1] * 4 and witness["boundaries"] == ["5"] * 4,
+          "Second-round maximizer changed")
+    grids = [[int(compact(text_of(cell))) for cell in table.findall(".//{*}tc")]
+             for table in slide.findall(".//{*}tbl")]
+    scaled = [10*x for x in v]
+    mixed = [10 if x > 0 else -2 for x in v]
+    check(grids == ([v, scaled, mixed] if n == 12 else [scaled, mixed]),
+          f"Slide {n}: grid does not match the teaching example")
+    text = compact(text_of(slide))
+    if n == 4:
+        check(text.count("1.96×10=19.60") == 2, "Slide 4: one-peak estimate")
+    elif n == 5:
+        check("10+0.96×2=11.92" in text, "Slide 5: uniform two-peak estimate")
+    else:
+        coefficient = Fraction(48 * 3, 50 * 3 + 5)
+        bound = 10 + coefficient * 2
+        check(bound == Fraction(1838, 155) and f"{float(bound):.2f}" in text,
+              "Slide 12: sharp three-by-three estimate")
+
+
+def release_files(root):
+    names = [line.split("  ", 1)[1] for line in (root / "SHA256SUMS.txt").read_text("utf-8").splitlines()]
+    expected = {CLASSROOM / (TALK + suffix) for suffix in (".pptx", ".pdf")}
+    expected.update(CLASSROOM / (SPEECH + suffix) for suffix in (".docx", ".pdf"))
+    expected.update({CLASSROOM / "上台对照稿_投影片与逐字稿.pdf",
+                     Path("sharp_factor/paper/paper.pdf"), Path("sharp_factor/paper/plate.pdf")})
+    actual = {Path(n) for n in names if Path(n).suffix.lower() in {".pptx", ".docx", ".pdf"}}
+    check(expected == actual, "Missing or extra release documents")
+    envs = [n for n in names if Path(n).name.lower().startswith(".env")]
+    check(envs == ["MoonshineThermalLab/.env.example"], "Unexpected environment files")
+    assignments = [line.strip() for line in (root / envs[0]).read_text("utf-8").splitlines()
+                   if line.strip() and not line.lstrip().startswith("#")]
+    check(assignments == ["LLM_BASE_URL=", "LLM_API_KEY=", "LLM_MODEL="],
+          "The published environment template must be blank")
 
 
 def readme_links(root):
     count = 0
     for name in ("README.md", "START_HERE.md", "sharp_factor/README.md",
-                 "MoonshineThermalLab/README.md", "MoonshineThermalLab/course_paper/README.md",
+                 "MoonshineThermalLab/README.md",
                  "MoonshineThermalLab/classroom/README.md"):
         md = root / name
         for href in re.findall(r"\]\(([^)]+)\)", md.read_text(encoding="utf-8-sig")):
@@ -414,11 +441,12 @@ def readme_links(root):
             path = (md.parent / unquote(href.split("#", 1)[0])).resolve()
             check(path.is_relative_to(root) and path.exists(), f"{name}: broken local link {href}")
             count += 1
-    print(f"Checked {count} local links in six guides.")
+    print(f"Checked {count} local links in five guides.")
 
 
 def verify(root):
     checked = manifest(root)
+    release_files(root)
     readme_links(root)
     print(f"Verified {checked} SHA-256 entries.")
     base = root / "sharp_factor"
@@ -439,30 +467,24 @@ def verify(root):
               "Tool request, evaluation or paper ratio mismatch")
     charts = fixed_predictions(base, paper)
 
-    deck = read_pdf(room / (TALK + ".pdf"), 11)
-    combined = read_pdf(room / "课堂汇报与论文.pdf", 19)
-    for i, (source, joined) in enumerate(zip(deck + paper, combined), 1):
-        check(source == joined, f"Combined PDF page {i} differs from the individual PDF")
-
-    verify_jumps(room, base)
+    deck = read_pdf(room / (TALK + ".pdf"), 14)
     deck_content(room / (TALK + ".pptx"), charts, deck)
     items = json.loads((room / "script.json").read_text(encoding="utf-8-sig"))
-    check(isinstance(items, list) and len(items) == 11, "script.json: expected 11 sections")
+    check(isinstance(items, list) and len(items) == 14, "script.json: expected 14 sections")
     for n, item in enumerate(items, 1):
-        # Earlier exports included explicit numbering. Newer ones use array order.
-        check(item.setdefault("n", n) == n, f"script.json: wrong number for slide {n}")
+        check(item["n"] == n, f"script.json: wrong number for slide {n}")
         check_public(json.dumps(item, ensure_ascii=False), f"script.json slide {n}")
         if n < 9:
             check(not CASE_90.search(compact(str(item))), f"script.json slide {n}: early counterexample")
     word = office(room / (SPEECH + ".docx"))
     script_sections(text_of(word["word/document.xml"]), "DOCX", items)
-    speech = read_pdf(room / (SPEECH + ".pdf"), 5)
+    speech = read_pdf(room / (SPEECH + ".pdf"), 6)
     script_sections("".join(p[0] for p in speech), "Script PDF", items)
 
     pair_path = room / "上台对照稿_投影片与逐字稿.pdf"
-    paired = read_pdf(pair_path, 11)
+    paired = read_pdf(pair_path, 14)
     reader = PdfReader(pair_path)
-    check(len(reader.outline) == 11, "Presenter copy: expected 11 bookmarks")
+    check(len(reader.outline) == 14, "Presenter copy: expected 14 bookmarks")
     for n, (slide, notes) in enumerate(slides(room / (TALK + ".pptx")), 1):
         presentation_page(text_of(slide), n, f"PPTX slide {n}")
         presentation_page(deck[n - 1][0], n, f"Slide PDF page {n}")
@@ -471,21 +493,24 @@ def verify(root):
               and compact(items[n - 1]["title"]) in paired[n - 1][0]
               and reader.get_destination_page_number(reader.outline[n - 1]) == n - 1,
               f"Presenter copy: slide, script or bookmark mismatch on page {n}")
-        body = compact(notes).removeprefix("Notes").partition("Sources")[0]
+        body, _, sources = compact(notes).removeprefix("Notes").partition("Sources")
+        check(sources == compact("".join(items[n - 1]["sources"])), f"PPTX slide {n}: sources differ")
         check(cues(items[n - 1]) == body, f"PPTX slide {n}: notes differ from script.json")
         if n < 9:
             check(not CASE_90.search(compact(notes)), f"PPTX slide {n}: early counterexample in notes")
         elif n == 9:
             check(CASE_90.search(compact("".join(b["say"] for b in items[n - 1]["beats"]))),
                   "Slide 9: counterexample missing from narration")
-        if n == 6:
+        if n in (4, 5, 12):
+            teaching_example(slide, history, n)
+        if n == 11:
             experiment_table(slide, history, deck[n - 1][0])
 
     count = sum(len(s["beats"]) for s in items)
-    check(count == 27 and sum(s["sec"] for s in items) == 574, "Script timing or cue count")
-    print(f"Verified 11 slides, {count} cues, 5 script pages and 11 speaker-copy pages.")
-    print("Verified two native charts and their Excel data, three batches, two update batches and 23 links.")
-    print("Verified the 8-page paper, five tool evaluations and all 19 combined PDF pages.")
+    check(count == 35 and sum(s["sec"] for s in items) == 600, "Script timing or cue count")
+    print(f"Verified 14 slides, {count} cues, 6 script pages and 14 speaker-copy pages.")
+    print("Verified two native charts and their Excel data, three batches and two update batches.")
+    print("Verified the 8-page paper, five tool evaluations and the three-by-three teaching example.")
 
 
 def main():

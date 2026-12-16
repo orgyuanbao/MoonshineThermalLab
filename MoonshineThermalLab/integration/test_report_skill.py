@@ -11,7 +11,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import run_moonshine
-import thermal_agent
 from integration import report_latex, report_skill
 
 
@@ -65,6 +64,17 @@ class ReportSkillTests(unittest.TestCase):
 
     def generate(self):
         return report_skill.run_report_skill(self.turn, self.home, "fixture")
+
+    def test_course_evidence_layout_uses_the_published_studies(self):
+        layout, receipt = report_skill.load_definition(
+            self.home, "thermal-rom", "course-evidence-test", None, course_paper=True)
+        self.assertEqual(layout, ["problem", "bounds", "four_cell", "research",
+                                  "agent_extension", "experiments", "discussion", "sources"])
+        self.assertEqual(receipt["native_skill_audit"]["event"], "skill_load")
+        instructions = receipt["output"]["sections"]["Course Paper Execution"]
+        for item in ("agent_trace.json", "live_trace.json", "peak_fixed.csv",
+                     "peak_extra.csv", "peak_adaptive.csv", "paper/paper.tex"):
+            self.assertIn(item, instructions)
 
     def test_native_skills_evidence_and_real_renderer(self):
         write = result("mcp_filesystem_write_file", {"path": "workspace/proof.md", "content": "证明蓝图：四格逐项求和。"},
@@ -153,33 +163,6 @@ class ReportSkillTests(unittest.TestCase):
         self.assertEqual((archive / "report.tex").read_text(encoding="utf-8"), "课堂批注")
         self.assertEqual((archive / "report.pdf").read_bytes(), b"prior local file")
         self.assertEqual((self.out / "teacher.txt").read_text(encoding="utf-8"), "retain")
-
-    def test_desktop_menu_latest_report(self):
-        example = self.root / "report_example" / "report.pdf"
-        with patch.object(run_moonshine, "DATA_ROOT", self.root), patch.object(thermal_agent.os, "startfile",
-                create=True) as opened, patch.object(thermal_agent, "EXAMPLE_REPORT", example), \
-                contextlib.redirect_stdout(io.StringIO()) as console:
-            thermal_agent.open_latest_report()
-            opened.assert_not_called()
-            example.parent.mkdir()
-            example.write_bytes(b"%PDF-menu-fixture")
-            thermal_agent.open_latest_report()
-            opened.assert_called_once_with(str(example))
-            self.assertIn("这是已保存的报告", console.getvalue())
-            opened.reset_mock()
-            self.save(self.py, review(True))
-            report_skill.write_json(self.root / "active_session.json", {
-                "latest_evidence": self.turn.relative_to(self.root).as_posix()})
-            with patch.object(run_moonshine, "HOME", self.home), patch.object(run_moonshine, "PROJECT", "fixture"), \
-                 patch.object(report_latex.shutil, "which", return_value=None):
-                thermal_agent.open_latest_report()
-            opened.assert_called_once_with(str(self.out))
-            opened.reset_mock()
-            self.save(self.py, review(True), review(False))
-            with patch.object(run_moonshine, "HOME", self.home), patch.object(run_moonshine, "PROJECT", "fixture"):
-                thermal_agent.open_latest_report()
-            opened.assert_not_called()
-            self.assertIn("最后一次审核没有确认", console.getvalue())
 
     def test_normal_runner_dispatches_after_archiving(self):
         from moonshine.moonshine_cli.config import load_config

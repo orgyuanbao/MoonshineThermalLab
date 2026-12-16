@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFINITION = ROOT / "project_skills" / SLUG / "SKILL.md"
 # Hash the full installed definition (including frontmatter) with LF line endings.
 PREVIOUS_RELEASES = {
+    "fad24b0f7f864125e8ca17b1b3718a4ad30943931e0d6695b88a44a3065ee36d",  # earlier installed layout
     "76501f76335d412a6d790517b3375908a1a93dd0738eafa9739de6e5364c3f62",  # single-round report
     "263ecd25b17e8a0712682d0dafe485c6758ca40cc6bbc556a139abee0c63ce4b",  # seven-section paper
 }

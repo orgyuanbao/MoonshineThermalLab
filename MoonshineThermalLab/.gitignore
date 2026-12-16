@@ -11,12 +11,14 @@
 **/.env.*
 !/.env.example
 thermal/bound_agent_runs/
-thermal/home/config/
-thermal/reproductions/
-thermal/papers/
-reproduction_runs/
-thermal/report/build/
-thermal/report/build_draft/
+thermal/local_home/
+thermal/model.json
+thermal/active_session.json
+thermal/checks/
+thermal/evidence/
+thermal/checkpoints/
+thermal/requests/
+**/private/
 *.aux
 *.log
 *.out
@@ -25,19 +27,3 @@ thermal/report/build_draft/
 *.fdb_latexmk
 *.synctex.gz
 *.tmp
-
-# Newly generated local agent state and per-run provider traffic
-thermal/active_session.json
-thermal/model.json
-thermal/home/databases/
-thermal/home/sessions/
-thermal/home/config/
-thermal/home/projects/*/memory/
-thermal/evidence/
-thermal/checkpoints/
-thermal/requests/
-
-# Locally created Moonshine tools, skills, settings, and knowledge stores
-thermal/home/*
-!thermal/home/projects/
-thermal/home/projects/general/

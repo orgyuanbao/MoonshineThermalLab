@@ -23,16 +23,15 @@ from unittest.mock import patch
 from integration.residual_tool import TOOL_NAME, completed_search, register_residual_tool
 
 ROOT = Path(__file__).resolve().parent
-DATA_ROOT = ROOT
-HOME = ROOT / "home"
+DATA_ROOT = ROOT / "thermal"
+HOME = DATA_ROOT / "local_home"
 SOURCE = ROOT / "source"
-PROJECT = "harmony-active-ranging"
-TITLE = "Moonshine 鸿蒙定位研究试用"
+PROJECT = "thermal-rom"
+TITLE = "Moonshine · 离散导热方程的残差上界"
 CONTINUE_PROMPT = (
-    "继续同一鸿蒙定位数学子问题。先读取项目研究记忆和第一轮程序，针对最坏误差、"
-    "阈值等号、多次测量或程序精确性寻找反例和漏洞，实际运行复核并修订。"
-    "保留原程序版本和失败信息。用 verify_overall(scope='intermediate',review_count=1)"
-    "审核修订后的局部结论，保存中文复核说明。"
+    "继续研究方板导热误差的双峰界。读取上一轮证据，选择一条尚待证明的断言，"
+    "给出证明或可复算的反例。区分有限枚举与连续换热区间的结论。"
+    "用 verify_overall(scope='intermediate', review_count=1) 核对本轮进展。"
 )
 ENTRYPOINT = None
 COMMIT = "bb0e4aa025fdcc5297fff1025ab4876f120ed615"

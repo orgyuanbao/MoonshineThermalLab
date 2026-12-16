@@ -4,3 +4,8 @@ __pycache__/
 .env*
 .pytest_cache/
 work/
+~$*
+**/private/
+**/credentials.json
+**/auth.json
+*.zip

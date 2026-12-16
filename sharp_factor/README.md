@@ -4,7 +4,7 @@
 
 [课程论文 PDF](paper/paper.pdf) · [LaTeX 源文件](paper/paper.tex) · [智能体控制器](https://github.com/orgyuanbao/MoonshineThermalLab/blob/main/MoonshineThermalLab/integration/bound_agent.py) · [五轮记录](results/agent_trace.json) · [新批次数据](results/peak_extra.csv)
 
-## 自己运行智能体
+## 离线演示
 
 推荐 Python 3.12。克隆全部仓库后进入 `sharp_factor` 目录，或完整解压独立包并进入解压目录。双击 Windows 的「课堂演示.cmd」，或在终端运行以下命令。
 
@@ -21,28 +21,24 @@ python -B -X utf8 reproduce.py
 
 第二条命令直接校验文件、检验工具及实验汇总。两条命令都离线运行。
 
-## 一次选择是怎样产生的
-
 我们实现了保存历史记录、校验参数、拦截重复请求和管理计算预算的控制器，以及 [有理数检验工具](factor_tool.py)。GPT-6.3 通过 Codex 接入，提出要试的网格、档位和倍数。Moonshine 的 ToolManager.dispatch 调用程序。程序对换算矩阵的各行求绝对值之和，给出最大值、所在格子和实现它的参考向量。
 
 第一轮在四格网算出 5483/3131。第二轮模型拿这个分数测试九格，最大比值升至 299/155，最坏位置从角格移到中心格。前三轮扩大网格，后两轮补中间档。第六次回复归纳规律。早期的 [DeepSeek 4.1 两次调用](https://github.com/orgyuanbao/MoonshineThermalLab/blob/main/MoonshineThermalLab/residual_study/agent_extension/live_trace.json) 按预先规定的条件切换两条公式。由第 90 组反例到连续换热参数上的证明，见论文第 5 页。
 
 ## 重新调用模型
 
-若需重新请求模型，使用已登录的 Codex CLI 和账号可访问的模型。下方第一条命令会向模型服务发送研究请求并消耗相应额度，目标目录须为空。私有日志单独留在新运行目录。
+使用已登录的 Codex CLI 和账号可用的模型。第一条命令发起新研究，使用模型额度，输出目录须为空。第二条命令复核生成的记录。私有日志保留在运行目录。
 
 ~~~console
 python -B -X utf8 research_agent.py --live new_run --model gpt-6.3-astra
 python -B -X utf8 research_agent.py --trace new_run/agent_trace.json
 ~~~
 
-## 得到的上界
+## 数值实验与复现
 
 四边换热系数各在 0.2 到 5 之间，每条边取常数。将带符号的残差放进固定的最弱换热方程得到参考场。只知道它的最大绝对值时，所有网格共用的最小放大系数是 1.96。给定网格时的最小系数分别为 1（单格）、5483/3131（四格）和 (98n+5)/(50n+5)（每边 n≥3 格）。
 
 对 n≥3，再记下参考场正峰和负峰幅值中较大的 M 和较小的 m。给定这两个峰的最小上界为 M + [48n/(50n+5)]m。取一个内格为绝对值较大的峰，整圈边格为另一峰，四边换热最强时恰好取等。论文第 4 页给出证明。第 6 页展示如何用边格修正量进一步收紧估计。
-
-## 复现实验
 
 已验证的数值环境为 Python 3.12、NumPy 2.3.5 与 SciPy 1.18.1。以下命令先安装依赖，再从快照与参数重算论文的实验。三批共 2,304 个固定预测。前两批另有四种方法独立运行的 6,144 条更新记录。求解过程可以离线运行。
 
@@ -69,11 +65,7 @@ python -B -X utf8 reproduce.py --full
 
 原有两批保留 [原始方案](protocol.json)、[原始数据](results/fixed.csv) 和 [独立更新轨迹](results/adaptive.csv)。双峰界在同样工况上配对复算，见 [逐例记录](results/peak_fixed.csv) 和 [更新记录](results/peak_adaptive.csv)。[新增方案](peak_protocol.json) 使用固定种子 314159，保持预测器与阈值不变。历史批和原测试批的四种策略独立更新时，完整重算次数分别是 40、5、6、6 和 41、3、3、3。每次更新会改变后续预测，具体用时还取决于预处理和更新成本。
 
-## 导出独立包
-
 在此目录运行 `python -B build_bundle.py ../agent.zip` 可把源码、论文、输入、模型记录与所需的 Moonshine 文件一并打包。请指定尚不存在的 ZIP 文件。在另一台电脑上完整解压后即可从 `reproduce.py` 启动。
-
-## 资料与许可
 
 - [输入来源](inputs/provenance.json) 记录先前版本的文件与哈希。项目仓库为 [MoonshineThermalLab](https://github.com/orgyuanbao/MoonshineThermalLab)。
 - [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) 的源码、版本与许可位于共享依赖目录的 `source/`、`source_manifest.json` 和 `source/LICENSE`。在 Git 仓库中共享目录是 `../MoonshineThermalLab/`，独立包中对应 `core/`。映射见 [resources.py](resources.py)。本项目许可见 [LICENSE](LICENSE)。

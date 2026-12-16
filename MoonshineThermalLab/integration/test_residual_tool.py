@@ -62,11 +62,19 @@ class ResidualToolTests(unittest.TestCase):
             self.tools.dispatch(TOOL_NAME, {"candidate":"weak_signed"}, {
                 **self.runtime, "exposure":{"tools_include":runner.TOOLS}})
 
-    def test_thermal_runner_registers_definition_and_old_projects_keep_their_tools(self):
+    def test_default_project_has_the_course_problem_and_isolated_runtime(self):
+        self.assertEqual(runner.PROJECT, "thermal-rom")
+        self.assertIn(TOOL_NAME, runner.project_tools(runner.PROJECT))
+        task = (runner.DATA_ROOT / "problem.md").read_text(encoding="utf-8")
+        self.assertIn("双峰", task)
+        self.assertIn("48n/(50n+5)", task)
+        self.assertNotEqual(runner.HOME, runner.DATA_ROOT / "home")
+
+    def test_thermal_runner_registers_definition_only_for_thermal_project(self):
         from moonshine.providers import OfflineProvider
         with TemporaryDirectory() as root, patch.object(runner, "HOME", Path(root)/"home"), \
              patch("integration.codex_provider.CodexCLIProvider", return_value=OfflineProvider()):
-            for project in ("thermal-rom", "harmony-active-ranging"):
+            for project in ("thermal-rom", "unrelated-fixture"):
                 with patch.object(runner, "PROJECT", project):
                     cfg = runner.configure_home("offline-test")
                     app = runner.build_app("offline-test", Path(root)/"evidence")
