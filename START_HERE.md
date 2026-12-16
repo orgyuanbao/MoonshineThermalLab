@@ -1,6 +1,6 @@
 # 复现指南
 
-在仓库根目录使用 Python 3.12。五轮检验按记录中的模型选择重新计算，按回车逐轮推进，加 `--auto` 可连续运行。
+在仓库根目录使用 Python 3.12。五轮检验按记录中的模型选择重算，按回车逐轮推进，加 `--auto` 可连续运行。接着程序自动执行六轮本地策略和四批数据核验。
 
 ~~~console
 python -B -X utf8 sharp_factor/reproduce.py --demo
@@ -11,10 +11,11 @@ python -B -X utf8 sharp_factor/reproduce.py --demo
 | 五轮检验 | `python -B -X utf8 sharp_factor/reproduce.py --demo --auto` | 前两轮最大比值为 5483/3131 和 299/155 |
 | 两轮反例实验 | `python -B -X utf8 MoonshineThermalLab/residual_study/agent_extension/verify_live_trace.py` | 第 90 组出现反例，第二轮分块界通过 1,296 组检验 |
 | 论文图 3、图 4 和固定边界算例 | `python -B -X utf8 sharp_factor/paper_checks.py` | 135 组有理数检验、九格取等例、256 个散点和跨网格改判次数 |
-| 三种网格 | `python -B -X utf8 sharp_factor/reproduce.py --full` | 2,304 次固定预测与 6,144 行独立更新记录 |
-| 论文、图表和讲稿 | `python -B -X utf8 tools/verify_release.py` | 13 页论文、14 页投影片、35 段指示和口播 |
+| 零和残差与投影算例 | `python -B -X utf8 sharp_factor/balanced_agent.py`，随后运行 `python -B -X utf8 sharp_factor/verify_projection.py` | 六轮调用、45,028 行受限放大倍数、四批上界与误报分布 |
+| 三种网格 | `python -B -X utf8 sharp_factor/reproduce.py --full` | 3,072 次固定预测与 6,144 行独立更新记录 |
+| 论文、图表和讲稿 | `python -B -X utf8 tools/verify_release.py` | 17 页论文、15 页投影片、34 段动作与口播、四张原生数据图 |
 
-前三项只用 Python 标准库。后两项需要先安装依赖。
+前四项只用 Python 标准库。后两项需要先安装依赖。
 
 ~~~console
 python -m pip install -r sharp_factor/requirements.txt pypdf==6.21.4

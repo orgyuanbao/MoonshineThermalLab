@@ -134,7 +134,7 @@ def slides(path):
     source = "ppt/presentation.xml"
     targets = relations(parts, source, "slide")
     order = [targets[s.get(REL_ID)] for s in parts[source].findall("./{*}sldIdLst/{*}sldId")]
-    check(len(order) == len(set(order)) == 14, "PPTX: expected 14 distinct slides")
+    check(len(order) == len(set(order)) == 15, "PPTX: expected 15 distinct slides")
     # Relationship order matters. Slide/notes filenames may be renumbered by PowerPoint.
     for name in order:
         slide = parts[name]
@@ -196,7 +196,7 @@ def script_sections(text, label, items):
 
 METRICS = ("two_endpoint", "sharp_factor", "two_peak", "boundary_range")
 BATCHES = {"original": "历史批", "holdout": "原测试批", "extension": "新增批"}
-CHART_LABELS = ["倍数界", "双峰界", "边界修正界"]
+CHART_LABELS = ["倍数界", "双峰界", "边界修正"]
 
 
 def payload(path):
@@ -204,7 +204,7 @@ def payload(path):
 
 
 def fixed_predictions(base, paper):
-    """Reconstruct the two slide charts, the README counts and Tables 4 and 5 from the CSVs."""
+    """Reconstruct the paired comparison, README counts and Tables 4, 5 and 7 from the CSVs."""
     spec = payload(base / "peak_protocol.json")
     results = base / "results"
     first = payload(results / "peak_summary.json")
@@ -252,12 +252,11 @@ def fixed_predictions(base, paper):
                 check(not missed and all(values[method][k] == v for k, v in counts.items()),
                       f"{stream}/{size}/{method}: count mismatch")
             table += ("合计" if size == "all" else f"{size}×{size}") + "".join(map(str, [exceeded, *alarms]))
-        check(table in report[11], f"Paper Table 4 differs from {stream} data")
+        check(table in report[13], f"Paper Table 5 differs from {stream} data")
         md_row = "|" + "|".join(map(str, [label, exceeded, *false])) + "|"
         check(all(md_row in md for md in guides), f"README differs from {stream} data")
         if stream != "original":
-            check("、".join(map(str, false[1:])) in report[0], f"Paper abstract: {stream}")
-            plot.append((label + "误报次数", CHART_LABELS, false[1:]))
+            plot.append((label, CHART_LABELS, false[1:]))
         if stream != "extension":
             runs = []
             for method in METRICS:
@@ -270,20 +269,20 @@ def fixed_predictions(base, paper):
                             previous["totals"][stream]["adaptive"][method])
                 check(count == expected["fallbacks"], f"{stream}/{method}: update count mismatch")
                 runs.append(count)
-            check(label + "".join(map(str, runs)) in report[12], f"Paper Table 5: {stream}")
+            check(label + "".join(map(str, runs)) in report[16], f"Paper Table 7: {stream}")
 
     # The paper counts repeated decisions separately and also gives unique conditions.
     switches = [r for r in fixed if r["stream"] == "extension"
                 and float(r["two_peak"]) <= tau < float(r["sharp_factor"])]
     params = {(r["left"], r["right"], r["bottom"], r["top"]) for r in switches}
-    check(f"{len(switches)}次改判涉及{len(params)}组" in report[11],
+    check(f"{len(switches)}次改判涉及{len(params)}组" in report[13],
           "Changed predictions and distinct parameter sets in the paper")
     row = next(r for r in fixed if (r["stream"], r["n"], r["index"]) == ("holdout", "48", "37"))
     ratios = [float(row[k]) / tau for k in (*METRICS[1:], "error")]
-    check(all(f"{v:.4f}" in report[9] for v in ratios), "Paper Table 3: example mismatch")
+    check(all(f"{v:.4f}" in report[11] for v in ratios), "Paper Table 4: example mismatch")
     peaks = [float(row[k]) / tau for k in ("pos", "neg")]
     check([f"{x:.2%}" for x in peaks] == ["63.16%", "22.15%"], "Slide 7: peak values")
-    return {7: [("相当于允许误差的百分比", CHART_LABELS + ["实际误差"], ratios)], 8: plot}
+    return {7: [("占容差的百分比", CHART_LABELS + ["实际误差"], ratios)], 8: plot}
 
 
 def check_chart(chart, workbook, spec, page, no):
@@ -313,47 +312,128 @@ def check_chart(chart, workbook, spec, page, no):
             check(len(actual) == 2*len(numbers)+1 and actual[:end] == [title, *categories]
                   and all(abs(float(a)-b) < 1e-12 for a, b in zip(actual[end:], numbers)),
                   f"Slide {no}: chart or workbook does not match experimental data")
-        shown = [f"{x:.2%}" if no == 7 else str(x) for x in numbers]
+        shown = [f"{x:.2%}" if no == 7 else f"{x:.3f}" if no == 13 else str(x) for x in numbers]
         check(all(x in page for x in shown + categories), f"Slide PDF {no}: chart labels or values")
+    if no in (7,13):
+        axis = chart.find(".//{*}catAx/{*}crossesAt")
+        check(axis is not None and float(axis.get("val")) == 1.,
+              f"Slide {no}: threshold must be drawn at one tolerance")
 
 
 def experiment_table(slide, history, page):
     table = slide.find(".//{*}tbl")
-    check(table is not None, "Slide 11: missing experiment table")
+    check(table is not None, "Slide 10: missing experiment table")
     records = [[compact(text_of(c)) for c in row.findall("./{*}tc")]
                for row in table.findall("./{*}tr")][1:]
-    check(len(records) == len(history), "Slide 11: incorrect number of rows")
+    check(len(records) == len(history), "Slide 10: incorrect number of rows")
     for i, (row, entry) in enumerate(zip(records, history), 1):
         res = entry["result"]
         ratio = res["max_ratio_on_grid"]
         grid = "×".join(map(str, res["grid"]))
         position = {2: "角格", 3: "中心格", 4: "内格"}[res["grid"][0]]
-        expected = [str(i), grid, str(len(res["boundary_levels"])),
+        expected = [f"第{i}轮", grid, f'{len(res["boundary_levels"])}档',
                     f"{float(Fraction(entry['arguments']['scale'])):.3f}",
                     f"{float(Fraction(ratio)):.3f}", position]
-        check(row == expected and "".join(row) in page, f"Slide 11: tool result {i} mismatch")
+        check(row == expected and "".join(row) in page, f"Slide 10: tool result {i} mismatch")
+
+
+def extension_checks(base, paper):
+    """Tie the six dispatches, both extra charts and the new paper tables to the archive."""
+    results = base/"results"
+    trace = payload(results/"balanced_trace.json")
+    rows = trace["history"]
+    check(trace["tool"]=="check_balanced_factor" and trace["status"]=="counterexample_found"
+          and "no language model" in trace["policy"] and len(rows)==6, "Unexpected balanced run")
+    check([rec["arguments"]["n"] for rec in rows]==[3,3,3,2,4,5]
+          and [rec["arguments"]["domain"] for rec in rows]==["all_strong","vertices"]+["continuous"]*4,
+          "Unexpected order of zero-sum checks")
+    for rec in rows[2:]:
+        result = rec["result"]
+        n = rec["arguments"]["n"]
+        top = result["certified_upper"]
+        check(top==result["attained_lower"]==result["maximizer"]["true_error_inf"]
+              and Fraction(result["max_nonvertex_control"])<Fraction(top)
+              and result["positive_denominators"]==result["checked_cases"]==(n+1)**4
+              and result["operator_rows"]==(n+1)**4*n*n, "Invalid control certificate")
+        check(sum(map(Fraction,result["maximizer"]["residual"]))==0, "Nonzero residual sum")
+        candidates = result["maximizing_vertices"]
+        check(len(set(map(tuple,candidates)))==4 and
+              all((sum(h)==1 if n<5 else sum(h[:2])==sum(h[2:])==1) for h in candidates),
+              "Wrong maximizing boundary combinations")
+        prefix = str(n) + "".join(f"{float(Fraction(result[k])):.6f}" for k in
+                                   ("all_strong_value","one_strong_value","adjacent_value"))
+        check(prefix + top + ("单强边" if n<5 else "相邻双强边") in paper[10][0],
+              f"Paper Table 3, n={n}")
+    check(sum(r["result"]["verified_scalar_identities"] for r in rows[2:])==762416,
+          "Identity count changed")
+    spec = payload(base/"projection_protocol.json")
+    summary = payload(results/"projection_summary.json")
+    check(digest(base/"projection_protocol.json")==summary["protocol_sha256"]
+          and spec["threshold"]==0.001 and spec["rank"]==8, "Invalid projection plan")
+    with (results/"projection_fixed.csv").open(encoding="utf8",newline="") as f:
+        records = list(csv.DictReader(f))
+    check(len(records)==3072, "Incomplete projection study")
+    labels = {**BATCHES,"validation":"第四批"}
+    guides = [compact((root/"README.md").read_text(encoding="utf8")) for root in (base,base.parent)]
+    for stream, label in labels.items():
+        part = [a for a in records if a["stream"]==stream]
+        check(len(part)==768 and {(int(a["n"]),int(a["index"])) for a in part}==
+              {(n,j) for n in (24,48,96) for j in range(256)}, f"Projection keys: {stream}")
+        for n in ("all","24","48","96"):
+            group = part if n=="all" else [a for a in part if a["n"]==n]
+            row = summary["batches"][stream][n]
+            actual = sum(float(a["error"])>.001 for a in group)
+            false = []
+            for k in spec["fixed"]:
+                false.append(sum(float(a[k])>.001>=float(a["error"]) for a in group))
+                check(not any(float(a[k])<=.001<float(a["error"]) for a in group)
+                      and row[k]["false"]==false[-1] and row[k]["missed"]==0 and row["actual"]==actual,
+                      f"Projection result: {stream}/{n}/{k}")
+            if n=="all" or stream=="validation":
+                term = label + ("" if n=="all" else f"{n}×{n}") + "".join(map(str,[actual,*false]))
+                check(term in paper[15][0], f"Paper Table 6: {stream}/{n}")
+            if n=="all":
+                suffix = "|"+"|".join(map(str,false))+"|"
+                check(all(any(line.endswith(suffix) for line in re.findall(
+                    re.escape(f"|{label}|{actual}|")+r"[^|]+\|(?:[0-9]+\|){5}",md)) for md in guides),
+                    f"Guide differs from {stream} projection study")
+                if stream=="validation":
+                    last_counts = false
+                    check(false==[158,79,72,46,17] and actual==9 and
+                          all(x in paper[0][0] for x in ("72次","17次","9次","256组")),
+                          "Validation figures in abstract")
+    example = next(a for a in records if (a["stream"],a["n"],a["index"])==("validation","48","65"))
+    values = [float(example[k])/.001 for k in ("boundary_range","safe_plain","safe_projected","error")]
+    check(all(f"{v:.4f}" in paper[15][0] for v in values), "Fourth batch example")
+    return {13:[("相当于容差的倍数",["原边界","无投影","加投影","实际误差"],values)],
+            14:[("第四批误报次数",["倍数界","双峰界","原边界","无投影","加投影"],last_counts)]}
 
 
 def presentation_page(text, n, where):
     text = compact(text)
-    landmarks = ("一张温度图", "38格", "残差和误差", "原来的倍数界", "11.92", "离散最大值原理",
-                 "原测试批第38组", "55.9%", "第90组", "GPT-6.3", "待检倍数", "11.86", "1.96",
-                 "ResidualBoundAgent")
-    check(landmarks[n-1] in text, f"{where}: wrong or missing content")
-    if n in (1, 14):
-        check(all(x in text for x in PRESENTER), f"{where}: presenter")
-    if n == 1:
-        check("一张温度图最多会错多少" in text, f"{where}: cover")
-    if n == 7:
-        check(all(t in text for t in ("63.16%", "22.15%", "84.38%", "57.63%")), f"{where}: example")
-    if n == 8:
-        check(all(t in text for t in ("127次", "56次", "21次")), f"{where}: extension batch")
-    if n == 10:
-        check(text.count("5483/3131") == 2 and "299/155" in text, f"{where}: agent decisions")
+    landmarks = {
+        1:(COURSE,"温度预测最多会错多少",*PRESENTER),
+        2:("0.000147","38格","0.001","右上角"),
+        3:("残差","0.2","0.1","方板导热方程"),
+        4:("残差上界研究智能体","自研控制器","Moonshine","DeepSeek4.1","GPT-6.3","自研规则","6轮"),
+        5:("两张九格图","19.60","容差为12"),
+        6:("双峰界","离散最大值原理","19.29","11.86","四边散热都最强时"),
+        7:("第38组","63.16%","22.15%","84.38%","57.63%"),
+        8:("55.9%","127次","56次","21次"),
+        9:("第90组","0.742","0.457","1,296","分块双端点界"),
+        10:("GPT-6.3","待检倍数","1.929","1.937","系数绝对值之和"),
+        11:("第90组","1.625","加权中位数","总和为零"),
+        12:("Bernstein","相邻两条强边","1.765930","1.770368"),
+        13:("第66组","八维预测","能量投影","0.831"),
+        14:("72次降到17次","9次","26次","29次","768次"),
+        15:("什么时候能接受一张温度图","误差上界≤容差","谢谢大家"),
+    }
+    for term in landmarks[n]:
+        check(term in text, f"{where}: missing {term}")
     if n < 9:
         check(not CASE_90.search(text), f"{where}: early counterexample")
-    if n == 9:
-        check(CASE_90.search(text) and "0.742" in text, f"{where}: missing counterexample")
+    if n == 1:
+        check(text == COURSE+"温度预测最多会错多少?"+"".join(PRESENTER), "Unexpected text on cover")
 
 
 def deck_content(path, charts, deck):
@@ -370,19 +450,25 @@ def deck_content(path, charts, deck):
     for no, source in enumerate(order, 1):
         layouts = list(relations(parts, source, "slideLayout").values())
         check(len(layouts) == 1, f"Slide {no}: missing layout")
-        headings = [compact(e.get("descr", "")) for e in parts[layouts[0]].findall(".//{*}cNvPr")
-                    if e.get("descr", "").startswith("PART")]
-        if no in (1, 14):
-            check(not headings, f"Slide {no}: unexpected section")
+        layout = parts[layouts[0]]
+        masters = list(relations(parts,layouts[0],"slideMaster").values())
+        check(len(masters)==1, f"Slide {no}: missing master")
+        if no in (1,15):
+            check(any("概念" in x.get("descr","") for x in layout.findall(".//{*}cNvPr")),
+                  f"Slide {no}: missing illustrative plate")
         else:
-            check(headings == ["PART1选题介绍" if no <= 5 else "PART2目前进展"],
-                  f"Slide {no}: wrong section")
-        if no == 1:
-            check(any(COURSE in e.get("descr", "") for e in parts[source].findall(".//{*}cNvPr")),
-                  "Slide 1: missing course wordmark")
-        if no == 14:
-            check(any(e.get("descr") == "ENDING" for e in parts[source].findall(".//{*}cNvPr")),
-                  "Slide 14: missing closing wordmark")
+            check(bool(layout.findall(".//{*}ph[@type='title']")), f"Slide {no}: no title placeholder")
+            check(len(layout.findall(".//{*}fld[@type='slidenum']"))==1, f"Slide {no}: number field")
+            if no not in (6,11):
+                check(any("同济大学" in x.get("descr","") for x in parts[masters[0]].findall(".//{*}cNvPr")),
+                      f"Slide {no}: missing university mark")
+        shapes = parts[source]
+        check(len(shapes.findall(".//{*}oMath"))=={3:2,5:1,6:3,11:2,13:1}.get(no,0),
+              f"Slide {no}: editable math count")
+        check(len(shapes.findall(".//{*}tbl"))=={4:1,5:2,9:3,10:1,12:2}.get(no,0),
+              f"Slide {no}: editable table count")
+        if no==2:
+            check(len(shapes.findall(".//{*}pic"))==3, "Slide 2: three heatmaps expected")
         chart_links = relations(parts, source, "chart")
         refs = parts[source].findall(".//{*}chart")
         check(len(refs) == len(chart_links) == int(no in charts), f"Slide {no}: chart count")
@@ -395,28 +481,31 @@ def deck_content(path, charts, deck):
             check_chart(parts[name], workbook, charts[no], deck[no-1][0], no)
 
 
-def teaching_example(slide, history, n):
-    """Check the editable boards against the certified second-round maximizer."""
-    witness = history[1]["result"]["maximizer"]
-    v = witness["weak_solution"]
-    check(v == [-1] * 4 + [1] + [-1] * 4 and witness["boundaries"] == ["5"] * 4,
-          "Second-round maximizer changed")
-    grids = [[int(compact(text_of(cell))) for cell in table.findall(".//{*}tc")]
+def teaching_example(slide, history, n, base):
+    """Match the displayed matrices to exact vectors, reversing the stored y direction."""
+    grids = [[compact(text_of(c)) for c in table.findall(".//{*}tc")]
              for table in slide.findall(".//{*}tbl")]
-    scaled = [10*x for x in v]
-    mixed = [10 if x > 0 else -2 for x in v]
-    check(grids == ([v, scaled, mixed] if n == 12 else [scaled, mixed]),
-          f"Slide {n}: grid does not match the teaching example")
-    text = compact(text_of(slide))
-    if n == 4:
-        check(text.count("1.96×10=19.60") == 2, "Slide 4: one-peak estimate")
-    elif n == 5:
-        check("10+0.96×2=11.92" in text, "Slide 5: uniform two-peak estimate")
-    else:
-        coefficient = Fraction(48 * 3, 50 * 3 + 5)
-        bound = 10 + coefficient * 2
-        check(bound == Fraction(1838, 155) and f"{float(bound):.2f}" in text,
-              "Slide 12: sharp three-by-three estimate")
+    if n==5:
+        witness = history[1]["result"]["maximizer"]
+        v = witness["weak_solution"]
+        check(v==[-1]*4+[1]+[-1]*4 and witness["boundaries"]==["5"]*4, "Nine-cell witness")
+        check([[int(c) for c in g] for g in grids]==
+              [[10*x for x in v],[10 if x>0 else -2 for x in v]], "Slide 5: reference fields")
+        check("1.96×10=19.60" in compact(text_of(slide)), "Slide 5: common coefficient")
+    elif n==6:
+        numbers = [10 + Fraction(144,155)*q for q in (10,2)]
+        check(numbers[1]==Fraction(1838,155) and
+              all(f"{float(q):.2f}" in compact(text_of(slide)) for q in numbers), "Slide 6: attainment")
+    elif n==9:
+        expected = [[1,1,-1,-1],[21/46,21/46,-21/46,-21/46],[63/538,63/538,-399/538,-399/538]]
+        check([[float(x) for x in g] for g in grids]==[[round(x,3) for x in h] for h in expected],
+              "Slide 9: misplaced cell or incorrect sign")
+    elif n==12:
+        trace = payload(base/"results/balanced_trace.json")
+        v = list(map(int,trace["history"][-1]["result"]["maximizer"]["weak_solution"]))
+        upper = [x for j in reversed(range(5)) for x in v[5*j:5*j+5]]
+        check([[int(x) for x in g] for g in grids]==[[-1]*5+[0,0,1,0,0]+[0]*10+[1]*5,upper],
+              "Slide 12: incorrect zero-sum witnesses")
 
 
 def release_files(root):
@@ -461,10 +550,10 @@ def verify(root):
     check_public(tex, "paper.tex")
     check("plate.pdf" in tex and r"\end{document}" in tex, "paper.tex: missing figure or document end")
     read_pdf(base / "paper/plate.pdf", 1)
-    paper = read_pdf(base / "paper/paper.pdf", 13)
+    paper = read_pdf(base / "paper/paper.pdf", 17)
     sections = re.findall(r"\\section\{([^{}]+)\}", tex)
     check(len(sections) == 4 and all(title in paper[k-1][0] for k, title in
-                                      zip((1, 3, 6, 10), sections)), "Paper section headings")
+                                      zip((1, 3, 6, 12), sections)), "Paper section headings")
     # pypdf concatenates the numerator and denominator in stacked fractions on page 8.
     landmarks = {3: ("图2", "DeepSeek4.1", "第90组", "399/538"),
                  4: ("GPT-6.3", "check_operator_factor", "5483/3131"),
@@ -473,10 +562,14 @@ def verify(root):
                  7: ("图3", "19.60", "11.92", "1838/155", "11.86"),
                  8: ("固定边界下有精确公式", "35831", "1838155"),
                  9: ("定理2", "四格网的最优双峰界", "1.96"),
-                 10: ("表3", "第38组", "第28组"),
-                 11: ("图4", "第38组", "第28组", "203", "28", "25"),
-                 12: ("表4", "71次改判涉及36组", "55.9%"),
-                 13: ("表5", "paper_checks.py", "参考文献与项目来源")}
+                 10: ("中位数", "四格网", "1621"),
+                 11: ("表3", "Bernstein", "437/269", "762416", "45028"),
+                 12: ("表4", "第38组", "第28组"),
+                 13: ("图4", "第38组", "第28组", "203", "28", "25"),
+                 14: ("表5", "71次改判涉及36组", "55.9%"),
+                 15: ("正交", "能量投影", "23/17", "26.7MiB"),
+                 16: ("表6", "第66组", "第147组", "55次误报", "26组散热条件"),
+                 17: ("表7", "reproduce.py", "参考文献与项目来源")}
     for page_no, terms in landmarks.items():
         for term in terms:
             check(term in paper[page_no-1][0], f"Paper page {page_no}: missing {term}")
@@ -490,13 +583,15 @@ def verify(root):
               entry["result"]["max_ratio_on_grid"] in "".join(p[0] for p in paper),
               "Tool request, evaluation or paper ratio mismatch")
     charts = fixed_predictions(base, paper)
+    charts.update(extension_checks(base, paper))
 
-    deck = read_pdf(room / (TALK + ".pdf"), 14)
+    deck = read_pdf(room / (TALK + ".pdf"), 15)
     deck_content(room / (TALK + ".pptx"), charts, deck)
     items = json.loads((room / "script.json").read_text(encoding="utf-8-sig"))
-    check(isinstance(items, list) and len(items) == 14, "script.json: expected 14 sections")
+    check(isinstance(items, list) and len(items) == 15, "script.json: expected 15 sections")
     for n, item in enumerate(items, 1):
-        check(item["n"] == n, f"script.json: wrong number for slide {n}")
+        check(item["n"] == n and compact(item["title"]) in deck[n-1][0],
+              f"script.json: wrong number or heading for slide {n}")
         check_public(json.dumps(item, ensure_ascii=False), f"script.json slide {n}")
         check(not re.search(r"论文第[0-9、\s]+页", "".join(item["sources"])),
               f"Slide {n}: cite the numbered theorem, formula or figure after repagination")
@@ -504,13 +599,13 @@ def verify(root):
             check(not CASE_90.search(compact(str(item))), f"script.json slide {n}: early counterexample")
     word = office(room / (SPEECH + ".docx"))
     script_sections(text_of(word["word/document.xml"]), "DOCX", items)
-    speech = read_pdf(room / (SPEECH + ".pdf"), 6)
+    speech = read_pdf(room / (SPEECH + ".pdf"), 7)
     script_sections("".join(p[0] for p in speech), "Script PDF", items)
 
     pair_path = room / "上台对照稿_投影片与逐字稿.pdf"
-    paired = read_pdf(pair_path, 14)
+    paired = read_pdf(pair_path, 15)
     reader = PdfReader(pair_path)
-    check(len(reader.outline) == 14, "Presenter copy: expected 14 bookmarks")
+    check(len(reader.outline) == 15, "Presenter copy: expected 15 bookmarks")
     for n, (slide, notes) in enumerate(slides(room / (TALK + ".pptx")), 1):
         presentation_page(text_of(slide), n, f"PPTX slide {n}")
         presentation_page(deck[n - 1][0], n, f"Slide PDF page {n}")
@@ -527,16 +622,16 @@ def verify(root):
         elif n == 9:
             check(CASE_90.search(compact("".join(b["say"] for b in items[n - 1]["beats"]))),
                   "Slide 9: counterexample missing from narration")
-        if n in (4, 5, 12):
-            teaching_example(slide, history, n)
-        if n == 11:
+        if n in (5, 6, 9, 12):
+            teaching_example(slide, history, n, base)
+        if n == 10:
             experiment_table(slide, history, deck[n - 1][0])
 
     count = sum(len(s["beats"]) for s in items)
-    check(count == 35 and sum(s["sec"] for s in items) == 600, "Script timing or cue count")
-    print(f"Verified 14 slides, {count} cues, 6 script pages and 14 speaker-copy pages.")
-    print("Verified two native charts and their Excel data, three batches and two update batches.")
-    print("Verified the 13-page paper, five tool evaluations and the three-by-three teaching example.")
+    check(count == 34 and sum(s["sec"] for s in items) == 600, "Script timing or cue count")
+    print(f"Verified 15 slides, {count} cues, 7 script pages and 15 speaker-copy pages.")
+    print("Verified four editable charts, embedded workbooks, four fixed batches and two update batches.")
+    print("Verified the 17-page paper, five model-led and six deterministic calls, and the three example grids.")
 
 
 def main():

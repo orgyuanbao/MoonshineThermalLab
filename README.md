@@ -3,9 +3,9 @@
 [![自动检查](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-326a98)](sharp_factor/README.md)
 
-**一张温度图，最多会错多少？** ResidualBoundAgent 在不同网格和散热条件下寻找误差最大的排列。根据这些排列，我们推导出双峰界，让程序在完整求解前判断整张温度图能否达到精度要求。
+**用残差检查一张温度图，提前判断哪些预测需要重算。** Residual Bound Agent 搜索最坏的误差排列，给出可以代回方程的例子。它在四格网上找到的第 90 组反例，后来恰好给出了零和残差下的最优放大倍数。
 
-[运行智能体](#运行智能体) · [五轮检验](sharp_factor/results/agent_trace.json) · [论文 PDF](sharp_factor/paper/paper.pdf) · [汇报 PPT](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [逐页对照](MoonshineThermalLab/classroom/上台对照稿_投影片与逐字稿.pdf)
+[运行智能体](#运行智能体) · [模型五轮](sharp_factor/results/agent_trace.json) · [零和六轮](sharp_factor/results/balanced_trace.json) · [论文 PDF](sharp_factor/paper/paper.pdf) · [汇报 PPT](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [逐页对照](MoonshineThermalLab/classroom/上台对照稿_投影片与逐字稿.pdf)
 
 | 快速预测 | 同网格完整解 | 逐格绝对误差 |
 | :---: | :---: | :---: |
@@ -28,8 +28,9 @@ python -B -X utf8 reproduce.py --demo
 
 | 你想做什么 | 在 `sharp_factor` 目录中运行 |
 | --- | --- |
-| 连续复核五轮检验 | `python -B -X utf8 reproduce.py --demo --auto` |
-| 检查文件、数学算例和三批结果 | `python -B -X utf8 reproduce.py` |
+| 用本地规则和 Moonshine 搜索零和残差的最坏情形 | `python -B -X utf8 balanced_agent.py` |
+| 连续回放五轮模型决策，并执行六轮本地搜索 | `python -B -X utf8 reproduce.py --demo --auto` |
+| 检查文件、数学算例和四批结果 | `python -B -X utf8 reproduce.py` |
 | 重算三种网格的预测和独立更新 | `python -m pip install -r requirements.txt`，随后执行 `python -B -X utf8 reproduce.py --full` |
 | 生成含智能体、运行依赖、论文和原始数据的独立包 | `python -B build_bundle.py ../agent.zip`，输出文件须为新文件 |
 
@@ -37,14 +38,15 @@ python -B -X utf8 reproduce.py --demo
 
 | 组件 | 具体分工 |
 | --- | --- |
-| 自研[研究控制器](MoonshineThermalLab/integration/bound_agent.py)和[模型接口](sharp_factor/research_agent.py) | 保存历史结果，校验参数，拦截重复请求，控制轮数，把每轮结果交给模型。 |
+| 自研[研究控制器](MoonshineThermalLab/integration/bound_agent.py)和[模型接口](sharp_factor/research_agent.py) | 保存历史结果，校验参数，拦截重复请求，控制轮数，把结果反馈给模型或本地策略。 |
 | GPT-6.3 | 通过 Codex CLI 请求 `gpt-6.3-astra`，根据上轮结果选择网格、换热系数档位和待检倍数。 |
-| [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) | 通过 `ToolManager.dispatch` 把模型提出的工具调用交给本地程序。 |
+| [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) | 通过 `ToolManager.dispatch` 把模型或策略提交的请求交给已注册的数学工具。 |
 | 自研[有理数检验器](sharp_factor/factor_tool.py) | 精确求矩阵的最大绝对行和，返回最坏比值、对应格子和达到该值的参考场。 |
+| 自研[零和检验器与决策规则](sharp_factor/balanced_agent.py) | 比较端点与连续区间，检验单强边猜想，并保存六轮最坏情形与精确分数。 |
 
 [早期的两轮 DeepSeek 4.1 实验](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)按事先约定的条件切换公式，第 90 组给出了条纹残差反例。后续五轮检验提供了推导线索，连续换热参数下的证明见[论文第 3 节](sharp_factor/paper/paper.pdf)。
 
-## 双峰界与实验结果
+## 两个峰能告诉我们什么
 
 取一张九格参考图，中心为 +10，外圈为 −2。假设允许误差为 12。只看最大幅值，统一上界为 **1.96 × 10 = 19.60**，需要重算。分别记录正负两峰，简式给出 **10 + 0.96 × 2 = 11.92**，这张图就可以通过。代入九格网的精确系数，上界为 **1838/155 ≈ 11.86**。四边换热系数都取 5 时，中心误差恰好达到这个值。
 
@@ -73,17 +75,32 @@ $$
 
 上述结论针对单位方板上的四邻接有限体积模型。四条边各取一个独立的常数换热系数 $h\in[0.2,5]$，边界面系数为 $2h/(2n+h)$，角格累加。证明用到离散最大值原理、行和估计和取等构造。[LaTeX 源码](sharp_factor/paper/paper.tex) · [精确算例](sharp_factor/verify_math.py) · [双峰界实现](sharp_factor/peak_study.py)
 
-每批取 256 组散热条件，每组在 24 × 24、48 × 48、96 × 96 三种网格上各算一次，共 768 次预测。四种方法判断的是同一批预测。上界超过 0.001，而实际最大误差仍在容差内，记一次误报。
+## 总残差为零时，哪几条边最坏
 
-| 批次 | 实际超标 | 原分块界误报 | 倍数界误报 | 双峰界误报 | 边界修正界误报 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 历史批 | 19 | 749 | 158 | 77 | 74 |
-| 原测试批 | 5 | 763 | 142 | 63 | 55 |
-| 新增批 | 21 | 747 | 127 | 56 | 49 |
+原来的最坏排列允许整个外圈同号。加上总残差为零的条件，每格的符号需要相互平衡。我们用加权中位数算出固定边界下的最大比值，再把四个连续变化的边界系数写成 Bernstein 多项式，逐项证明上界。四格网的新系数恰为 **437/269**，第 90 组取等。
 
-新增批中，双峰界比倍数界减少 **71 次误报（55.9%）**，涉及 36 组不同的散热条件。进一步利用边界信息又减少 **7 次**误报。三批共 2,304 个预测，四种方法均检出了全部 45 个超标组合。[前两批逐例数据](sharp_factor/results/peak_fixed.csv) · [新增批逐例数据](sharp_factor/results/peak_extra.csv) · [新增实验方案](sharp_factor/peak_protocol.json)
+每边 2 至 4 格时，一条边最强、其余三条最弱就是最坏组合。每边 5 格时，单强边算出 **1.765930**，相邻两条强边达到 **1.770368**。第六轮返回了推翻单强边猜想的方板。[复算六轮](sharp_factor/balanced_agent.py) · [查看原始向量](sharp_factor/results/balanced_trace.json) · [推导与四个精确值](sharp_factor/paper/paper.pdf#page=10)
 
-独立更新实验另行比较每次重算后更新预测模型的效果。四种策略在原测试批分别重算 **41、3、3、3** 次。更新会改变后续预测，重算次数与固定预测中的误报数分别统计。[原有三种策略](sharp_factor/results/adaptive.csv) · [双峰策略](sharp_factor/results/peak_adaptive.csv)
+## 投影修正怎样减少误报
+
+八维降阶预测满足残差与基空间正交。对参考场做一次能量投影，重新估计剩下的误差。第四批第 66 组的 48 × 48 网格上，以容差为 1，原边界上界是 **1.586**，多算一次边界影响降到 **1.275**，加投影后为 **0.831**。这时就能接受预测。随后核对完整方程，实际误差是 **0.621**。
+
+上界超过容差，而完整解表明预测已经达标，记为一次误报。每批 256 组参数，在 24 × 24、48 × 48 和 96 × 96 三种网格上分别计算。比较使用同一八维基、同一张预测和同一容差 0.001。表中“实际超标”来自完整解，其余各列为误报次数。破折号表示第四批未运行早期分块方案。
+
+| 批次 | 实际超标 | 原分块 | 倍数界 | 双峰界 | 原边界修正 | 无投影 | 加投影 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 历史批 | 19 | 749 | 158 | 77 | 74 | 39 | 16 |
+| 原测试批 | 5 | 763 | 142 | 63 | 55 | 30 | 13 |
+| 新增批 | 21 | 747 | 127 | 56 | 49 | 20 | 8 |
+| 第四批 | 9 | — | 158 | 79 | 72 | 46 | 17 |
+
+四批共 3,072 次预测，五种全程使用的判据均检出 54 次真实超标。相对于原边界修正，投影修正少误报 196 次，涉及 92 组不同的参数。最后两列都采用新旧上界中较小的一个。
+
+第四批新抽的 256 组条件中，原边界修正误报 72 次，投影修正剩 17 次。少报的 55 次涉及 26 组条件，9 次真实超标来自 3 组条件。每个网格要预存 4n−4 个边界响应列，计算和存储开销见[论文表 6 及讨论](sharp_factor/paper/paper.pdf#page=16)。
+
+[实验方案](sharp_factor/projection_protocol.json) · [逐例 CSV](sharp_factor/results/projection_fixed.csv) · [按批次及网格汇总](sharp_factor/results/projection_summary.json) · [投影算法](sharp_factor/projection_study.py)
+
+独立更新实验另行比较每次重算后更新预测模型的效果。分块、倍数、双峰、原边界修正四种策略在原测试批分别重算 **41、3、3、3** 次。更新会改变后续预测，重算次数与固定预测中的误报数分别统计。[原有三种策略](sharp_factor/results/adaptive.csv) · [双峰策略](sharp_factor/results/peak_adaptive.csv)
 
 [复现指南](START_HERE.md) · [研究代码与数据](sharp_factor/) · [智能体与报告技能](MoonshineThermalLab/) · [汇报与打印材料](MoonshineThermalLab/classroom/) · [自动检查](.github/workflows/tests.yml)
 

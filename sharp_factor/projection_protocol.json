@@ -1,0 +1,49 @@
+{
+  "title": "One boundary correction for Galerkin residuals, with and without energy projection",
+  "version": 1,
+  "base": "peak_protocol.json",
+  "input": "inputs/frozen.npz",
+  "n": [
+    24,
+    48,
+    96
+  ],
+  "rank": 8,
+  "threshold": 0.001,
+  "batches": [
+    {
+      "stream": "original",
+      "seed": 20261027,
+      "count": 256
+    },
+    {
+      "stream": "holdout",
+      "seed": 20261213,
+      "count": 256
+    },
+    {
+      "stream": "extension",
+      "seed": 314159,
+      "count": 256
+    },
+    {
+      "stream": "validation",
+      "seed": 271828,
+      "count": 256
+    }
+  ],
+  "rule": "Use one exp(uniform(log(.2),log(5))) tuple per index for all grids, seed each stream separately using numpy.default_rng. All methods use the same eight-dimensional prediction. No basis updates.",
+  "plan": "The original, holdout and extension streams informed the study. Use the fourth stream once the formulas are fixed. No threshold tuning or seed selection.",
+  "baseline": "boundary_range = B(0)",
+  "corrections": "plain = B(v); projected = B(v - V solve(V.T A V,V.T D v)); D=A-Aw; a=v-Gw D t; u=a-t; z=(1-dw/d)u at boundary; B(t)=max(max a-min z,max z-min a).",
+  "fixed": [
+    "sharp_factor",
+    "two_peak",
+    "boundary_range",
+    "safe_plain",
+    "safe_projected"
+  ],
+  "safeguard": "For either correction use min(B(0),B(t)). Alarm exactly when the final bound is strictly above tau. Compute the raw corrections for all rows for comparison. Read full solutions after forming the decisions.",
+  "primary": "Count false alarms and missed threshold exceedances by grid and in total for each batch, paired by parameter tuple. A change at multiple grid sizes is not multiple independent conditions.",
+  "secondary": "Compare raw bounds, cases with a looser correction, numerical residual identities and storage for the boundary columns. No claim about net speed."
+}

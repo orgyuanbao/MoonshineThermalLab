@@ -59,7 +59,7 @@
 \vspace{3.4mm}
 {\linespread{1.08}\fontsize{10.8}{16.6}\selectfont\noindent
 {\ui\bfseries 摘要}\quad
-为判断方板上每一格的预测温度是否达标，我们用同一份残差求解四边换热系数均为 $0.2$ 的参考方程。自研的残差上界研究智能体在四格网上发现，参考场的最大幅值会低估实际误差。随后的五轮精确检验显示，网格从四格增至九格时，最坏位置从角格移到了中心格。对单位方板的四邻接有限体积模型，我们用离散最大值原理证明，四边换热系数各在 $[0.2,5]$ 内变化时，所有网格共用的最小放大系数为 $1.96$。记参考场正负两峰的幅值为 $M\ge m$。对 $n\times n$ 网格（$n\ge3$），给定两峰的最小上界为 $M+\frac{48n}{50n+5}m$。原测试批和新增批各有 256 组参数，每组在三种网格上计算。倍数界、双峰界、边界修正界在两批中分别误报 142、63、55 次和 127、56、49 次，实际超标的 5 次和 21 次均被检出。\par}
+快速计算方板温度后，怎样保证每一格的误差都在容差内？我们开发了残差上界研究智能体，用精确计算寻找候选不等式的反例。对四边换热系数独立取自 $[0.2,5]$ 的四邻接有限体积方程，令同一残差在最弱散热条件下的解为参考场。我们证明，所有方格网共用的最小误差放大系数为 $1.96$。若已知参考场正负两峰的幅值 $M\ge m$，则 $n\ge3$ 时的最小上界为 $M+\frac{48n}{50n+5}m$。加入残差总和为零的约束后，我们用加权中位数和 Bernstein 多项式求得 $n=2,3,4,5$ 的最优系数。前三种网格的最坏情形均为单边强散热，$5\times5$ 网格则为相邻两边强散热。对实际的八维降阶预测，我们利用残差正交性修正上界。在另取的 256 组参数、三种网格上，误报由 72 次降至 17 次，9 次真实超标均被检出。\par}
 \vspace{.4mm}
 \noindent{\ui\bfseries\fontsize{10.4}{14}\selectfont 关键词}\quad{\fontsize{10.5}{14}\selectfont 后验误差估计\quad 离散最大值原理\quad 诱导矩阵范数\quad 数学智能体}\par
 \vspace{2mm}\hrule height .38pt\relax\smallskip
@@ -102,11 +102,11 @@ $e$ 是同一网格上的逐格温升误差。$v$ 是同一份残差在最弱散
 \par 表~1 的三组计算都满足 $e=v$。如果保持残差不变，只加强一条边的散热，最大误差还会小于或等于 $\nrm v$ 吗？
 \clearpage
 \section{智能体如何寻找最坏排列}\label{sec:agent}
-我们开发了残差上界研究智能体（Residual Bound Agent）。每轮开始时，模型读入研究目标和已有记录，提出一组检验参数。我们编写的控制器检查请求，Moonshine\bu{4} 调用本地检验程序。程序把最坏比值或反例连同边界条件一起返回。模型据此决定下一步查什么。
+我们开发了残差上界研究智能体（Residual Bound Agent）。前两阶段由语言模型读入研究目标和已有记录，提出检验参数。我们编写的控制器检查请求，Moonshine\bu{4} 调用本地检验程序。程序把最坏比值或反例连同边界条件一起返回。第三阶段改用我们编写的规则，根据返回值选择下一组参数。
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\ui\fontsize{10.3}{14}\selectfont,
   item/.style={draw=black!76,line width=.55pt,minimum width=3.24cm,minimum height=1.32cm,align=center,inner sep=1.3pt}]
-\node[item] (m) at (0,0) {决策模型\\[-1pt]选择检验参数};
+\node[item] (m) at (0,0) {模型或规则\\[-1pt]选择检验参数};
 \node[item,fill=black!6] (c) at (3.94,0) {自研控制器\\[-1pt]检查请求与轮次};
 \node[item] (t) at (7.88,0) {Moonshine\\[-1pt]分派工具调用};
 \node[item,fill=black!6] (p) at (11.82,0) {自研检验程序\\[-1pt]求解并核对反例};
@@ -116,7 +116,7 @@ $e$ 是同一网格上的逐格温升误差。$v$ 是同一份残差在最弱散
 \draw[->,semithick] (p.south)--++(0,-.83)-| node[pos=.25,fill=white,inner xsep=7pt]{控制器写入检验记录，供下一轮读取} (m.south);
 \end{tikzpicture}
 \end{center}\vspace{-2.4mm}
-\capinfo{\textbf{图 2}\quad 智能体的工作流程。浅灰色标出我们编写的两个模块。两阶段共用控制器。}
+\capinfo{\textbf{图 2}\quad 智能体的工作流程。浅灰色标出控制与计算模块。三个阶段共用控制器。}
 \smallskip
 
 第一阶段通过阿里云百炼调用 DeepSeek 4.1。我们给模型规定了两步操作，先在四格网上检验 $\nrm e\le\nrm v$，一旦找到反例，就在同一组参数范围内改验分块双端点界。四条边各取 $1/5$ 或 $5$，四个格子的残差各取 $-1,0,1$，共有 $2^4\cdot3^4=1296$ 种组合。
@@ -189,7 +189,7 @@ $|(Hv)_i|\le\sum_j|H_{ij}|\cdot\nrm v$。要证明可以取等，选取绝对行
 
 这五轮一共得到三种网格上的精确分数。第五轮结束后，控制器收回工具列表，模型在第六次回复中提出，用逆矩阵的非负性估计边界项，有内格时试取 $C_n=2-\beta(1/5)/\beta(5)$。四格网缺少内格，模型将连续换热区间上的 $5483/3131$ 列为猜想。
 
-我们沿用第二轮的符号排列，保持中心值不变，令外圈负值的幅度降到原来的五分之一。此时$\nrm v$ 保持不变，中心误差却会改变。于是我们在推导统一倍数时，把正峰和负峰幅值分别保留到最后一步。
+我们沿用第二轮的符号排列，保持中心值不变，令外圈负值的幅度降到原来的五分之一。此时 $\nrm v$ 保持不变，中心误差却会改变。于是我们在推导统一倍数时，把正峰和负峰幅值分别保留到最后一步。
 \clearpage
 \linespread{1.32}\selectfont
 \section{双峰界与最优放大系数}\label{sec:main}
@@ -348,10 +348,81 @@ $|(Hv)_i|\le\sum_j|H_{ij}|\cdot\nrm v$。要证明可以取等，选取绝对行
 
 单格时方程退化为标量，最弱散热取等，$C_1=1$。当 $n\ge3$，$C_n=49/25-24/(250n+25)$ 随 $n$ 递增。结合四格结果，最小统一倍数为 $\sup_n C_n=49/25=1.96$，任一有限网格上的 $C_n$ 均小于它。
 \clearpage
+\linespread{1.30}\selectfont
+\phantomsection\label{sec:balanced}
+第 90 组反例的上排、下排残差恰好相消。若要求整张图的残差总和为零，四格网还会出现比它更坏的情形吗？这个问题也关系到降阶预测。用满列秩矩阵 $V$ 的列向量作试探基，Galerkin 方程要求残差与每列都正交。若基空间含有常数向量，便有 $\one^\top r=0$。
+
+先考虑一般约束 $V^\top r=0$。固定边界 $\mu$，令 $B=\aw V$，用 $h_i^\top$ 表示 $H=G_\mu\aw$ 的第 $i$ 行。因为 $r=\aw v$，受限参考场满足 $B^\top v=0$。覆盖这个子空间的最小非负倍数为
+\begin{equation}
+ C(\mu,V)=\max_i\ \max_{\substack{\nrm v\le1\\ B^\top v=0}}h_i^\top v
+ =\max_i\ \min_{y}\|h_i-By\|_1 .\label{eq:restricted}
+\end{equation}
+第一个等号利用了 $v$ 和 $-v$ 同时可行。对第二个等号，给等式约束配乘子 $y$，则拉格朗日函数为 $(h_i-By)^\top v$。在单位立方体上取最大值得 $\|h_i-By\|_1$。原问题有界，$v=0$ 满足等式并严格满足所有盒约束，故线性规划强对偶成立\bu{5}。
+
+只保留总和为零这一条约束，即取 $V=\one$。记格 $j$ 接触的外边界面数为 $\ell_j$。内格、普通边格和角格的 $\ell_j$ 分别为 $0,1,2$。由 $\aw\one=\bw\ell$ 知 $\sum_jr_j=0$ 等价于 $\sum_j\ell_j v_j=0$。吸收常数 $\bw$ 后，第 $i$ 行的最小化问题化为
+\[
+ \min_{\lambda\in\mathbb R}\sum_j |H_{ij}-\lambda\ell_j|
+ =\sum_{j\notin\partial}|H_{ij}|+
+    \min_{\lambda\in\mathbb R}\sum_{j\in\partial}\ell_j
+       \left|\frac{H_{ij}}{\ell_j}-\lambda\right|.
+\]
+把每个边格的 $H_{ij}/\ell_j$ 重复 $\ell_j$ 遍，得到 $4n$ 个数。从小到大排好，取第 $2n$ 个数作为加权中位数 $\lambda$。目标函数在该点左侧不增，在右侧不减。取 $v_j$ 为 $H_{ij}-\lambda\ell_j$ 的符号。相等项可在 $[-1,1]$ 内调整，恰好补齐两侧权重之差，故该行上界可以达到。
+
+以九格网为例，四边全强时的最坏倍数约为 $1.2161$。改成只在上边强散热，倍数反而增至 $1.6993$。下列两个参考场分别取等，第一行为上排。
+\[
+ v_{\text{全强}}=\begin{pmatrix}
+ \frac12&-1&\frac12\\
+ -1&1&-1\\
+ \frac12&-1&\frac12
+ \end{pmatrix},\qquad
+ v_{\text{上强}}=\begin{pmatrix}
+ -1&-1&-1\\
+ 0&1&0\\
+ 1&1&1
+ \end{pmatrix}.
+\]
+以全强为例，中心行中角格和普通边格的系数分别为 $-792/6665$ 和 $-756/6665$。每个角格计两次，按面折算得到 $-396/6665$，比普通边格的系数更接近零。因此让普通边格取 $-1$，四个角格各取 $1/2$ 补齐权重。中心误差为
+\[
+ 1+4\cdot\frac{756}{6665}-2\cdot\frac{792}{6665}
+ =\frac{1621}{1333}.
+\]
+只有上边强时，中心行的非零非对角元都在上排。上排取 $-1$，下排取 $1$，便能满足约束且不损失中心误差。
+
+定理 1 取等时外圈同为 $-1$ 的排列已经不可行。对每个固定的 $n\ge3$，第~\pageref{sec:fixedmu} 页的取等条件都排除了零和残差。由可行集的紧性和目标函数的连续性，零和约束下的最大倍数严格小于 $C_n$。
+\clearpage
+\linespread{1.28}\selectfont
+\phantomsection\label{sec:bernstein}
+九格网有 16 种强弱组合。四边系数还可以在端点之间连续变化。为检验中间取值是否更坏，我们把每个面系数归一化为 $x_s=(\beta(h_s)-\bw)/(\bs-\bw)$，令 $D(x)=\det A_\mu$，$N(x)=\operatorname{adj}(A_\mu)\aw$。每条边只改动 $n$ 个对角元，故 $D$ 和 $N$ 的每个元素对单个变量的次数至多为 $n$。用张量积 Bernstein 基\bu{6} 展开，
+\[
+ b_k(x)=\prod_{s=1}^4\binom n{k_s}x_s^{k_s}(1-x_s)^{n-k_s},\quad
+ D=\sum_k D_k b_k,\qquad N=\sum_k N_k b_k,\qquad 0\le k_s\le n .
+\]
+把同一条边上的 $n$ 个面暂时看作彼此独立。行列式对每个面变量都是仿射函数，因而可用各面取 $0,1$ 时的值逐个做线性插值。恢复同边系数相同的条件后，$D_k$ 正是每边各有 $k_s$ 个强面的所有排列的行列式均值。每种排列对应正定矩阵，故 $D_k>0$。于是
+\begin{equation}
+ H(x)=\sum_k\frac{D_k b_k(x)}{D(x)}\,\frac{N_k}{D_k}.\label{eq:hull}
+\end{equation}
+右端权重非负且和为 1。将每个控制矩阵 $N_k/D_k$ 作用于同一个可行向量，再用三角不等式，便知受限倍数不超过各控制矩阵受限倍数的最大值。若某个实际边界组合达到这个值，上下界就相等。
+
+\captionline{3}{零和残差的最优放大系数，强边取 5，其余边取 $1/5$}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrl@{}}
+\toprule $n$ & 四边全强 & 单强边 & 相邻双强边 & 连续域最大值 & 最坏组合\\\midrule
+2 & 0.673469 & 1.624535 & 1.268285 & $437/269$ & 单强边\\
+3 & 1.216054 & 1.699289 & 1.531465 & $11490183979/6761758471$ & 单强边\\
+4 & 1.347794 & 1.737596 & 1.685007 & $52743016151/30354016711$ & 单强边\\
+5 & 1.465042 & 1.765930 & 1.770368 & $207855291572983/117407946725239$ & 相邻双强边\\\bottomrule
+\end{tabular*}\par}
+\capinfo{小数保留六位。四行分别检查 $3^4,4^4,5^4,6^4$ 个控制矩阵，每种最坏组合都有四个旋转位置。}
+
+第三阶段，智能体依次检查九格全强、16 种端点和整个区间。第三轮确认单强边取等。后续三轮按 $n=2,4,5$ 的顺序，用各自的单强边数值作候选上界。第六轮返回右、上两边同时最强的反例，最坏位置在自左下起第 4 行、第 4 列。六轮均由预设规则选择参数，Moonshine 分派我们编写的 \doc{check\_balanced\_factor} 工具。
+
+程序在 $x_s=j/n$，$j=0,\ldots,n$ 处用整数消元求分子、分母。各方向的插值矩阵为 $E_{ji}=\binom ni(j/n)^i(1-j/n)^{n-i}$。用有理数计算 $E^{-1}$，沿四个方向依次变换，即得所有系数。对 $2\,258$ 个控制矩阵共 $45\,028$ 行应用加权中位数公式，并将 $A_\mu N=D\aw$ 两边升至相同次数，核对 $762\,416$ 项标量系数。所有非顶点控制矩阵的受限倍数都严格较小。只要某个 $x_s$ 在区间内部，就有非顶点项获得正权重，所以表~3 已列全取等类型。
+
+回到四格网，第 90 组的比值 $(399/538)/(21/46)=437/269$ 恰为第一行的最大值。
+\clearpage
 \linespread{1.31}\selectfont
 \section{误差判据与数值实验}\label{sec:online}
 原测试批第 38 组采用 $48\times48$ 网格。以容差 $\tau=0.001$ 为单位，倍数界要求重算，双峰界允许直接接受。两种判断的差别来自负峰。
-\captionline{3}{同一张预测图的三种判据，表中数值超过 1 时报警}
+\captionline{4}{同一张预测图的三种判据，表中数值超过 1 时报警}
 {\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule 计算依据 & 保留的信息 & 上界或实测值 & 决定\\\midrule
 倍数界 $C_{48}M$ & 最大幅值 $0.6316$ & $1.2366$ & 重算\\
@@ -694,7 +765,7 @@ $|(Hv)_i|\le\sum_j|H_{ij}|\cdot\nrm v$。要证明可以取等，选取绝对行
 
 三批实验都固定预测模型，比较四种判据的误报次数。取 24 组训练快照的前 8 个左奇异向量作为降阶基。每种判据读取同一张预测图，上界超过 $0.001$ 时报警。报警后若完整解表明预测已达标，记作一次误报。
 \par 四边系数在 $[0.2,5]$ 内按对数均匀分布独立抽取，每批 256 组参数在三种网格上复用，共 768 次预测。前两批沿用原数据，第三批按相同规则新抽，与训练、调参及以往测试的参数组均不重合。
-\captionline{4}{固定八维预测的报警次数，后三种判据依次保留更多信息}
+\captionline{5}{固定八维预测的报警次数，后三种判据依次保留更多信息}
 {\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule 批次 & 网格 & 实际超标 & 原分块界 & 倍数界 & 双峰界 & 边界修正界\\\midrule
 历史批 & $24\times24$ & 6 & 256 & 49 & 24 & 24\\
@@ -719,9 +790,75 @@ $|(Hv)_i|\le\sum_j|H_{ij}|\cdot\nrm v$。要证明可以取等，选取绝对行
 
 直接用 $\nrm v$ 估计误差，历史批和原测试批分别低估 23、26 次（核对容差 $10^{-9}$）。这些低估在本次阈值下均未造成漏报。若容差落在参考值与真实误差之间，就会漏报。
 \clearpage
+\linespread{1.31}\selectfont
+\phantomsection\label{sec:project}
+在八维预测里，怎样用上第~\pageref{sec:balanced} 页的正交条件？直接检验常数向量能否由八列基表示。三个网格上的 $\nrm{\one-VV^\top\one}$ 分别为 $0.0342,0.0383,0.0406$。这些基的列向量正交归一，常数方向均在基空间之外。实际可用的条件是 $V^\top r=0$。
+
+令 $\Delta A=A_\mu-\aw$，$R=V^\top A_\mu V$。误差满足 $V^\top A_\mu e=0$，参考场却有 $V^\top A_\mu v=V^\top\Delta A\,v$。从 $v$ 中减掉它在基空间内的能量投影，得到
+\begin{equation}
+ y=R^{-1}V^\top\Delta A\,v,\qquad t=v-Vy,\qquad V^\top A_\mu t=0 .
+ \label{eq:projection}
+\end{equation}
+记 $\|x\|_{A_\mu}^2=x^\top A_\mu x$。由于 $e-t$ 与 $Vy$ 在此内积下正交，勾股恒等式给出
+\[
+ \|e-v\|_{A_\mu}^2-\|e-t\|_{A_\mu}^2=y^\top R y\ge0.
+\]
+要保证每一格的误差，还需把 $e-t$ 代回方程。对任意修正向量 $t$，定义
+\[
+ u=\gw(r-A_\mu t)=v-t-\gw\Delta A\,t,\qquad
+ a_t=t+u=v-\gw\Delta A\,t .
+\]
+由 $e=t+Hu$ 和式~\eqref{eq:average}，令 $z_j(u)=(1-\dw_j/d_j)u_j$，得到
+\begin{align}
+ e_i&=(a_t)_i-\sum_{j\in\partial}w_{ij}z_j(u),\notag\\
+ \nrm e&\le B(t)=\max\bigl\{\max_i(a_t)_i-\min_{j\in\partial}z_j(u),\
+ \max_{j\in\partial}z_j(u)-\min_i(a_t)_i\bigr\}.\label{eq:correction}
+\end{align}
+$t=0$ 时，$B(0)$ 就是原边界修正界 $\BB$。取 $t=v$ 可单独考察多做一次边界计算带来的变化。再取式~\eqref{eq:projection} 的 $t$，就能分辨能量投影带来的额外收益。两种方法均取 $\min\{B(0),B(t)\}$ 作为最终上界。
+
+为何还要保留 $B(0)$？在四格网上，取 $\mu=(1/5,1/5,1/5,5)$，单列基 $V=(1,1,-1,-1)^\top$，令 $v=\one$。此时 $r=(4/21)\one$ 满足 $V^\top r=0$。精确计算给出
+\[
+ y=-16/85,\qquad t=\tfrac1{85}(101,101,69,69)^\top,\qquad
+ B(t)=23/17>1=B(0).
+\]
+能量范数下投影更接近真值，逐格界却可能变松。这个例子还有改进空间。令 $t_\theta=\theta t$，则 $u_\theta=(1-269\theta/85)\one$。取 $\theta=85/269$，余项消失，上界等于真实误差 $101/269$。下页只在 $\theta=0,1$ 两个端点取小。
+
+投影修正需要额外计算 $\gw\Delta A\,t$。由于 $\Delta A$ 仅在边界非零，程序预存 $\gw$ 的 $4n-4$ 个边界列。计入 $\gw b$，三种网格分别求解 93、189、381 个右端，原有的 $\gw D_s V$ 可由这些列组合得到。$96\times96$ 网格的边界列占 $26.7$ MiB。每次预测多一次边界矩阵向量乘法和一次八阶方程求解。
+\clearpage
+\linespread{1.30}\selectfont
+\phantomsection\label{sec:validation}
+第四批第 66 组的左、右边换热较强，下、上边较弱，$\mu\approx(3.941,4.728,0.295,0.277)$。在 $48\times48$ 网格上，原来的边界修正界为 $1.5864\,\tau$。令 $t=v$，再计算一次边界影响，结果仍为 $1.2752\,\tau$。加入投影后，$a_t/\tau$ 的范围约为 $[-0.4602,0.5591]$，$z(u)/\tau$ 的范围约为 $[-0.2687,0.3711]$。由式~\eqref{eq:correction} 得
+\[
+ B(t)/\tau\approx\max\{0.5591+0.2687,\ 0.3711+0.4602\}=0.8313 .
+\]
+这次可以直接接受预测。随后求解完整方程，得到最大误差 $0.6211\,\tau$。这一组的判定变化来自投影。在同一网格的第 147 组，投影前后的修正界从 $0.06711\,\tau$ 升至 $0.06760\,\tau$，两者都允许接受。
+
+为比较三种计算，我们保留前三批预测，另取种子 271828 生成第四批 256 组条件。四批参数互不重合，均沿用原八维基、三种网格和容差 $0.001$。程序先算完上界、作出决定，再用完整解逐格核对。
+
+\captionline{6}{相同预测下的误报次数，每批 768 次，末两列均与原边界修正界取小}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule 批次或网格 & 实际超标 & 倍数界 & 双峰界 & 原边界修正 & 无投影 & 加投影\\\midrule
+历史批 & 19 &158&77&74&39&16\\
+原测试批 &5&142&63&55&30&13\\
+新增批 &21&127&56&49&20&8\\
+第四批 &9&158&79&72&46&17\\\midrule
+四批合计 &54&585&275&250&135&54\\\midrule
+第四批 $24\times24$ &3&44&20&17&11&3\\
+第四批 $48\times48$ &3&55&28&26&16&5\\
+第四批 $96\times96$ &3&59&31&29&19&9\\\bottomrule
+\end{tabular*}\par}
+\capinfo{第二列按完整解计数，其余五列只计已达标却报警的次数。五种方法均检出全部超标。最后三行分解第四批。}
+
+第四批的 9 次真实超标来自第 34、173、190 组。每组在三种网格上都超标。原边界修正界误报 72 次。再做一次边界计算减少 26 次，投影额外减少 29 次。合计减少的 55 次误报分布在 26 组散热条件中，其中 5 组只在一种网格上改判，13 组在两种网格上改判，8 组在三种网格上均改判。
+
+四批共 $3\,072$ 次固定预测，原边界修正界与投影修正界分别误报 250 和 54 次。两者与实际误差之比的中位数分别为 $1.92$ 和 $1.18$。逐次核对还发现，投影修正的原始值有 16 次高于无投影修正。
+\clearpage
+\linespread{1.26}\selectfont
+
+
 \phantomsection\label{sec:feedback}
-如果每次重算后都更新降阶基，较紧的上界还能减少重算次数吗？四种方法各自从相同的八维空间出发，按同一顺序接收参数。上界超过容差时，程序求出完整解，将它加入该方法的基，再处理下一组参数。
-\captionline{5}{各自更新基底时的完整重算次数，每批共 768 次预测}
+如果每次重算后都更新降阶基，较紧的上界还能减少重算次数吗？表~5 中的四种方法各自从相同的八维空间出发，按同一顺序接收参数。上界超过容差时，程序求出完整解，将它加入该方法的基，再处理下一组参数。
+\captionline{7}{各自更新基底时的完整重算次数，每批共 768 次预测}
 {\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule 批次 & 原分块界 & 倍数界 & 双峰界 & 边界修正界\\\midrule
 历史批 & 40 & 5 & 6 & 6\\
@@ -729,17 +866,21 @@ $|(Hv)_i|\le\sum_j|H_{ij}|\cdot\nrm v$。要证明可以取等，选取绝对行
 \end{tabular*}\par}
 \smallskip
 历史批的 $24\times24$ 网格上，较紧的界反而多触发了一次重算。第 2 组的倍数界为 $0.001223$，触发更新，此后该网格再未重算。双峰界和边界修正界分别为 $0.000840$ 和 $0.000767$，两者都接受了第 2 组的预测，保留原来的基，后续 2 次重算发生在第 13 和第 126 组。
-\par 固定预测时，同一张图的上界可以直接比较。独立更新时，较早求出的一次完整解可能为后面的预测提供新的基向量。两批更新实验中，触发重算时的预测和最终返回值均达标。原测试批上，边界修正法的最大返回误差为 $0.000742$。总耗时还取决于预处理、上界计算和更新成本。
+\par 固定预测时，同一张图的上界可以直接比较。独立更新时，较早求出的一次完整解可能为后面的预测提供新的基向量。两批更新实验中，触发重算时的预测和最终返回值均达标。原测试批上，边界修正法的最大返回误差为 $0.000742$。
 
-\par 智能体在九格网上找到的异号排列给出了双峰界的取等构造。对任意 $n\ge2$，若只给定参考场的正负两峰，最坏误差可统一写成 $M+(C_n-1)m$。当两峰等高时，它恰为 $C_nM$。较小峰趋向零时，上界随之降至 $M$。
-\par 上述推导允许任意实残差。降阶解还满足正交条件 $V^\top r=0$。下一步可在式~\eqref{eq:row} 中加入约束 $V^\top\aw v=0$，研究给定降阶空间的最优系数。
 
-在项目的 \doc{sharp\_factor} 目录下运行 \doc{python reproduce.py} 回放五轮分数检验。\doc{peak\_study.py} 和 \doc{peak\_extra.py} 分别复算原有两批及新增批，均用双精度求解大网格。\doc{paper\_checks.py} 核对固定边界推导的算例、图 4 的全部点和各网格的改判记录。
+智能体在九格网上找到的异号排列给出了双峰界的取等构造。对任意 $n\ge2$，仅知参考场正负两峰时，最坏误差可统一写成 $M+(C_n-1)m$。两峰等高时它等于 $C_nM$，较小峰为零时降至 $M$。已知残差总和为零后，四格网的最优倍数从 $5483/3131$ 降至 $437/269$，第 90 组反例恰好取等。
+
+对八维降阶预测，投影修正使第四批的误报从 72 次降至 17 次，代价是额外存储边界列并计算它们的线性组合。下一步可沿 $t_\theta=\theta t$ 最小化 $B(t_\theta)$。式~\eqref{eq:correction} 是关于 $\theta$ 的有限多个仿射函数的最大值，因此这是一个一维凸分段线性问题。
+
+在 \doc{sharp\_factor} 目录运行 \doc{python reproduce.py} 可复核模型回执、六轮零和搜索和表中数据。加 \doc{--full} 后从冻结输入重算大网格。实验编号从 1 起，数据文件中的 \doc{index} 从 0 起。
 \par\addvspace{7pt}\noindent{\zhdisplay\fontsize{13.8}{18}\selectfont 参考文献与项目来源}\par\nobreak\smallskip
-{\linespread{1.06}\fontsize{9.65}{13.8}\selectfont\setlength{\parskip}{3.4pt}
+{\linespread{1.06}\fontsize{9.50}{13.3}\selectfont\setlength{\parskip}{3pt}
 \refentry{1}{华为半导体业务部、马尔科夫实验室. EDA 专题第四期，难题 4“热仿真加速”，2026-06-01，第 4 页。}
 \refentry{2}{Boyaval S, Le Bris C, Maday Y, Nguyen N C, Patera A T. A reduced basis approach for variational problems with stochastic parameters: Application to heat conduction with variable Robin coefficient. \emph{Comput. Methods Appl. Mech. Engrg.}, 198 (2009), 3187--3206. \href{https://doi.org/10.1016/j.cma.2009.05.019}{doi:10.1016/j.cma.2009.05.019}.}
 \refentry{3}{Minamihata A, Sekine K, Ogita T, Rump S M, Oishi S. Improved error bounds for linear systems with $H$-matrices. \emph{Nonlinear Theory and Its Applications, IEICE}, 6 (2015), 377--382. \href{https://doi.org/10.1587/nolta.6.377}{doi:10.1587/nolta.6.377}.}
 \refentry{4}{\optlink{https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615}{DeepMathLLM/Moonshine}，版本 \doc{bb0e4aa}。前期实验与计算程序见 \optlink{https://github.com/orgyuanbao/MoonshineThermalLab}{MoonshineThermalLab}。}
+\refentry{5}{Boyd S, Vandenberghe L. \optlink{https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf\#page=167}{Convex Optimization, lecture slides}. Ch.~5, Slater's constraint qualification.}
+\refentry{6}{Prautzsch H, Boehm W, Paluszny M. \optlink{https://geom.ivd.kit.edu/downloads/pubs/pub-boehm-prautzsch_2002_erratum.pdf\#page=28}{Bézier and B-spline Techniques, errata}. 2005, §9.2.}
 }
 \end{document}

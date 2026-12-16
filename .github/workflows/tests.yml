@@ -32,7 +32,7 @@ jobs:
           python -B -X utf8 -m unittest integration.test_residual_tool integration.test_bound_agent integration.test_bound_agent_http integration.test_report_skill integration.test_report_latex -v
 
   sharp-factor:
-    name: Sharp bounds / five tools / three grids / course files
+    name: Sharp bounds / balanced search / four batches / course files
     runs-on: windows-latest
     timeout-minutes: 20
     defaults:
@@ -55,11 +55,11 @@ jobs:
           python -m pip install --only-binary=:all: -r sharp_factor/requirements.txt pypdf==6.21.4
       - name: Verify tracked files, paper, slides, native chart data and scripts
         run: python -B -X utf8 tools/verify_release.py
-      - name: Replay five tools and recompute three batches at n=24, 48 and 96
+      - name: Replay five model choices, run six exact checks and recompute four batches
         run: |
           python -B -X utf8 sharp_factor/reproduce.py --demo --auto --full
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "Recomputed five tool calls, 2,304 fixed predictions across three batches, 6,144 adaptive rows across the first two batches and 48 exact two-peak cases offline." >> $env:GITHUB_STEP_SUMMARY
+          "Replayed five model decisions, ran six zero-sum searches and verified 48 exact two-peak cases. Recomputed 3,072 fixed predictions across four batches and 6,144 adaptive rows across the first two batches." >> $env:GITHUB_STEP_SUMMARY
       - name: Build and verify a standalone download
         run: |
           $zip = Join-Path $env:RUNNER_TEMP 'residual-bound-agent.zip'

@@ -1,4 +1,4 @@
-"""Check the course archive, re-run the five registered tool calls, and audit the arithmetic."""
+"""Check the course archive, re-run the model-led and deterministic tool calls, and audit the arithmetic."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,10 @@ def verify_files():
             raise ValueError("Missing or changed file: " + name)
         seen.add(name)
     if not {"results/agent_trace.json","results/fixed.csv","results/adaptive.csv","research_agent.py",
-            "verify_math.py","paper_checks.py","paper/paper.tex","grid_study.py","inputs/frozen.npz","factor_tool.py"}.issubset(seen):
+            "verify_math.py","paper_checks.py","paper/paper.tex","grid_study.py","inputs/frozen.npz","factor_tool.py",
+            "balanced_agent.py","results/balanced_trace.json","projection_protocol.json",
+            "projection_study.py","verify_projection.py","results/projection_fixed.csv",
+            "results/projection_summary.json"}.issubset(seen):
         raise ValueError("Incomplete file list")
     return len(seen)
 
@@ -184,6 +187,17 @@ def main():
         raise ArithmeticError("Independent exact arithmetic did not reproduce the archive")
     print("五次工具检验已复算。独立核对",exact["independent_row_evaluations"],"行矩阵，完成",exact["exact_range_tests"],"个补充算例。")
     print("早期两轮记录已复核。第一式在第 90 组失效，分块式通过指定的 1296 组检验。")
+    print("正在通过 Moonshine 运行六轮确定性搜索，并逐项核对零和残差的连续参数证明。",flush=True)
+    run("balanced_agent.py",capture=False)
+    projected = json.loads(run("verify_projection.py"))
+    print("四批共",projected["cases"],"个预测，边界估计与投影修正的误报分别为",
+          projected["boundary_range"]["false"],"和",projected["safe_projected"]["false"],"次。")
+    batches = load(RESULTS/"projection_summary.json")["batches"]
+    fourth = batches["validation"]["all"]
+    print(f"第四批 {fourth['cases']} 次预测中，{fourth['actual']} 次实际超标均被检出。"
+          f"原边界误报 {fourth['boundary_range']['false']} 次，"
+          f"多算一次边界响应后为 {fourth['safe_plain']['false']} 次，"
+          f"加上投影后为 {fourth['safe_projected']['false']} 次。")
     rows=verify_tables()
     added = verify_peaks()
     study = json.loads(run("paper_checks.py"))
@@ -191,10 +205,18 @@ def main():
     print("已核对", study["fixed_boundary_checks"], "组固定边界算例、九格取等构造和图 4 的 256 个点。")
     print("新增批改用双峰界后减少", extension["changed_predictions"], "次误报，涉及",
           extension["changed_conditions"], "组不同的散热条件。")
-    print("\n各批次各有 256 组条件，每组在三种网格上预测。下表列出相同预测的误报次数。")
-    print("批次     真实超标   分块界  倍数界  双峰界  边界修正界")
-    for key,zh in (("original","历史批  "),("holdout","原测试批"),("extension","新增批  ")):
-        print(zh, " ".join(f"{x:7d}" for x in added[key]))
+    print("\n每批 256 组条件，每组在三种网格上预测。实际超标来自完整解，右侧六列为误报数。")
+    print("批次       实际超标   分块界   倍数界   双峰界   原边界   无投影   加投影")
+    methods = ("sharp_factor", "two_peak", "boundary_range", "safe_plain", "safe_projected")
+    for key,zh in (("original","历史批  "), ("holdout","原测试批"), ("extension","新增批  "),
+                   ("validation","第四批  ")):
+        stats = batches[key]["all"]
+        values = [stats[m]["false"] for m in methods]
+        if key in added and (added[key][0] != stats["actual"] or list(added[key][2:]) != values[:3]):
+            raise ArithmeticError("Recomputed and archived alarm tables disagree")
+        early = added[key][1] if key in added else "-"
+        print(zh, " ".join(f"{x:>8}" for x in (stats["actual"], early, *values)))
+    print("第四批未运行早期分块方案。无投影和加投影两列均取新旧上界中较小的值。")
     print("原测试批独立更新重算次数依次为",rows["holdout","two_endpoint"][3],
           rows["holdout","sharp_factor"][3],added["updated"]["holdout"],
           rows["holdout","boundary_range"][3])
@@ -203,6 +225,7 @@ def main():
         run("grid_study.py",stdlib=False,capture=False)
         run("peak_study.py",stdlib=False,capture=False)
         run("peak_extra.py",stdlib=False,capture=False)
+        run("projection_study.py",stdlib=False,capture=False)
     else:
         print("\n本次汇总读取了大网格的 CSV。加 --full 可重新求解全部大网格算例。")
     print("复核通过。全程未请求新的语言模型。")

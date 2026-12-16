@@ -8,6 +8,8 @@ GPT-6.3 从前几轮结果中选出网格、换热档位和待检倍数。[控�
 
 在仓库根目录运行 `python -B -X utf8 sharp_factor/reproduce.py --demo`。复现使用已保存的模型选择。重新请求模型见[在线研究说明](../sharp_factor/README.md#重新调用模型)。
 
+[零和约束下的新检验](../sharp_factor/balanced_agent.py)复用控制器和工具注册机制。调用 `python -B -X utf8 sharp_factor/balanced_agent.py`，程序按回执自动执行六轮，无需密钥。第六轮返回 5 × 5 网格的相邻双强边反例和最优值，详见[六轮原始记录](../sharp_factor/results/balanced_trace.json)。[投影修正实验](../sharp_factor/projection_study.py)另用实际八维降阶基进行四批配对比较。
+
 [Moonshine 启动器](run_moonshine.py)读取[方板问题](thermal/problem.md)，项目名为 `thermal-rom`。运行 `python -B -X utf8 MoonshineThermalLab/run_moonshine.py status` 查看本机进度。`check` 会核对工具注册。调用 `run` 需要已登录的 Codex CLI 和可用模型。运行记录保存在 `thermal/local_home/`。
 
 [四格检验器](integration/residual_tool.py)枚举边界和残差。DeepSeek 4.1 按预设条件在第二轮改验分块界。[两次请求和结果](residual_study/agent_extension/live_trace.json)记录了切换依据。[LaTeX 报告技能](project_skills/latex-research-report/SKILL.md)用于整理单轮研究证据。[课程论文](../sharp_factor/paper/paper.tex)汇总了证明、多轮检验和大网格实验。
