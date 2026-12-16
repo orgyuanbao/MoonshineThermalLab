@@ -32,7 +32,7 @@ def verify_files():
             raise ValueError("Missing or changed file: " + name)
         seen.add(name)
     if not {"results/agent_trace.json","results/fixed.csv","results/adaptive.csv","research_agent.py",
-            "verify_math.py","grid_study.py","inputs/frozen.npz","factor_tool.py"}.issubset(seen):
+            "verify_math.py","paper_checks.py","paper/paper.tex","grid_study.py","inputs/frozen.npz","factor_tool.py"}.issubset(seen):
         raise ValueError("Incomplete file list")
     return len(seen)
 
@@ -162,7 +162,7 @@ def show_demo(stepping):
         relation = "低估" if best>Fraction(a["scale"]) else "取等" if best==Fraction(a["scale"]) else "保守"
         print("程序精算",result["total_cases"],"组边界，最大误差比",str(best),f"≈ {float(best):.6f}。本轮{relation}。")
         print("一组最坏边界为",", ".join(point["boundaries"]),"。目标格从左下角数起，横向第",col+1,"格，纵向第",row+1,"格。")
-    print("\n上面只枚举了有限组散热系数。论文第 4、5 节另行给出连续区间的证明。")
+    print("\n五轮检验覆盖了有限组散热系数。论文第 3 节给出连续区间上的证明。")
     print("每边至少三格时，最优倍数为 (98n+5)/(50n+5)。全部方格网共用的最小安全倍数为 1.96。")
 
 
@@ -186,6 +186,11 @@ def main():
     print("早期两轮记录已复核。第一式在第 90 组失效，分块式通过指定的 1296 组检验。")
     rows=verify_tables()
     added = verify_peaks()
+    study = json.loads(run("paper_checks.py"))
+    extension = study["batches"]["extension"]
+    print("已核对", study["fixed_boundary_checks"], "组固定边界算例、九格取等构造和图 4 的 256 个点。")
+    print("新增批改用双峰界后减少", extension["changed_predictions"], "次误报，涉及",
+          extension["changed_conditions"], "组不同的散热条件。")
     print("\n各批次各有 256 组条件，每组在三种网格上预测。下表列出相同预测的误报次数。")
     print("批次     真实超标   分块界  倍数界  双峰界  边界修正界")
     for key,zh in (("original","历史批  "),("holdout","原测试批"),("extension","新增批  ")):

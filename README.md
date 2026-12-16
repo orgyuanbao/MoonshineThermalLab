@@ -42,7 +42,7 @@ python -B -X utf8 reproduce.py --demo
 | [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) | 通过 `ToolManager.dispatch` 把模型提出的工具调用交给本地程序。 |
 | 自研[有理数检验器](sharp_factor/factor_tool.py) | 精确求矩阵的最大绝对行和，返回最坏比值、对应格子和达到该值的参考场。 |
 
-[早期的两轮 DeepSeek 4.1 实验](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)按事先约定的条件切换公式，第 90 组给出了条纹残差反例。后续五轮检验提供了推导线索，连续换热参数下的证明见[论文第 4、5 页](sharp_factor/paper/paper.pdf)。
+[早期的两轮 DeepSeek 4.1 实验](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)按事先约定的条件切换公式，第 90 组给出了条纹残差反例。后续五轮检验提供了推导线索，连续换热参数下的证明见[论文第 3 节](sharp_factor/paper/paper.pdf)。
 
 ## 双峰界与实验结果
 
@@ -61,11 +61,13 @@ C_n=\begin{cases}
 \end{cases}
 $$
 
-若同时保留正峰和负峰幅值，记 $p=\max(0,\max_i v_i)$，$q=\max(0,-\min_i v_i)$，令 $M=\max(p,q)$、$m=\min(p,q)$。当每边至少有三格时，给定这两个峰值的最小上界为
+若同时保留正峰和负峰幅值，记 $p=\max(0,\max_i v_i)$，$q=\max(0,-\min_i v_i)$，令 $M=\max(p,q)$、$m=\min(p,q)$。给定这两个峰值和网格大小，所有允许的散热条件下都成立的最小上界为
 
 $$
-\lVert e\rVert_\infty \le M+\frac{48n}{50n+5}m .
+\lVert e\rVert_\infty \le M+(C_n-1)m,\qquad n\ge 2.
 $$
+
+四格网的较小峰系数为 $2352/3131$。每边至少三格时，这个系数为 $48n/(50n+5)$。若再给定四边的换热系数，还能逐行计算该组边界下的精确上界。[推导与取等算例](sharp_factor/paper/paper.pdf#page=7) · [用有理数复核](sharp_factor/paper_checks.py)
 
 在[原测试批第 38 组](sharp_factor/results/peak_fixed.csv)的 48 × 48 网格上，把容差记作 1，倍数界是 **1.237**，双峰界降到 **0.844**。程序因此可以直接接受这张预测图。事后完整求解得到的实际误差为 **0.576**。
 
@@ -79,7 +81,7 @@ $$
 | 原测试批 | 5 | 763 | 142 | 63 | 55 |
 | 新增批 | 21 | 747 | 127 | 56 | 49 |
 
-新增批中，双峰界比倍数界减少 **71 次误报（55.9%）**，进一步利用边界信息又少报 **7 次**。三批共 2,304 个预测，四种方法均检出了全部 45 个超标组合。[前两批逐例数据](sharp_factor/results/peak_fixed.csv) · [新增批逐例数据](sharp_factor/results/peak_extra.csv) · [新增实验方案](sharp_factor/peak_protocol.json)
+新增批中，双峰界比倍数界减少 **71 次误报（55.9%）**，涉及 36 组不同的散热条件。进一步利用边界信息又减少 **7 次**误报。三批共 2,304 个预测，四种方法均检出了全部 45 个超标组合。[前两批逐例数据](sharp_factor/results/peak_fixed.csv) · [新增批逐例数据](sharp_factor/results/peak_extra.csv) · [新增实验方案](sharp_factor/peak_protocol.json)
 
 独立更新实验另行比较每次重算后更新预测模型的效果。四种策略在原测试批分别重算 **41、3、3、3** 次。更新会改变后续预测，重算次数与固定预测中的误报数分别统计。[原有三种策略](sharp_factor/results/adaptive.csv) · [双峰策略](sharp_factor/results/peak_adaptive.csv)
 

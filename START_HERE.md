@@ -10,10 +10,11 @@ python -B -X utf8 sharp_factor/reproduce.py --demo
 | --- | --- | --- |
 | 五轮检验 | `python -B -X utf8 sharp_factor/reproduce.py --demo --auto` | 前两轮最大比值为 5483/3131 和 299/155 |
 | 两轮反例实验 | `python -B -X utf8 MoonshineThermalLab/residual_study/agent_extension/verify_live_trace.py` | 第 90 组出现反例，第二轮分块界通过 1,296 组检验 |
+| 论文图 3、图 4 和固定边界算例 | `python -B -X utf8 sharp_factor/paper_checks.py` | 135 组有理数检验、九格取等例、256 个散点和跨网格改判次数 |
 | 三种网格 | `python -B -X utf8 sharp_factor/reproduce.py --full` | 2,304 次固定预测与 6,144 行独立更新记录 |
-| 论文、图表和讲稿 | `python -B -X utf8 tools/verify_release.py` | 8 页论文、14 页投影片、35 段指示和口播 |
+| 论文、图表和讲稿 | `python -B -X utf8 tools/verify_release.py` | 13 页论文、14 页投影片、35 段指示和口播 |
 
-前两项只用 Python 标准库。后两项需要先安装依赖。
+前三项只用 Python 标准库。后两项需要先安装依赖。
 
 ~~~console
 python -m pip install -r sharp_factor/requirements.txt pypdf==6.21.4

@@ -159,7 +159,7 @@ def read_pdf(path, count):
         check(content is not None, f"{where}: missing content")
         raw = page.extract_text() or ""
         check_public(raw, where)
-        for annotation in page.get("/Annots", []):
+        for annotation in (page["/Annots"] if "/Annots" in page else []):
             check_public(str(annotation.get_object()), f"{where} annotation")
         text = compact(raw)
         check(text, f"{where}: missing text")
@@ -252,7 +252,7 @@ def fixed_predictions(base, paper):
                 check(not missed and all(values[method][k] == v for k, v in counts.items()),
                       f"{stream}/{size}/{method}: count mismatch")
             table += ("合计" if size == "all" else f"{size}×{size}") + "".join(map(str, [exceeded, *alarms]))
-        check(table in report[6], f"Paper Table 4 differs from {stream} data")
+        check(table in report[11], f"Paper Table 4 differs from {stream} data")
         md_row = "|" + "|".join(map(str, [label, exceeded, *false])) + "|"
         check(all(md_row in md for md in guides), f"README differs from {stream} data")
         if stream != "original":
@@ -270,11 +270,17 @@ def fixed_predictions(base, paper):
                             previous["totals"][stream]["adaptive"][method])
                 check(count == expected["fallbacks"], f"{stream}/{method}: update count mismatch")
                 runs.append(count)
-            check(label + "".join(map(str, runs)) in report[7], f"Paper Table 5: {stream}")
+            check(label + "".join(map(str, runs)) in report[12], f"Paper Table 5: {stream}")
 
+    # The paper counts repeated decisions separately and also gives unique conditions.
+    switches = [r for r in fixed if r["stream"] == "extension"
+                and float(r["two_peak"]) <= tau < float(r["sharp_factor"])]
+    params = {(r["left"], r["right"], r["bottom"], r["top"]) for r in switches}
+    check(f"{len(switches)}次改判涉及{len(params)}组" in report[11],
+          "Changed predictions and distinct parameter sets in the paper")
     row = next(r for r in fixed if (r["stream"], r["n"], r["index"]) == ("holdout", "48", "37"))
     ratios = [float(row[k]) / tau for k in (*METRICS[1:], "error")]
-    check(all(f"{v:.4f}" in report[5] for v in ratios), "Paper page 6: example mismatch")
+    check(all(f"{v:.4f}" in report[9] for v in ratios), "Paper Table 3: example mismatch")
     peaks = [float(row[k]) / tau for k in ("pos", "neg")]
     check([f"{x:.2%}" for x in peaks] == ["63.16%", "22.15%"], "Slide 7: peak values")
     return {7: [("相当于允许误差的百分比", CHART_LABELS + ["实际误差"], ratios)], 8: plot}
@@ -455,7 +461,25 @@ def verify(root):
     check_public(tex, "paper.tex")
     check("plate.pdf" in tex and r"\end{document}" in tex, "paper.tex: missing figure or document end")
     read_pdf(base / "paper/plate.pdf", 1)
-    paper = read_pdf(base / "paper/paper.pdf", 8)
+    paper = read_pdf(base / "paper/paper.pdf", 13)
+    sections = re.findall(r"\\section\{([^{}]+)\}", tex)
+    check(len(sections) == 4 and all(title in paper[k-1][0] for k, title in
+                                      zip((1, 3, 6, 10), sections)), "Paper section headings")
+    # pypdf concatenates the numerator and denominator in stacked fractions on page 8.
+    landmarks = {3: ("图2", "DeepSeek4.1", "第90组", "399/538"),
+                 4: ("GPT-6.3", "check_operator_factor", "5483/3131"),
+                 5: ("表2", "2557", "第六次回复"),
+                 6: ("定理1", "给定参考场两峰时的最小上界"),
+                 7: ("图3", "19.60", "11.92", "1838/155", "11.86"),
+                 8: ("固定边界下有精确公式", "35831", "1838155"),
+                 9: ("定理2", "四格网的最优双峰界", "1.96"),
+                 10: ("表3", "第38组", "第28组"),
+                 11: ("图4", "第38组", "第28组", "203", "28", "25"),
+                 12: ("表4", "71次改判涉及36组", "55.9%"),
+                 13: ("表5", "paper_checks.py", "参考文献与项目来源")}
+    for page_no, terms in landmarks.items():
+        for term in terms:
+            check(term in paper[page_no-1][0], f"Paper page {page_no}: missing {term}")
     check(all(s in paper[0][0] for s in (*PRESENTER, COURSE, "最优误差放大系数")), "Paper cover")
     trace = json.loads((base / "results/agent_trace.json").read_text(encoding="utf-8"))
     history = trace["outcome"]["history"]
@@ -474,6 +498,8 @@ def verify(root):
     for n, item in enumerate(items, 1):
         check(item["n"] == n, f"script.json: wrong number for slide {n}")
         check_public(json.dumps(item, ensure_ascii=False), f"script.json slide {n}")
+        check(not re.search(r"论文第[0-9、\s]+页", "".join(item["sources"])),
+              f"Slide {n}: cite the numbered theorem, formula or figure after repagination")
         if n < 9:
             check(not CASE_90.search(compact(str(item))), f"script.json slide {n}: early counterexample")
     word = office(room / (SPEECH + ".docx"))
@@ -510,7 +536,7 @@ def verify(root):
     check(count == 35 and sum(s["sec"] for s in items) == 600, "Script timing or cue count")
     print(f"Verified 14 slides, {count} cues, 6 script pages and 14 speaker-copy pages.")
     print("Verified two native charts and their Excel data, three batches and two update batches.")
-    print("Verified the 8-page paper, five tool evaluations and the three-by-three teaching example.")
+    print("Verified the 13-page paper, five tool evaluations and the three-by-three teaching example.")
 
 
 def main():
