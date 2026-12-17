@@ -53,7 +53,7 @@ jobs:
       - name: Install numerical and document readers
         run: |
           python -m pip install --only-binary=:all: -r sharp_factor/requirements.txt pypdf==6.21.4
-      - name: Verify tracked files, paper, slides, native chart data and scripts
+      - name: Verify tracked files, slides, speaker notes, paper and combined PDF links
         run: python -B -X utf8 tools/verify_release.py
       - name: Replay five model choices, run six exact checks and recompute four batches
         run: |

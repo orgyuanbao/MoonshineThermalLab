@@ -3,9 +3,11 @@
 [![自动检查](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/orgyuanbao/MoonshineThermalLab/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-326a98)](sharp_factor/README.md)
 
-**用残差检查一张温度图，提前判断哪些预测需要重算。** Residual Bound Agent 搜索最坏的误差排列，给出可以代回方程的例子。它在四格网上找到的第 90 组反例，后来恰好给出了零和残差下的最优放大倍数。
+**快速算出一张温度图，怎样判断每一格的误差都在容差内？** 我们开发了 **ResidualBoundAgent**，用它研究离散导热方程的误差上界。智能体改变网格和散热条件，通过 Moonshine 调用精确计算工具，寻找让候选公式失效的反例。我们由此推导出双峰界，在 3,072 次固定预测中比较了不同上界的误报次数。
 
-[运行智能体](#运行智能体) · [模型五轮](sharp_factor/results/agent_trace.json) · [零和六轮](sharp_factor/results/balanced_trace.json) · [论文 PDF](sharp_factor/paper/paper.pdf) · [汇报 PPT](MoonshineThermalLab/classroom/Moonshine热仿真课堂汇报.pptx) · [逐字稿](MoonshineThermalLab/classroom/Moonshine课堂汇报_逐字稿.docx) · [逐页对照](MoonshineThermalLab/classroom/上台对照稿_投影片与逐字稿.pdf)
+[运行智能体](#运行智能体) · [复现指南](START_HERE.md) · [五轮模型检验](sharp_factor/results/agent_trace.json) · [六轮零和搜索](sharp_factor/results/balanced_trace.json) · [论文 PDF](sharp_factor/paper/paper.pdf)
+
+[汇报与论文合订版](MoonshineThermalLab/classroom/人工智能与数学_汇报与课程论文_徐楷沅_2352163.pdf) · [PPT](MoonshineThermalLab/classroom/人工智能与数学第一次汇报_徐楷沅_2352163.pptx) · [投影 PDF](MoonshineThermalLab/classroom/人工智能与数学_投影版.pdf) · [逐页讲稿 Word](MoonshineThermalLab/classroom/人工智能与数学_逐页讲稿.docx) · [讲稿 PDF](MoonshineThermalLab/classroom/人工智能与数学_逐页讲稿.pdf)
 
 | 快速预测 | 同网格完整解 | 逐格绝对误差 |
 | :---: | :---: | :---: |
@@ -39,12 +41,14 @@ python -B -X utf8 reproduce.py --demo
 | 组件 | 具体分工 |
 | --- | --- |
 | 自研[研究控制器](MoonshineThermalLab/integration/bound_agent.py)和[模型接口](sharp_factor/research_agent.py) | 保存历史结果，校验参数，拦截重复请求，控制轮数，把结果反馈给模型或本地策略。 |
+| [DeepSeek 4.1](MoonshineThermalLab/residual_study/agent_extension/live_trace.json) | 早期两轮按预设条件选择公式。第一轮出现反例后，第二轮改验分块双端点界。 |
 | GPT-6.3 | 通过 Codex CLI 请求 `gpt-6.3-astra`，根据上轮结果选择网格、换热系数档位和待检倍数。 |
 | [Moonshine](https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615) | 通过 `ToolManager.dispatch` 把模型或策略提交的请求交给已注册的数学工具。 |
 | 自研[有理数检验器](sharp_factor/factor_tool.py) | 精确求矩阵的最大绝对行和，返回最坏比值、对应格子和达到该值的参考场。 |
 | 自研[零和检验器与决策规则](sharp_factor/balanced_agent.py) | 比较端点与连续区间，检验单强边猜想，并保存六轮最坏情形与精确分数。 |
+| 自研[报告技能](MoonshineThermalLab/project_skills/latex-research-report/SKILL.md) | 将单轮研究记录、计算结果和证据来源整理成 LaTeX 报告。 |
 
-[早期的两轮 DeepSeek 4.1 实验](MoonshineThermalLab/residual_study/agent_extension/live_trace.json)按事先约定的条件切换公式，第 90 组给出了条纹残差反例。后续五轮检验提供了推导线索，连续换热参数下的证明见[论文第 3 节](sharp_factor/paper/paper.pdf)。
+早期实验在第 90 组找到条纹残差反例，改用分块双端点界后，指定的 1,296 组算例全部通过。后续五轮检验给出了九格网的最坏排列，连续换热参数下的推导见[论文第 3 节](sharp_factor/paper/paper.pdf#page=6)。
 
 ## 两个峰能告诉我们什么
 

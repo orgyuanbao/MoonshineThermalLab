@@ -13,7 +13,7 @@ python -B -X utf8 sharp_factor/reproduce.py --demo
 | 论文图 3、图 4 和固定边界算例 | `python -B -X utf8 sharp_factor/paper_checks.py` | 135 组有理数检验、九格取等例、256 个散点和跨网格改判次数 |
 | 零和残差与投影算例 | `python -B -X utf8 sharp_factor/balanced_agent.py`，随后运行 `python -B -X utf8 sharp_factor/verify_projection.py` | 六轮调用、45,028 行受限放大倍数、四批上界与误报分布 |
 | 三种网格 | `python -B -X utf8 sharp_factor/reproduce.py --full` | 3,072 次固定预测与 6,144 行独立更新记录 |
-| 论文、图表和讲稿 | `python -B -X utf8 tools/verify_release.py` | 17 页论文、15 页投影片、34 段动作与口播、四张原生数据图 |
+| 论文、投影片和讲稿 | `python -B -X utf8 tools/verify_release.py` | 11 页投影片、23 段动作与口播、17 页论文、28 页合订版及其双向跳转 |
 
 前四项只用 Python 标准库。后两项需要先安装依赖。
 
@@ -21,4 +21,4 @@ python -B -X utf8 sharp_factor/reproduce.py --demo
 python -m pip install -r sharp_factor/requirements.txt pypdf==6.21.4
 ~~~
 
-[发起新的模型调用](sharp_factor/README.md#重新调用模型) · [数据与实验](sharp_factor/) · [论文](sharp_factor/paper/paper.pdf) · [汇报索引](MoonshineThermalLab/classroom/) · [项目首页](README.md)
+[发起新的模型调用](sharp_factor/README.md#重新调用模型) · [数据与实验](sharp_factor/) · [论文](sharp_factor/paper/paper.pdf) · [汇报与论文合订版](MoonshineThermalLab/classroom/人工智能与数学_汇报与课程论文_徐楷沅_2352163.pdf) · [汇报索引](MoonshineThermalLab/classroom/) · [项目首页](README.md)
