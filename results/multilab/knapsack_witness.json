@@ -1,0 +1,63 @@
+{
+  "format": "finite-witness-1",
+  "study_digest": "46b7cda6c97f8d294ff7eb27a73c522e735df1f97343376986ed7ed67660a3e7",
+  "settings": {
+    "kind": "knapsack",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "completed": 8,
+  "kind": "knapsack",
+  "turn": 1,
+  "rule": "ratio",
+  "kept": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "original": 6,
+  "case": {
+    "items": [
+      [
+        6,
+        11
+      ],
+      [
+        7,
+        23
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        11,
+        18
+      ]
+    ],
+    "capacity": 31
+  },
+  "heuristic": {
+    "value": 52,
+    "picks": [
+      2,
+      1,
+      4
+    ],
+    "weight": 24
+  },
+  "optimum": {
+    "value": 58,
+    "picks": [
+      2,
+      3,
+      4
+    ],
+    "weight": 30
+  },
+  "checks": 52,
+  "transcript_digest": "3c89fb93311db0c821eb200774a28660b4eb228f2a9fee7742940d4d3cce5bf7"
+}

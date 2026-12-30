@@ -1,0 +1,141 @@
+{
+  "format": "thermal-three-1",
+  "design_count": 31368,
+  "offline_evaluations": 125472,
+  "minimum": 3,
+  "lower_target": "free",
+  "lower_rivals": [
+    "peak(W)",
+    "max(peak(|C-L|),rest(D,unit))",
+    "max(peak(|C-U|),rest(D,unit))"
+  ],
+  "tests": [
+    {
+      "trial": {
+        "cells": [
+          [
+            -2,
+            -1,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            -4,
+            -3,
+            2
+          ]
+        ],
+        "q": 1,
+        "budget": 2
+      },
+      "answers2": {
+        "free": 4,
+        "priced": 6,
+        "step": 4,
+        "both": 6
+      }
+    },
+    {
+      "trial": {
+        "cells": [
+          [
+            -4,
+            -1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            -1,
+            4,
+            1
+          ]
+        ],
+        "q": 1,
+        "budget": 2
+      },
+      "answers2": {
+        "free": 5,
+        "priced": 5,
+        "step": 6,
+        "both": 6
+      }
+    },
+    {
+      "trial": {
+        "cells": [
+          [
+            -2,
+            -2,
+            1
+          ],
+          [
+            -2,
+            1,
+            1
+          ]
+        ],
+        "q": 4,
+        "budget": 2
+      },
+      "answers2": {
+        "free": 3,
+        "priced": 3,
+        "step": 4,
+        "both": 4
+      }
+    }
+  ],
+  "worlds": {
+    "free": {
+      "remaining": [
+        294,
+        11,
+        2
+      ],
+      "survivors": [
+        "max(peak(W),rest(D,unit))",
+        "max(peak(|C-D|),rest(D,unit))"
+      ]
+    },
+    "priced": {
+      "remaining": [
+        618,
+        11,
+        2
+      ],
+      "survivors": [
+        "max(peak(W),rest(D,price))",
+        "max(peak(|C-D|),rest(D,price))"
+      ]
+    },
+    "step": {
+      "remaining": [
+        294,
+        10,
+        1
+      ],
+      "survivors": [
+        "max(peak((W+G)),rest(D,unit))"
+      ]
+    },
+    "both": {
+      "remaining": [
+        618,
+        19,
+        1
+      ],
+      "survivors": [
+        "max(peak((W+G)),rest(D,price))"
+      ]
+    }
+  },
+  "digest": "438a96791346a7d2c5dbff38b19e35daefb7199443229ec49a303b4a883c61c9"
+}

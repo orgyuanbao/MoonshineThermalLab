@@ -1,0 +1,13 @@
+{
+  "seed": 732741,
+  "cases_per_grid": 512,
+  "sizes": [
+    24,
+    48,
+    96
+  ],
+  "first_pcg_steps": 0,
+  "h_distribution": "independent 5**Uniform(-1,1), four sides",
+  "tau": "1/1000",
+  "stopping": "one template search if unresolved, against first certificate and one more PCG step"
+}

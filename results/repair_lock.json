@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-19T16:09:56.500879+00:00",
+  "files": {
+    "challenge.json": "b8fe43b4dee334328aa6afc9a1294e3cb46f944652d38fe130c660519e8223dc",
+    "challenge.py": "a33ab9b367a55952c1d2e7963ba54b9e6aeb24d2296f1a463ed10a1187df3d3b",
+    "results/design_lock.json": "c39446f6a6cc37f5e9252368eb8a14a66e765f8d274166a0970b0095432500cb",
+    "repair.py": "2a300d8531f1eb0be10741700802680538d8938fbf6899e652a3da332d057de1",
+    "repair_study.py": "757972417f3533f2305e212fcf5582ee924bdc80a6ad252140e6075519fb120d",
+    "proofs.py": "640e824fe4e847b0428f0de32808ac825b90d1ef0b7882547502516c064a1365",
+    "verify_proof.py": "42bd5a797d327aac1606cb48cbd3f8c974e4c28e67ea9b82751f0752f0d2f692",
+    "results/repair_summary.json": "a9297442fc885cfbdb684a7325194d4597895f44abbfdf8b4128055e58093ba2"
+  },
+  "scope": "Local design record for a new holdout. No third-party timestamp."
+}

@@ -1,0 +1,45 @@
+{
+  "rules": [
+    "正方形数量 n²",
+    "三角数 n(n+1)/2",
+    "两倍长度 2n"
+  ],
+  "rows": [
+    {
+      "id": "n=1",
+      "predictions": [
+        1,
+        1,
+        2
+      ],
+      "actual": 1
+    },
+    {
+      "id": "n=2",
+      "predictions": [
+        4,
+        3,
+        4
+      ],
+      "actual": 3
+    },
+    {
+      "id": "n=3",
+      "predictions": [
+        9,
+        6,
+        6
+      ],
+      "actual": 6
+    },
+    {
+      "id": "n=4",
+      "predictions": [
+        16,
+        10,
+        8
+      ],
+      "actual": 10
+    }
+  ]
+}

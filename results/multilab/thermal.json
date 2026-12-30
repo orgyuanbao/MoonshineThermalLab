@@ -1,0 +1,895 @@
+{
+  "format": "finite-study-1",
+  "settings": {
+    "kind": "thermal",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "cases_digest": "41596fa3dbaef46ebbc95cb80a49f4dae2e6e82b89cda34fafb71785c57e1c96",
+  "initial": 7861,
+  "rules_digest": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f",
+  "scale": 2,
+  "tool": "measure_finite_problem",
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "evidence": "offsets_and_supports",
+  "history": [
+    {
+      "question": {
+        "turn": 1,
+        "index": 41,
+        "case": {
+          "cells": [
+            [
+              3,
+              8,
+              4
+            ],
+            [
+              -2,
+              2,
+              4
+            ],
+            [
+              -1,
+              2,
+              2
+            ]
+          ],
+          "q": 6,
+          "budget": 5
+        },
+        "reason": "minimax_split",
+        "before": 7861,
+        "votes_digest": "a377525cf315630303e385ce43361c02c95adcab5d7053d63f086eee0fc2c694",
+        "predictions": {},
+        "buckets": [
+          [
+            0,
+            169
+          ],
+          [
+            1,
+            251
+          ],
+          [
+            2,
+            300
+          ],
+          [
+            3,
+            106
+          ],
+          [
+            4,
+            409
+          ],
+          [
+            5,
+            503
+          ],
+          [
+            6,
+            966
+          ],
+          [
+            7,
+            291
+          ],
+          [
+            8,
+            108
+          ],
+          [
+            9,
+            141
+          ],
+          [
+            10,
+            639
+          ],
+          [
+            11,
+            603
+          ],
+          [
+            12,
+            432
+          ],
+          [
+            13,
+            56
+          ],
+          [
+            14,
+            96
+          ],
+          [
+            15,
+            245
+          ],
+          [
+            16,
+            1056
+          ],
+          [
+            17,
+            251
+          ],
+          [
+            18,
+            60
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            20,
+            264
+          ],
+          [
+            21,
+            155
+          ],
+          [
+            22,
+            308
+          ],
+          [
+            23,
+            26
+          ],
+          [
+            24,
+            18
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            26,
+            74
+          ],
+          [
+            27,
+            114
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            32,
+            81
+          ],
+          [
+            33,
+            10
+          ],
+          [
+            36,
+            13
+          ],
+          [
+            37,
+            4
+          ],
+          [
+            38,
+            12
+          ],
+          [
+            43,
+            4
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "worst": 1056
+      },
+      "commitment": "128c592d3617eaa5def6b368aaa2df65fb89540e72b66923d51d43e80be905ef",
+      "answer": {
+        "value": 6,
+        "cost": 4,
+        "choices": [
+          2,
+          1,
+          1
+        ],
+        "cost_below": null,
+        "shifts": [
+          6,
+          0,
+          0
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 6895,
+        "proposed": [],
+        "active": [],
+        "after": 966,
+        "direct_left": 966,
+        "active_digest": "3928d88f60180d5ca950fd1126fc2d7aabce7b3a757ac69df0ca4f69e4c19cf1"
+      }
+    },
+    {
+      "question": {
+        "turn": 2,
+        "index": 52,
+        "case": {
+          "cells": [
+            [
+              6,
+              9,
+              4
+            ],
+            [
+              -5,
+              3,
+              4
+            ],
+            [
+              -2,
+              2,
+              3
+            ],
+            [
+              -1,
+              1,
+              1
+            ]
+          ],
+          "q": 6,
+          "budget": 3
+        },
+        "reason": "minimax_split",
+        "before": 966,
+        "votes_digest": "710ace836c98741a42fe66735c54608aaaeaa292990fb5806787824212367c1a",
+        "predictions": {},
+        "buckets": [
+          [
+            0,
+            40
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            31
+          ],
+          [
+            4,
+            76
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            150
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            86
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            113
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            12,
+            119
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            61
+          ],
+          [
+            16,
+            13
+          ],
+          [
+            18,
+            192
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            22,
+            18
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            30,
+            7
+          ]
+        ],
+        "worst": 192
+      },
+      "commitment": "fde235306ea768ae5d8a5e1849bbcf4bbc05478a70ccee820ce0f90d841ebe02",
+      "answer": {
+        "value": 18,
+        "cost": 0,
+        "choices": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "cost_below": 4,
+        "shifts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 774,
+        "proposed": [],
+        "active": [],
+        "after": 192,
+        "direct_left": 192,
+        "active_digest": "85bdbba191ccc112f2f40cd972146641e11085997a28d641d834d300846eb351"
+      }
+    },
+    {
+      "question": {
+        "turn": 3,
+        "index": 5,
+        "case": {
+          "cells": [
+            [
+              -3,
+              3,
+              4
+            ],
+            [
+              3,
+              5,
+              4
+            ],
+            [
+              8,
+              9,
+              4
+            ]
+          ],
+          "q": 1,
+          "budget": 9
+        },
+        "reason": "minimax_split",
+        "before": 192,
+        "votes_digest": "14303a93936ba654a052c881b24aee2752d951f4d99efbd251af911d891e7dfc",
+        "predictions": {},
+        "buckets": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            6,
+            49
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            16,
+            56
+          ],
+          [
+            18,
+            57
+          ]
+        ],
+        "worst": 57
+      },
+      "commitment": "44570fd6ea3067b1ccac1492839db71885475e8b1658dfd1fb27e0687c7e76bc",
+      "answer": {
+        "value": 6,
+        "cost": 8,
+        "choices": [
+          1,
+          2,
+          2
+        ],
+        "cost_below": null,
+        "shifts": [
+          0,
+          4,
+          8
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 143,
+        "proposed": [],
+        "active": [],
+        "after": 49,
+        "direct_left": 49,
+        "active_digest": "a6c1f674d1850cfeceec14eaf6935cea041c1cd4c20f4fe53b6d4f9d273b34fd"
+      }
+    },
+    {
+      "question": {
+        "turn": 4,
+        "index": 55,
+        "case": {
+          "cells": [
+            [
+              2,
+              6,
+              1
+            ]
+          ],
+          "q": 2,
+          "budget": 1
+        },
+        "reason": "minimax_split",
+        "before": 49,
+        "votes_digest": "5da11ee1e30e87b84de709f3aa26e93d5908a92181d943c143ee941c7a246f19",
+        "predictions": {},
+        "buckets": [
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            4,
+            17
+          ]
+        ],
+        "worst": 20
+      },
+      "commitment": "4d91bded587839c2874b78936394af4aac74c6b89ce2e1dcdf4747e7de55c107",
+      "answer": {
+        "value": 4,
+        "cost": 1,
+        "choices": [
+          2
+        ],
+        "cost_below": null,
+        "shifts": [
+          4
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 32,
+        "proposed": [],
+        "active": [
+          "(peak(max(W,Q))+rest(-price,unit))",
+          "max(peak(max(W,Q)),rest(-D,unit))",
+          "max(peak(max(W,Q)),rest(D,price))",
+          "max(peak(max(W,Q)),rest(C,price))",
+          "max(peak(max(W,Q)),rest(U,price))",
+          "max(peak((W+G)),rest(-D,unit))",
+          "(peak(max(W,GL))+rest(-price,unit))",
+          "max(peak(max(W,GL)),rest(-D,unit))",
+          "max(peak(max(W,Q)),rest(D/price,price))",
+          "max(peak((W+G)),rest(D,price))",
+          "max(peak((W+G)),rest(C,price))",
+          "max(peak((W+G)),rest(U,price))",
+          "max(peak(max(W,GL)),rest(D,price))",
+          "max(peak(max(W,GL)),rest(C,price))",
+          "max(peak(max(W,GL)),rest(U,price))",
+          "max(peak((W+G)),rest(D/price,price))",
+          "max(peak(max(W,GL)),rest(D/price,price))"
+        ],
+        "after": 17,
+        "direct_left": 17,
+        "active_digest": "2167acd68fcf0332a3f4eede275a948f6001b5c31ed7d887932a72b031a788d9"
+      }
+    },
+    {
+      "question": {
+        "turn": 5,
+        "index": 37,
+        "case": {
+          "cells": [
+            [
+              9,
+              9,
+              4
+            ],
+            [
+              -5,
+              -2,
+              3
+            ]
+          ],
+          "q": 5,
+          "budget": 7
+        },
+        "reason": "minimax_split",
+        "before": 17,
+        "votes_digest": "dc344c9093d323df4956c435c2c2333ea7b322382ead116a4e030a644c953a0c",
+        "predictions": {
+          "(peak(max(W,Q))+rest(-price,unit))": 5,
+          "max(peak(max(W,Q)),rest(-D,unit))": 5,
+          "max(peak(max(W,Q)),rest(D,price))": 5,
+          "max(peak(max(W,Q)),rest(C,price))": 5,
+          "max(peak(max(W,Q)),rest(U,price))": 5,
+          "max(peak((W+G)),rest(-D,unit))": 6,
+          "(peak(max(W,GL))+rest(-price,unit))": 3,
+          "max(peak(max(W,GL)),rest(-D,unit))": 3,
+          "max(peak(max(W,Q)),rest(D/price,price))": 5,
+          "max(peak((W+G)),rest(D,price))": 6,
+          "max(peak((W+G)),rest(C,price))": 6,
+          "max(peak((W+G)),rest(U,price))": 6,
+          "max(peak(max(W,GL)),rest(D,price))": 3,
+          "max(peak(max(W,GL)),rest(C,price))": 3,
+          "max(peak(max(W,GL)),rest(U,price))": 3,
+          "max(peak((W+G)),rest(D/price,price))": 6,
+          "max(peak(max(W,GL)),rest(D/price,price))": 3
+        },
+        "buckets": [
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "worst": 6
+      },
+      "commitment": "4ee950134620242b697ddf46de988a87d5588ed49c7c9c04e5e1a96b82fe71e5",
+      "answer": {
+        "value": 6,
+        "cost": 7,
+        "choices": [
+          2,
+          2
+        ],
+        "cost_below": null,
+        "shifts": [
+          10,
+          -5
+        ]
+      },
+      "update": {
+        "rejected": [
+          "(peak(max(W,Q))+rest(-price,unit))",
+          "max(peak(max(W,Q)),rest(-D,unit))",
+          "max(peak(max(W,Q)),rest(D,price))",
+          "max(peak(max(W,Q)),rest(C,price))",
+          "max(peak(max(W,Q)),rest(U,price))",
+          "(peak(max(W,GL))+rest(-price,unit))",
+          "max(peak(max(W,GL)),rest(-D,unit))",
+          "max(peak(max(W,Q)),rest(D/price,price))",
+          "max(peak(max(W,GL)),rest(D,price))",
+          "max(peak(max(W,GL)),rest(C,price))",
+          "max(peak(max(W,GL)),rest(U,price))",
+          "max(peak(max(W,GL)),rest(D/price,price))"
+        ],
+        "rejected_count": 12,
+        "proposed": [],
+        "active": [
+          "max(peak((W+G)),rest(-D,unit))",
+          "max(peak((W+G)),rest(D,price))",
+          "max(peak((W+G)),rest(C,price))",
+          "max(peak((W+G)),rest(U,price))",
+          "max(peak((W+G)),rest(D/price,price))"
+        ],
+        "after": 5,
+        "direct_left": 5,
+        "active_digest": "b057e30640c8fb9fb1a77364e9a9ee139fe89cd78ee3f72bbe2d4d5f57e42c04"
+      }
+    },
+    {
+      "question": {
+        "turn": 6,
+        "index": 24,
+        "case": {
+          "cells": [
+            [
+              2,
+              4,
+              3
+            ],
+            [
+              -8,
+              -3,
+              3
+            ],
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              8,
+              9,
+              1
+            ]
+          ],
+          "q": 3,
+          "budget": 8
+        },
+        "reason": "minimax_split",
+        "before": 5,
+        "votes_digest": "de937529f29a57ffceac6aa9cbad36e0ca6e5a21a00419bc02a317ee7d919a2d",
+        "predictions": {
+          "max(peak((W+G)),rest(-D,unit))": 6,
+          "max(peak((W+G)),rest(D,price))": 8,
+          "max(peak((W+G)),rest(C,price))": 8,
+          "max(peak((W+G)),rest(U,price))": 16,
+          "max(peak((W+G)),rest(D/price,price))": 8
+        },
+        "buckets": [
+          [
+            6,
+            1
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "worst": 3
+      },
+      "commitment": "59f906ba202e1eb47d2ef9ad7e684cfaec9ee13de4a717dec9db45ca1c8a985a",
+      "answer": {
+        "value": 8,
+        "cost": 6,
+        "choices": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "cost_below": 9,
+        "shifts": [
+          0,
+          -6,
+          9,
+          9
+        ]
+      },
+      "update": {
+        "rejected": [
+          "max(peak((W+G)),rest(-D,unit))",
+          "max(peak((W+G)),rest(U,price))"
+        ],
+        "rejected_count": 2,
+        "proposed": [],
+        "active": [
+          "max(peak((W+G)),rest(D,price))",
+          "max(peak((W+G)),rest(C,price))",
+          "max(peak((W+G)),rest(D/price,price))"
+        ],
+        "after": 3,
+        "direct_left": 3,
+        "active_digest": "6b557d1d3cf0156ba1ac1ae57f1061adb75441dc9019da26efbc1e1b2b412be8"
+      }
+    },
+    {
+      "question": {
+        "turn": 7,
+        "index": 60,
+        "case": {
+          "cells": [
+            [
+              -4,
+              -1,
+              3
+            ],
+            [
+              -1,
+              8,
+              2
+            ],
+            [
+              -7,
+              2,
+              1
+            ]
+          ],
+          "q": 1,
+          "budget": 2
+        },
+        "reason": "minimax_split",
+        "before": 3,
+        "votes_digest": "3dbbec8a267c58424560cf225d5a18662020813ca05d39701c41bfe3171c0a20",
+        "predictions": {
+          "max(peak((W+G)),rest(D,price))": 14,
+          "max(peak((W+G)),rest(C,price))": 14,
+          "max(peak((W+G)),rest(D/price,price))": 16
+        },
+        "buckets": [
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "a8ed212afe5a748e04eb65d2583e159c2dd0a509c3e1dc45a4e53ed6438f04c8",
+      "answer": {
+        "value": 14,
+        "cost": 2,
+        "choices": [
+          1,
+          2,
+          1
+        ],
+        "cost_below": 3,
+        "shifts": [
+          0,
+          4,
+          0
+        ]
+      },
+      "update": {
+        "rejected": [
+          "max(peak((W+G)),rest(D/price,price))"
+        ],
+        "rejected_count": 1,
+        "proposed": [],
+        "active": [
+          "max(peak((W+G)),rest(D,price))",
+          "max(peak((W+G)),rest(C,price))"
+        ],
+        "after": 2,
+        "direct_left": 2,
+        "active_digest": "99d50c42e5cf7e2a15d722fb32321544480e7efa538ac204354f2235ee4d9fb4"
+      }
+    },
+    {
+      "question": {
+        "turn": 8,
+        "index": 0,
+        "case": {
+          "cells": [
+            [
+              4,
+              9,
+              3
+            ],
+            [
+              -7,
+              -3,
+              3
+            ],
+            [
+              -9,
+              -8,
+              4
+            ]
+          ],
+          "q": 1,
+          "budget": 0
+        },
+        "reason": "audit",
+        "before": 2,
+        "votes_digest": "417d5308aa33733da03aa254582f26bc3e167c4e5a7d4c706492506f5bcb7cdf",
+        "predictions": {
+          "max(peak((W+G)),rest(D,price))": 18,
+          "max(peak((W+G)),rest(C,price))": 18
+        },
+        "buckets": [
+          [
+            18,
+            2
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "12507a8d617e4bbf0c077efb07ba8f1d1bc837a5f3c68fc2e9e11fb1341dad77",
+      "answer": {
+        "value": 18,
+        "cost": 0,
+        "choices": [
+          1,
+          1,
+          1
+        ],
+        "cost_below": 7,
+        "shifts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "max(peak((W+G)),rest(D,price))",
+          "max(peak((W+G)),rest(C,price))"
+        ],
+        "after": 2,
+        "direct_left": 2,
+        "active_digest": "99d50c42e5cf7e2a15d722fb32321544480e7efa538ac204354f2235ee4d9fb4"
+      }
+    }
+  ],
+  "result": {
+    "stop": "budget",
+    "questions": 8,
+    "remaining": 2,
+    "revisions": 0,
+    "survivors": [
+      "max(peak((W+G)),rest(D,price))",
+      "max(peak((W+G)),rest(C,price))"
+    ],
+    "survivors_digest": "99d50c42e5cf7e2a15d722fb32321544480e7efa538ac204354f2235ee4d9fb4"
+  },
+  "digest": "dc4f10df02416187ea436c1db0d6ad6a3f6e9d6884eebd4251aba58b5c236394"
+}

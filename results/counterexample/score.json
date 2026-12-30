@@ -1,0 +1,391 @@
+{
+  "run_hash": "316a4a79bb472acd9c5d7641c1dc3654e699d28f970e07f24a888cf71fc44b08",
+  "pairs": 256,
+  "base_queries": 1417,
+  "base_status": {
+    "pool_agreement": 213,
+    "identified": 43
+  },
+  "test_input_hash": "ffe218f3b4f43be7ec6b44bd7cac7ca5a67aaa758bc9e1858c088ad62a986a3b",
+  "test_labels_hash": "47a54be45e34f9c7e7b1c03d50229dab5abaea84ce296ce14d7eafe14b97153f",
+  "test_inputs": 1024,
+  "test_labels": 4096,
+  "by_budget": {
+    "balanced": {
+      "0": {
+        "identified": 75,
+        "perfect": 254,
+        "errors": 340,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 197,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 181
+      },
+      "2": {
+        "identified": 234,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 240
+      },
+      "3": {
+        "identified": 251,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 262
+      },
+      "4": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "5": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "6": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "7": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      }
+    },
+    "raw": {
+      "0": {
+        "identified": 75,
+        "perfect": 254,
+        "errors": 340,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 197,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 181
+      },
+      "2": {
+        "identified": 234,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 240
+      },
+      "3": {
+        "identified": 251,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 262
+      },
+      "4": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "5": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "6": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      },
+      "7": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 267
+      }
+    },
+    "random": {
+      "0": {
+        "identified": 75,
+        "perfect": 254,
+        "errors": 340,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 163,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 181
+      },
+      "2": {
+        "identified": 215,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 274
+      },
+      "3": {
+        "identified": 237,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 315
+      },
+      "4": {
+        "identified": 248,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 334
+      },
+      "5": {
+        "identified": 254,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 342
+      },
+      "6": {
+        "identified": 255,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 344
+      },
+      "7": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 345
+      }
+    },
+    "joint": {
+      "0": {
+        "identified": 75,
+        "perfect": 254,
+        "errors": 340,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 200,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 181
+      },
+      "2": {
+        "identified": 245,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 237
+      },
+      "3": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 248
+      },
+      "4": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 248
+      },
+      "5": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 248
+      },
+      "6": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 248
+      },
+      "7": {
+        "identified": 256,
+        "perfect": 256,
+        "errors": 0,
+        "additional_calls": 248
+      }
+    }
+  },
+  "by_world": {
+    "free": {
+      "0": {
+        "identified": 30,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 55,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 34
+      },
+      "2": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 43
+      },
+      "7": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 43
+      }
+    },
+    "priced": {
+      "0": {
+        "identified": 2,
+        "perfect": 63,
+        "errors": 124,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 22,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 62
+      },
+      "2": {
+        "identified": 42,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 104
+      },
+      "7": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 131
+      }
+    },
+    "step": {
+      "0": {
+        "identified": 20,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 60,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 44
+      },
+      "2": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 48
+      },
+      "7": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 48
+      }
+    },
+    "both": {
+      "0": {
+        "identified": 23,
+        "perfect": 63,
+        "errors": 216,
+        "additional_calls": 0
+      },
+      "1": {
+        "identified": 60,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 41
+      },
+      "2": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 45
+      },
+      "7": {
+        "identified": 64,
+        "perfect": 64,
+        "errors": 0,
+        "additional_calls": 45
+      }
+    }
+  },
+  "paired_at_two": {
+    "raw": {
+      "identified": {
+        "win": 0,
+        "tie": 256,
+        "loss": 0
+      },
+      "perfect": {
+        "win": 0,
+        "tie": 256,
+        "loss": 0
+      }
+    },
+    "random": {
+      "identified": {
+        "win": 20,
+        "tie": 235,
+        "loss": 1
+      },
+      "perfect": {
+        "win": 0,
+        "tie": 256,
+        "loss": 0
+      }
+    },
+    "joint": {
+      "identified": {
+        "win": 0,
+        "tie": 245,
+        "loss": 11
+      },
+      "perfect": {
+        "win": 0,
+        "tie": 256,
+        "loss": 0
+      }
+    }
+  },
+  "calls_histogram": {
+    "balanced": {
+      "0": 75,
+      "1": 122,
+      "2": 37,
+      "3": 17,
+      "4": 5
+    },
+    "raw": {
+      "0": 75,
+      "1": 122,
+      "2": 37,
+      "3": 17,
+      "4": 5
+    },
+    "random": {
+      "0": 75,
+      "1": 88,
+      "2": 52,
+      "3": 22,
+      "4": 11,
+      "5": 6,
+      "6": 1,
+      "7": 1
+    },
+    "joint": {
+      "0": 75,
+      "1": 125,
+      "2": 45,
+      "3": 11
+    }
+  }
+}

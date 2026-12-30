@@ -1,0 +1,369 @@
+{
+  "format": "thermal-discovery-1",
+  "settings": {
+    "world": "free",
+    "seed": 47,
+    "count": 384,
+    "budget": 16,
+    "policy": "active"
+  },
+  "unit": "doubled loss",
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "tool": "measure_edit_loss",
+  "pool_hash": "dae34280bc6e4862d8528499950ea71874cab6a9cd7528836e5a5df4246c968b",
+  "candidates": 7861,
+  "grammar_hash": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f",
+  "history": [
+    {
+      "turn": 1,
+      "index": 3,
+      "trial": {
+        "cells": [
+          [
+            8,
+            9,
+            2
+          ],
+          [
+            -2,
+            -2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "q": 5,
+        "budget": 2
+      },
+      "survivors_before": 7861,
+      "worst_remaining": 879,
+      "votes2": {
+        "0": 311,
+        "1": 242,
+        "2": 146,
+        "3": 142,
+        "4": 617,
+        "5": 338,
+        "6": 99,
+        "7": 58,
+        "8": 327,
+        "9": 285,
+        "10": 102,
+        "11": 91,
+        "12": 258,
+        "13": 342,
+        "14": 470,
+        "15": 178,
+        "16": 303,
+        "17": 366,
+        "18": 879,
+        "19": 224,
+        "20": 270,
+        "21": 280,
+        "22": 463,
+        "23": 150,
+        "24": 76,
+        "25": 72,
+        "26": 66,
+        "27": 48,
+        "29": 22,
+        "30": 44,
+        "31": 52,
+        "32": 34,
+        "33": 39,
+        "34": 82,
+        "35": 86,
+        "36": 99,
+        "37": 34,
+        "38": 52,
+        "39": 52,
+        "40": 30,
+        "41": 8,
+        "51": 4,
+        "52": 8,
+        "53": 8,
+        "54": 4
+      },
+      "conjectures": [
+        {
+          "formula": "rest(D,unit)",
+          "prediction2": 4
+        },
+        {
+          "formula": "rest(-D,unit)",
+          "prediction2": 18
+        }
+      ],
+      "prior": "dae34280bc6e4862d8528499950ea71874cab6a9cd7528836e5a5df4246c968b",
+      "commitment": "fec26d9ef6be0668459edda85f4c9d043e95de616db7793982808565076160e6",
+      "observed2": 4,
+      "refuted_incumbent": false,
+      "survivors": 617,
+      "next_conjecture": "rest(D,unit)",
+      "digest": "0f4928ecafede1c013ec8dc47ed894dcd6cc154d2dd65ec89644035aa0d16560"
+    },
+    {
+      "turn": 2,
+      "index": 148,
+      "trial": {
+        "cells": [
+          [
+            2,
+            9,
+            4
+          ],
+          [
+            -8,
+            1,
+            2
+          ],
+          [
+            -6,
+            -3,
+            1
+          ]
+        ],
+        "q": 3,
+        "budget": 6
+      },
+      "survivors_before": 617,
+      "worst_remaining": 93,
+      "votes2": {
+        "0": 12,
+        "2": 67,
+        "3": 93,
+        "4": 19,
+        "6": 1,
+        "7": 32,
+        "8": 17,
+        "9": 69,
+        "10": 12,
+        "12": 74,
+        "13": 4,
+        "14": 64,
+        "15": 6,
+        "16": 56,
+        "18": 81,
+        "20": 2,
+        "26": 3,
+        "30": 2,
+        "32": 3
+      },
+      "conjectures": [
+        {
+          "formula": "rest(D,unit)",
+          "prediction2": 0
+        },
+        {
+          "formula": "rest(D,price)",
+          "prediction2": 12
+        }
+      ],
+      "prior": "0f4928ecafede1c013ec8dc47ed894dcd6cc154d2dd65ec89644035aa0d16560",
+      "commitment": "f8ee2018517a2f216a147a03b9246aae57e4e8f7fabb5a38f5ba4db19b1aa57f",
+      "observed2": 9,
+      "refuted_incumbent": true,
+      "survivors": 69,
+      "next_conjecture": "max(peak(W),rest(D,unit))",
+      "digest": "154c549329c302d5ff3bd33ffc03095b08c28b33346a4c38c3513523b6073f93"
+    },
+    {
+      "turn": 3,
+      "index": 152,
+      "trial": {
+        "cells": [
+          [
+            -8,
+            -4,
+            4
+          ],
+          [
+            -6,
+            2,
+            3
+          ],
+          [
+            2,
+            9,
+            2
+          ],
+          [
+            -7,
+            2,
+            1
+          ]
+        ],
+        "q": 1,
+        "budget": 2
+      },
+      "survivors_before": 69,
+      "worst_remaining": 24,
+      "votes2": {
+        "9": 3,
+        "14": 18,
+        "15": 2,
+        "16": 18,
+        "17": 4,
+        "18": 24
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(W),rest(D,unit))",
+          "prediction2": 14
+        },
+        {
+          "formula": "max(peak(W),rest(W,unit))",
+          "prediction2": 18
+        }
+      ],
+      "prior": "154c549329c302d5ff3bd33ffc03095b08c28b33346a4c38c3513523b6073f93",
+      "commitment": "3cabdb4d6c935a4fb4401f7972432cae704f2ec19e26dc35b78299e66c2aff22",
+      "observed2": 14,
+      "refuted_incumbent": false,
+      "survivors": 18,
+      "next_conjecture": "max(peak(W),rest(D,unit))",
+      "digest": "cc6e65655efc082a00e4bf7828899eaed33e395722203db7da625bb3bbf6bd0b"
+    },
+    {
+      "turn": 4,
+      "index": 13,
+      "trial": {
+        "cells": [
+          [
+            8,
+            9,
+            2
+          ]
+        ],
+        "q": 5,
+        "budget": 2
+      },
+      "survivors_before": 18,
+      "worst_remaining": 9,
+      "votes2": {
+        "1": 9,
+        "2": 3,
+        "3": 3,
+        "4": 3
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(W),rest(D,unit))",
+          "prediction2": 1
+        },
+        {
+          "formula": "max(peak(max(W,G)),rest(D,unit))",
+          "prediction2": 3
+        }
+      ],
+      "prior": "cc6e65655efc082a00e4bf7828899eaed33e395722203db7da625bb3bbf6bd0b",
+      "commitment": "fe9d6ac8b9aef1d4ca975c630918b25baeee979fcc387eed1f284611900270b8",
+      "observed2": 1,
+      "refuted_incumbent": false,
+      "survivors": 9,
+      "next_conjecture": "max(peak(W),rest(D,unit))",
+      "digest": "d60d5f62030695474935c5d7006ff1ba10e87605e2ba0863979abb92f080de17"
+    },
+    {
+      "turn": 5,
+      "index": 163,
+      "trial": {
+        "cells": [
+          [
+            -3,
+            4,
+            3
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "q": 6,
+        "budget": 1
+      },
+      "survivors_before": 9,
+      "worst_remaining": 4,
+      "votes2": {
+        "5": 2,
+        "7": 4,
+        "8": 3
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(W),rest(D,unit))",
+          "prediction2": 7
+        },
+        {
+          "formula": "max(peak(W),rest(C,unit))",
+          "prediction2": 8
+        }
+      ],
+      "prior": "d60d5f62030695474935c5d7006ff1ba10e87605e2ba0863979abb92f080de17",
+      "commitment": "1d9bfe61f50ac169c996b28494078c9a6691b4ccef1987904ae9d6bad5264435",
+      "observed2": 7,
+      "refuted_incumbent": false,
+      "survivors": 4,
+      "next_conjecture": "max(peak(W),rest(D,unit))",
+      "digest": "04409326358558e0c3cc66e3a5ccb77d9b0fbf9aef178d3840d2826f1dbd9d09"
+    },
+    {
+      "turn": 6,
+      "index": 87,
+      "trial": {
+        "cells": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -2,
+            0,
+            3
+          ]
+        ],
+        "q": 3,
+        "budget": 1
+      },
+      "survivors_before": 4,
+      "worst_remaining": 2,
+      "votes2": {
+        "2": 2,
+        "4": 2
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(W),rest(D,unit))",
+          "prediction2": 2
+        },
+        {
+          "formula": "max(peak(W),rest(U,unit))",
+          "prediction2": 4
+        }
+      ],
+      "prior": "04409326358558e0c3cc66e3a5ccb77d9b0fbf9aef178d3840d2826f1dbd9d09",
+      "commitment": "58b25fb7aee5b64ea66f19457a6abff95afb32d2b1c52905ddfb2a7ca7807cfa",
+      "observed2": 2,
+      "refuted_incumbent": false,
+      "survivors": 2,
+      "next_conjecture": "max(peak(W),rest(D,unit))",
+      "digest": "ca7d12056f0010218f2eb1220a7d4a23c169050665b133d763f7cf4cdbc775d0"
+    }
+  ],
+  "result": {
+    "status": "pool_agreement",
+    "remaining": 2,
+    "selected": "max(peak(W),rest(D,unit))",
+    "survivor_digest": "56a234774856e0ab96173dd912700f23e7282a3948ec727b9669720b279b25c1",
+    "alternatives": [
+      "max(peak(W),rest(D,unit))",
+      "max(peak(|C-D|),rest(D,unit))"
+    ]
+  },
+  "run_hash": "21f86f2282543e8536d5aa22b9621cc6960ae378d9785d75fbd397defe8dca77"
+}

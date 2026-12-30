@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-12-19T16:00:43.798908+00:00",
+  "policy": "trace",
+  "files": {
+    "protocol.json": "d383477e9b94ce438dcfd110f7fc4400e8413c17c6624dc4fd4885ebc8e4ac5c",
+    "runtime.py": "4cc362e6c7091cf5f1da9965d6863a065fa178333f51bba1364f72086fdec802",
+    "boundary.py": "e35d7e0916227354688c61029b4ec5819a6fe4a3a1ed09f408acdcf73b8aab23",
+    "certificate.py": "4513c0ff12621b420e0f38326d0830273af82e59c0b45bb743475ac4b874dbd7",
+    "controller.py": "1ec7ceff7f8f4dd69ff733ed448e39c3835e6bf5f4d1fad7ec38631c8bac6e23",
+    "experiment.py": "91188f4c081447d260cdb6497af5b637e5a147960a2b0aec31d001b5a9363ab0",
+    "lab.py": "e1b74f77e0b3a20639b8e878495ce0797a66ad74fe2403f20eae7c8ba50f219e",
+    "minimax.py": "88f799740f374c4600710ca6235ec1614f91d0092a483d386774e358ac0d6111",
+    "policy_lab.py": "f566516fc7729f7befd2d0d730555f0c5261b152ff94088d65cf71176702c4a3",
+    "benchmark.py": "75ded3d28ef9c01243c326ee6da617b1b9e7f4ef52491052f2e085a36aeff5db",
+    "results/policy_session.json": "9320273bede387e2691c10c8d46360514e060eb8079ea57a89fc228fbe36ebb5",
+    "results/model_session.json": "0ea2712d47e0bb499b773d282da3741d5cd14864a5e47b15eeeb805c07faaaa7",
+    "legacy/SHA256SUMS": "382d612232a6f77f958908b319da89db95dd4070dfa07c298ab4f70dcaa05cd2"
+  },
+  "scope": "Local integrity record; no external timestamp service."
+}

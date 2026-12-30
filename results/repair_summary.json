@@ -1,0 +1,238 @@
+{
+  "scope": "Exploratory, post-test continuation of the same frozen predictions. No independent holdout.",
+  "precision": "Accepted predictions unchanged. Edit certificates independently checked with exact arithmetic.",
+  "location_continuations": [
+    {
+      "stream": "original",
+      "n": 96,
+      "index": 117,
+      "initial": 6,
+      "steps": 8,
+      "before": {
+        "possible_count": 2,
+        "unique": false,
+        "x": null,
+        "y": null,
+        "lo": 719181079616,
+        "hi": 719205307087,
+        "other_hi": 719204985285,
+        "gap": 0,
+        "sign": 0
+      },
+      "after": {
+        "possible_count": 1,
+        "unique": true,
+        "x": 96,
+        "y": 27,
+        "lo": 719188334207,
+        "hi": 719188587874,
+        "other_hi": 719188248008,
+        "gap": 86199,
+        "sign": 1
+      },
+      "dense": false
+    },
+    {
+      "stream": "validation",
+      "n": 96,
+      "index": 79,
+      "initial": 6,
+      "steps": 7,
+      "before": {
+        "possible_count": 2,
+        "unique": false,
+        "x": null,
+        "y": null,
+        "lo": 689553867577,
+        "hi": 689592277978,
+        "other_hi": 689585536565,
+        "gap": 0,
+        "sign": 0
+      },
+      "after": {
+        "possible_count": 1,
+        "unique": true,
+        "x": 96,
+        "y": 28,
+        "lo": 689561463736,
+        "hi": 689565691241,
+        "other_hi": 689558926472,
+        "gap": 2537264,
+        "sign": 1
+      },
+      "dense": false
+    },
+    {
+      "stream": "validation",
+      "n": 96,
+      "index": 122,
+      "initial": 6,
+      "steps": 7,
+      "before": {
+        "possible_count": 2,
+        "unique": false,
+        "x": null,
+        "y": null,
+        "lo": 251855070787,
+        "hi": 251880814081,
+        "other_hi": 251866423992,
+        "gap": 0,
+        "sign": 0
+      },
+      "after": {
+        "possible_count": 1,
+        "unique": true,
+        "x": 96,
+        "y": 31,
+        "lo": 251866418570,
+        "hi": 251868773355,
+        "other_hi": 251854433350,
+        "gap": 11985220,
+        "sign": -1
+      },
+      "dense": false
+    }
+  ],
+  "timings_all_fresh": {
+    "24": {
+      "ms": [
+        0.2267918945335623,
+        0.22521806639019815,
+        0.23068583985264013
+      ],
+      "median_ms": 0.2267918945335623
+    },
+    "48": {
+      "ms": [
+        0.32789130858645876,
+        0.3326787109472207,
+        0.3418667969015132
+      ],
+      "median_ms": 0.3326787109472207
+    },
+    "96": {
+      "ms": [
+        0.6784667968986469,
+        0.6679748046849454,
+        0.6770001953100291
+      ],
+      "median_ms": 0.6770001953100291
+    }
+  },
+  "all": {
+    "cases": 6144,
+    "exceed": 155,
+    "minimum": 6144,
+    "sufficient": 0,
+    "unknown": 0,
+    "dense": 0,
+    "minimum_initial": 46,
+    "refined": 109,
+    "pcg_max": 5,
+    "pcg_extra": 232,
+    "edits": 3521,
+    "edited_fields_cells": 707904,
+    "max_edits": 406,
+    "median_edits": 6,
+    "upper_max": 0.0009999913560336804,
+    "reference_max": 0.0009999905020008915,
+    "standalone_verified": 155
+  },
+  "fresh": {
+    "cases": 3072,
+    "exceed": 101,
+    "minimum": 3072,
+    "sufficient": 0,
+    "unknown": 0,
+    "dense": 0,
+    "minimum_initial": 32,
+    "refined": 69,
+    "pcg_max": 4,
+    "pcg_extra": 151,
+    "edits": 2494,
+    "edited_fields_cells": 464256,
+    "max_edits": 406,
+    "median_edits": 6,
+    "upper_max": 0.0009999913560336804,
+    "reference_max": 0.0009999905020008915,
+    "standalone_verified": 101
+  },
+  "historical": {
+    "cases": 3072,
+    "exceed": 54,
+    "minimum": 3072,
+    "sufficient": 0,
+    "unknown": 0,
+    "dense": 0,
+    "minimum_initial": 14,
+    "refined": 40,
+    "pcg_max": 5,
+    "pcg_extra": 81,
+    "edits": 1027,
+    "edited_fields_cells": 243648,
+    "max_edits": 204,
+    "median_edits": 6.0,
+    "upper_max": 0.0009999477708757532,
+    "reference_max": 0.0009999465438124966,
+    "standalone_verified": 54
+  },
+  "n": {
+    "24": {
+      "cases": 2048,
+      "exceed": 41,
+      "minimum": 2048,
+      "sufficient": 0,
+      "unknown": 0,
+      "dense": 0,
+      "minimum_initial": 22,
+      "refined": 19,
+      "pcg_max": 4,
+      "pcg_extra": 37,
+      "edits": 155,
+      "edited_fields_cells": 23616,
+      "max_edits": 23,
+      "median_edits": 1,
+      "upper_max": 0.0009990835523288055,
+      "reference_max": 0.0009961982968067912,
+      "standalone_verified": 41
+    },
+    "48": {
+      "cases": 2048,
+      "exceed": 53,
+      "minimum": 2048,
+      "sufficient": 0,
+      "unknown": 0,
+      "dense": 0,
+      "minimum_initial": 15,
+      "refined": 38,
+      "pcg_max": 4,
+      "pcg_extra": 81,
+      "edits": 654,
+      "edited_fields_cells": 122112,
+      "max_edits": 99,
+      "median_edits": 6,
+      "upper_max": 0.0009999477708757532,
+      "reference_max": 0.0009999465438124966,
+      "standalone_verified": 53
+    },
+    "96": {
+      "cases": 2048,
+      "exceed": 61,
+      "minimum": 2048,
+      "sufficient": 0,
+      "unknown": 0,
+      "dense": 0,
+      "minimum_initial": 9,
+      "refined": 52,
+      "pcg_max": 5,
+      "pcg_extra": 114,
+      "edits": 2712,
+      "edited_fields_cells": 562176,
+      "max_edits": 406,
+      "median_edits": 14,
+      "upper_max": 0.0009999913560336804,
+      "reference_max": 0.0009999905020008915,
+      "standalone_verified": 61
+    }
+  }
+}

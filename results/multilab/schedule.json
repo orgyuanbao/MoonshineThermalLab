@@ -1,0 +1,727 @@
+{
+  "format": "finite-study-1",
+  "settings": {
+    "kind": "schedule",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "cases_digest": "f666a9b38e6d8c11c125661013dde3d2e522272f09b70b78accd2302a95b8a84",
+  "initial": 6,
+  "rules_digest": "2adf5b71386c48732ccf79e13a92bb93e392baf8a4c0797696cda87a01518ac2",
+  "scale": 1,
+  "tool": "measure_finite_problem",
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "evidence": "all_subsets",
+  "history": [
+    {
+      "question": {
+        "turn": 1,
+        "index": 24,
+        "case": {
+          "jobs": [
+            [
+              5,
+              11,
+              14
+            ],
+            [
+              10,
+              14,
+              1
+            ],
+            [
+              13,
+              17,
+              13
+            ],
+            [
+              3,
+              4,
+              20
+            ],
+            [
+              6,
+              11,
+              20
+            ],
+            [
+              12,
+              18,
+              15
+            ],
+            [
+              7,
+              12,
+              18
+            ],
+            [
+              16,
+              24,
+              9
+            ]
+          ]
+        },
+        "reason": "minimax_split",
+        "before": 6,
+        "votes_digest": "d3df003be93c2d280eeeb9f17ffeb464dd633a9e55181d5e0c727b4d00ed04ee",
+        "predictions": {
+          "end": 47,
+          "start": 49,
+          "short": 30,
+          "value": 55,
+          "ratio": 53,
+          "late": 30
+        },
+        "buckets": [
+          [
+            30,
+            2
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            55,
+            1
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "48500aee5c1c28e35c20115b6dae626944b224f98e71c8d8a05ad939645efad2",
+      "answer": {
+        "value": 55,
+        "picks": [
+          4,
+          5,
+          6
+        ]
+      },
+      "update": {
+        "rejected": [
+          "end",
+          "start",
+          "short",
+          "ratio",
+          "late"
+        ],
+        "rejected_count": 5,
+        "proposed": [
+          {
+            "rule": "try:end",
+            "prediction": 53,
+            "failed_indices": [
+              24
+            ]
+          },
+          {
+            "rule": "try:start",
+            "prediction": 55,
+            "failed_indices": []
+          },
+          {
+            "rule": "try:short",
+            "prediction": 55,
+            "failed_indices": []
+          },
+          {
+            "rule": "try:ratio",
+            "prediction": 55,
+            "failed_indices": []
+          },
+          {
+            "rule": "try:late",
+            "prediction": 53,
+            "failed_indices": [
+              24
+            ]
+          }
+        ],
+        "active": [
+          "try:start",
+          "try:short",
+          "value",
+          "try:ratio"
+        ],
+        "after": 4,
+        "direct_left": 1,
+        "active_digest": "aefba46c4b35d592916a6f05afbed6aaf3fc92fa8c9fac3c8e9e1e87346ea1e0"
+      }
+    },
+    {
+      "question": {
+        "turn": 2,
+        "index": 37,
+        "case": {
+          "jobs": [
+            [
+              2,
+              3,
+              9
+            ],
+            [
+              4,
+              8,
+              2
+            ],
+            [
+              12,
+              19,
+              4
+            ],
+            [
+              8,
+              12,
+              2
+            ],
+            [
+              6,
+              14,
+              11
+            ],
+            [
+              7,
+              11,
+              13
+            ],
+            [
+              10,
+              17,
+              17
+            ],
+            [
+              14,
+              17,
+              14
+            ]
+          ]
+        },
+        "reason": "minimax_split",
+        "before": 4,
+        "votes_digest": "eb22006afc587311b509cc08f006a40b8d41c160b49ba02e337886a1dcf656fb",
+        "predictions": {
+          "try:start": 34,
+          "try:short": 36,
+          "value": 28,
+          "try:ratio": 36
+        },
+        "buckets": [
+          [
+            28,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            36,
+            2
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "832c8ea0147372aa8c77abeabcab37166e5de7536e06f14a7f2c35aa9f269b28",
+      "answer": {
+        "value": 36,
+        "picks": [
+          1,
+          6,
+          8
+        ]
+      },
+      "update": {
+        "rejected": [
+          "try:start",
+          "value"
+        ],
+        "rejected_count": 2,
+        "proposed": [
+          {
+            "rule": "try:value",
+            "prediction": 36,
+            "failed_indices": []
+          }
+        ],
+        "active": [
+          "try:short",
+          "try:value",
+          "try:ratio"
+        ],
+        "after": 3,
+        "direct_left": 0,
+        "active_digest": "81459d2219c053bb7a096e9cb4029f1a346f28cdae54d8eda3b8e13f01b4f24d"
+      }
+    },
+    {
+      "question": {
+        "turn": 3,
+        "index": 4,
+        "case": {
+          "jobs": [
+            [
+              10,
+              15,
+              11
+            ],
+            [
+              4,
+              7,
+              6
+            ],
+            [
+              0,
+              5,
+              2
+            ],
+            [
+              6,
+              8,
+              1
+            ],
+            [
+              9,
+              15,
+              20
+            ],
+            [
+              4,
+              12,
+              15
+            ],
+            [
+              3,
+              9,
+              9
+            ]
+          ]
+        },
+        "reason": "minimax_split",
+        "before": 3,
+        "votes_digest": "183e1fd4b68d8adea647a05bd1a7d91eba197315c021871e3d08a24cf4734269",
+        "predictions": {
+          "try:short": 23,
+          "try:value": 29,
+          "try:ratio": 29
+        },
+        "buckets": [
+          [
+            23,
+            1
+          ],
+          [
+            29,
+            2
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "dd12e1d3d50559ba0c295b0f61a0e6fef93feda1a4c9e7a9c80d8ad5c7d06153",
+      "answer": {
+        "value": 29,
+        "picks": [
+          7,
+          5
+        ]
+      },
+      "update": {
+        "rejected": [
+          "try:short"
+        ],
+        "rejected_count": 1,
+        "proposed": [],
+        "active": [
+          "try:value",
+          "try:ratio"
+        ],
+        "after": 2,
+        "direct_left": 0,
+        "active_digest": "df58ab9285e594cd43a119e4ad4d192b8b72a3fda6581f41c231f26324073fd1"
+      }
+    },
+    {
+      "question": {
+        "turn": 4,
+        "index": 51,
+        "case": {
+          "jobs": [
+            [
+              7,
+              10,
+              17
+            ],
+            [
+              1,
+              6,
+              14
+            ],
+            [
+              8,
+              16,
+              20
+            ],
+            [
+              2,
+              4,
+              10
+            ]
+          ]
+        },
+        "reason": "minimax_split",
+        "before": 2,
+        "votes_digest": "ff67c13758cbc55625c37699e15ca7ec2771cb3b162e0615d6aef3755d0274e9",
+        "predictions": {
+          "try:value": 34,
+          "try:ratio": 31
+        },
+        "buckets": [
+          [
+            31,
+            1
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "954d7d1b3bb14172812b59f8d6f9adbca17c4f325970e3044c61f7ee1395febe",
+      "answer": {
+        "value": 34,
+        "picks": [
+          2,
+          3
+        ]
+      },
+      "update": {
+        "rejected": [
+          "try:ratio"
+        ],
+        "rejected_count": 1,
+        "proposed": [],
+        "active": [
+          "try:value"
+        ],
+        "after": 1,
+        "direct_left": 0,
+        "active_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+      }
+    },
+    {
+      "question": {
+        "turn": 5,
+        "index": 0,
+        "case": {
+          "jobs": [
+            [
+              6,
+              14,
+              9
+            ],
+            [
+              1,
+              6,
+              11
+            ],
+            [
+              0,
+              2,
+              16
+            ],
+            [
+              0,
+              2,
+              10
+            ],
+            [
+              1,
+              6,
+              2
+            ]
+          ]
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "ed7cdf2e81765e2c2a2fd80efe361c947c2e7181346d881921167a2b3aaf20c1",
+        "predictions": {
+          "try:value": 25
+        },
+        "buckets": [
+          [
+            25,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "4023f6c514fb0594ff5dc233d12d34761f8f81b82010ddcc823e4762e48b96da",
+      "answer": {
+        "value": 25,
+        "picks": [
+          3,
+          1
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "try:value"
+        ],
+        "after": 1,
+        "direct_left": 0,
+        "active_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+      }
+    },
+    {
+      "question": {
+        "turn": 6,
+        "index": 1,
+        "case": {
+          "jobs": [
+            [
+              1,
+              4,
+              9
+            ],
+            [
+              12,
+              15,
+              7
+            ],
+            [
+              13,
+              20,
+              3
+            ],
+            [
+              9,
+              16,
+              5
+            ],
+            [
+              11,
+              12,
+              2
+            ],
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              5,
+              11,
+              4
+            ]
+          ]
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "74e421e8443068e44dba671242fbb14e5c154cf1a4b010c251bdcdbf5154e1c3",
+        "predictions": {
+          "try:value": 22
+        },
+        "buckets": [
+          [
+            22,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "1a6af6428558a25f8ac4f7fe7fb4212d1e30e038f4c53ce87e9ae7fd4a860ad1",
+      "answer": {
+        "value": 22,
+        "picks": [
+          1,
+          7,
+          5,
+          2
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "try:value"
+        ],
+        "after": 1,
+        "direct_left": 0,
+        "active_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+      }
+    },
+    {
+      "question": {
+        "turn": 7,
+        "index": 2,
+        "case": {
+          "jobs": [
+            [
+              1,
+              2,
+              11
+            ],
+            [
+              5,
+              12,
+              17
+            ],
+            [
+              10,
+              15,
+              19
+            ],
+            [
+              10,
+              11,
+              16
+            ],
+            [
+              5,
+              9,
+              12
+            ],
+            [
+              2,
+              3,
+              8
+            ]
+          ]
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "84ef03ef4ff28a3780a240fbb2d8ab87426c98d8d245ab2bdc109fd83854715c",
+        "predictions": {
+          "try:value": 50
+        },
+        "buckets": [
+          [
+            50,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "8aec9de49fb6c40c2c791b81160aa0765c10e08cf3061918ab22b780abdf24a8",
+      "answer": {
+        "value": 50,
+        "picks": [
+          1,
+          6,
+          5,
+          3
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "try:value"
+        ],
+        "after": 1,
+        "direct_left": 0,
+        "active_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+      }
+    },
+    {
+      "question": {
+        "turn": 8,
+        "index": 3,
+        "case": {
+          "jobs": [
+            [
+              11,
+              18,
+              10
+            ],
+            [
+              3,
+              10,
+              13
+            ],
+            [
+              6,
+              9,
+              19
+            ],
+            [
+              7,
+              9,
+              18
+            ],
+            [
+              6,
+              7,
+              17
+            ],
+            [
+              9,
+              10,
+              20
+            ]
+          ]
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "541e3c9f661c20088b988271130f0cbfa54b3b88a8a03f074f2b84a2d618b96b",
+        "predictions": {
+          "try:value": 65
+        },
+        "buckets": [
+          [
+            65,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "2d86307853e14bd1971246b5975c6b00122957346f2991c290c3f9961bdf750d",
+      "answer": {
+        "value": 65,
+        "picks": [
+          5,
+          4,
+          6,
+          1
+        ]
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "try:value"
+        ],
+        "after": 1,
+        "direct_left": 0,
+        "active_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+      }
+    }
+  ],
+  "result": {
+    "stop": "budget",
+    "questions": 8,
+    "remaining": 1,
+    "revisions": 6,
+    "survivors": [
+      "try:value"
+    ],
+    "survivors_digest": "daf81d73a87836e17c9b2865d06c582b86c79c72d8a7caf7b9ff5e3868f322a2"
+  },
+  "digest": "9d52e7bef468677a495bf68f78e6f99abd502a6d7469f5f6bffa8a310ceb5869"
+}

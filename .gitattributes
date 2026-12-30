@@ -1,0 +1,13 @@
+* -text
+*.py diff=python
+*.md diff
+*.json diff
+*.tex diff
+*.csv diff
+*.gz binary
+*.npz binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.docx binary
+*.pptx binary

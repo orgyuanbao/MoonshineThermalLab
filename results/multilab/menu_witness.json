@@ -1,0 +1,127 @@
+{
+  "format": "finite-witness-1",
+  "study_digest": "1dd8f21d5caec25b6b9a32025ca7e87d6ff525c447bfcf4168ad9a170d6f77ef",
+  "settings": {
+    "kind": "menu",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "completed": 8,
+  "kind": "menu",
+  "turn": 1,
+  "rule": "cheap",
+  "kept": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "original": 6,
+  "case": {
+    "options": [
+      [
+        [
+          0,
+          8
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          7
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          15
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          17
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      [
+        [
+          0,
+          12
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          10
+        ]
+      ]
+    ],
+    "budget": 34
+  },
+  "heuristic": {
+    "value": 7,
+    "choices": [
+      3,
+      1,
+      3,
+      3,
+      2
+    ],
+    "cost": 26
+  },
+  "optimum": {
+    "value": 4,
+    "cost": 32,
+    "choices": [
+      3,
+      2,
+      2,
+      3,
+      2
+    ],
+    "cost_below": null
+  },
+  "checks": 62,
+  "transcript_digest": "d1fc3441426c281858028c2cf9c7de92d10577b06a8a8f98d3df87ed52391c04"
+}

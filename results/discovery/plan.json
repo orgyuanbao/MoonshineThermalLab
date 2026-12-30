@@ -1,0 +1,55 @@
+{
+  "design": {
+    "name": "thermal-discovery-v1",
+    "worlds": [
+      "free",
+      "priced",
+      "step",
+      "both"
+    ],
+    "strategies": [
+      "active",
+      "random",
+      "random_dispute",
+      "fixed"
+    ],
+    "first_seed": 290300,
+    "repeats": 48,
+    "seed_for_demonstration_only": 47,
+    "pool_size": 384,
+    "pool_cells": [
+      1,
+      4
+    ],
+    "budget": 16,
+    "checkpoints": [
+      4,
+      6,
+      16
+    ],
+    "test_seed": 810417,
+    "test_size": 1024,
+    "test_cells": [
+      5,
+      8
+    ],
+    "primary": "fraction of runs with no disagreement on the design pool by 6 measurements",
+    "secondary": [
+      "agreement at 4 and 16",
+      "mean queries, censored at 16",
+      "accuracy of simplest survivor on unseen inputs at 4, 6 and 16"
+    ],
+    "evaluation_order": "Record all choices and survivor IDs first. Then generate the shared external test set. No test label may change the fitted rule.",
+    "interpretation": "All variants share the same hand-designed grammar, one deterministic oracle and a stopping rule. The comparison concerns observation counts, not wall time or unrestricted discovery."
+  },
+  "hashes": {
+    "design.json": "35f2dbf7a3f4ad79b0535c419a43f24c6abcf6d2722b7874dd5d01d5a77d6c08",
+    "environment.py": "3f9c9f8cdd48db98bcc6c1a2c8239694c7e98b7368c0ed13b11ab07bea5b0aff",
+    "planner.py": "7db2a7725ca090646358419c0d194fa4b8a3f125817f9657c7e151e576f99d9f",
+    "problems.py": "a5ca89b65f4ed38eb031a8fa2c0747b86f26625a1fc9bd8bf8dcff06d3cc2909",
+    "grammar.py": "c6bf127e07bdd13e4b8659cac29e2d4f6fcd81cd8656a17aa8a8b7653c69455f",
+    "session.py": "54d25313e33f3825c52289b81eacfcea10c895654e91fd7df658b0f2f84c634c",
+    "benchmark.py": "baae48906a293802ddda6ba4368683e22d4306185a6b9799a14a567824ad9394"
+  },
+  "grammar": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f"
+}

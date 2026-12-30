@@ -1,0 +1,27 @@
+{
+  "type": "diagnostic only, no timing claim outside this machine",
+  "count": 72,
+  "sample": "first up to 24 initially unresolved cases per grid, warmed caches, alternating order",
+  "harmonic": {
+    "resolved": 16,
+    "mean_ms_by_round": [
+      1.3167194444444446,
+      1.2833930555555555,
+      1.2712944444444445,
+      1.2254,
+      1.2567111111111111
+    ],
+    "median_ms": 1.2712944444444445
+  },
+  "one_more_pcg": {
+    "resolved": 53,
+    "mean_ms_by_round": [
+      0.5897555555555556,
+      0.5812319444444445,
+      0.5906666666666667,
+      0.5702083333333333,
+      0.5950375
+    ],
+    "median_ms": 0.5897555555555556
+  }
+}

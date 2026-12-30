@@ -1,0 +1,19 @@
+{
+  "name": "thermal-discovery-v1",
+  "worlds": ["free", "priced", "step", "both"],
+  "strategies": ["active", "random", "random_dispute", "fixed"],
+  "first_seed": 290300,
+  "repeats": 48,
+  "seed_for_demonstration_only": 47,
+  "pool_size": 384,
+  "pool_cells": [1, 4],
+  "budget": 16,
+  "checkpoints": [4, 6, 16],
+  "test_seed": 810417,
+  "test_size": 1024,
+  "test_cells": [5, 8],
+  "primary": "fraction of runs with no disagreement on the design pool by 6 measurements",
+  "secondary": ["agreement at 4 and 16", "mean queries, censored at 16", "accuracy of simplest survivor on unseen inputs at 4, 6 and 16"],
+  "evaluation_order": "Record all choices and survivor IDs first. Then generate the shared external test set. No test label may change the fitted rule.",
+  "interpretation": "All variants share the same hand-designed grammar, one deterministic oracle and a stopping rule. The comparison concerns observation counts, not wall time or unrestricted discovery."
+}

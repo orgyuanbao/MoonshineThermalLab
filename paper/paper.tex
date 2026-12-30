@@ -1,0 +1,539 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 连续编译两次。图、表与正文均在本文件中。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,array,tabularx,fancyhdr,xcolor}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont{Consolas}[Scale=.92]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\hypersetup{hidelinks,bookmarksnumbered=true,pdftitle={温度图误差核验与多类优化问题的反例搜索},pdfauthor={徐楷沅 2352163},pdfsubject={同济大学 人工智能与数学 课程论文}}
+\definecolor{ink}{gray}{.06}\definecolor{mute}{gray}{.30}\definecolor{line}{gray}{.55}
+\newCJKfontfamily\zhdisplay{STZhongsong}[FakeBold=1.2]
+\newCJKfontfamily\ui{Microsoft YaHei}[BoldFont={Microsoft YaHei Bold}]
+\newcommand{\tinyhead}{\ui\fontsize{9}{12}\selectfont\color{mute}}
+\newcommand{\nrm}[1]{\lVert#1\rVert_\infty}
+\newcommand{\one}{\mathbf{1}}\newcommand{\aw}{A_{\mathrm w}}
+\newcommand{\gw}{G_{\mathrm w}}\newcommand{\gs}{G_{\mathrm s}}
+\newcommand{\bw}{\beta_{\mathrm w}}\newcommand{\bs}{\beta_{\mathrm s}}
+\newcommand{\dw}{d^{\mathrm w}}
+\newcommand{\BB}{B_{\partial}}\newcommand{\BP}{B_{\pm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bu}[1]{\textsuperscript{\hyperref[r:#1]{[#1]}}}
+\newcommand{\doc}[1]{\texttt{#1}}
+\newcommand{\parhead}[1]{\par\addvspace{5pt}\noindent{\ui\bfseries\fontsize{10.9}{15}\selectfont#1}\hspace{.8em}\ignorespaces}
+\newcommand{\subhead}[1]{\par\addvspace{8.5pt}\noindent{\ui\bfseries\fontsize{11.6}{16}\selectfont #1}\par\nobreak\vspace{.3mm}}
+\newcommand{\prf}{\parhead{证明}}\newcommand{\qedm}{\unskip\nobreak\hfill\(\mdlgwhtsquare\)}
+\newcommand{\captionline}[2]{\par\addvspace{6pt}\noindent{\ui\fontsize{10.1}{14}\selectfont\bfseries 表 #1\quad #2}\par\nobreak\vspace{1.8pt}}
+\newcommand{\capinfo}[1]{\par\smallskip\noindent{\color{mute}\linespread{1.04}\fontsize{9.6}{14.4}\selectfont#1\par}}
+\newcommand{\tabfont}{\linespread{1.02}\fontsize{10.7}{15}\selectfont\renewcommand{\arraystretch}{1.30}}
+\newcommand{\refentry}[2]{\par\noindent\hangindent=1.95em\hangafter=1\makebox[1.95em][l]{[#1]}\phantomsection\label{r:#1}#2\par}
+\newcommand{\optlink}[2]{\href{#1}{\underline{#2}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tinyhead 温度图误差核验与多类优化问题的反例搜索}
+\fancyhead[R]{\tinyhead 人工智能与数学\quad 课程论文}
+\fancyfoot[L]{\tinyhead 徐楷沅\qquad 2352163}
+\fancyfoot[R]{{\ui\fontsize{10}{12}\selectfont\bfseries\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{{\color{line}\hrule height\headrulewidth width\headwidth}}
+\fancypagestyle{front}{\fancyhf{}\fancyfoot[R]{{\ui\fontsize{10}{12}\selectfont\bfseries\thepage}}\renewcommand{\headrulewidth}{0pt}}
+\ctexset{section={format=\raggedright\normalfont\zhdisplay\fontsize{17.8}{23}\selectfont,
+ number={\normalfont\bfseries\arabic{section}},aftername=\hspace{.65em},beforeskip=.8ex plus .1ex minus .1ex,afterskip=1.30ex plus .2ex}}
+\setlength{\parindent}{2em}\setlength{\parskip}{3.2pt}
+\setlength{\emergencystretch}{1em}\setlength{\heavyrulewidth}{.70pt}
+\setlength{\lightrulewidth}{.36pt}\setlength{\aboverulesep}{.5ex}\setlength{\belowrulesep}{.55ex}
+\linespread{1.41}\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Bdy}{\partial}
+\newcommand{\lo}{\ell}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\tx}[1]{\text{\ui\small #1}}
+\newcommand{\qscale}{Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gap}{\vspace{.8mm}}
+\newcommand{\pagehead}[1]{\noindent{\zhdisplay\fontsize{15.5}{20}\selectfont #1}\par\nobreak\vspace{1.4mm}}
+\newcommand{\figcap}[2]{\par\smallskip\noindent{\ui\bfseries\fontsize{10}{14}\selectfont 图 #1\quad #2}\par\smallskip}
+\begin{document}\color{ink}\thispagestyle{front}
+\noindent{\tinyhead 同济大学\qquad 人工智能与数学}\hfill{\tinyhead 课程论文}\par
+\vspace{.4mm}\hrule height .7pt
+\vspace{5.4mm}
+{\centering\zhdisplay\fontsize{22.8}{29}\selectfont 温度图误差核验与多类优化问题的反例搜索\par}
+\vspace{1.8mm}
+{\centering\ui\fontsize{11.6}{16}\selectfont 徐楷沅\quad 2352163\par}
+\vspace{3.6mm}
+{\linespread{1.15}\fontsize{10.9}{16}\selectfont\noindent
+{\ui\bfseries 摘要}\quad
+给定一张近似温度图，怎样判断每格误差是否达标？若有超标，最少要改几格？我们从离散热平衡方程构造逐格误差区间。对边长至少为三格的方板，四边换热系数独立取自 $[1/5,5]$ 时，在全部非零残差上使最坏放大倍数最小的固定参考值为 $5/13$。我们先核验 $6\,144$ 张图，定位其中 155 张超标图的必改格。固定修正规则后，另测 $2\,352$ 张图，159 张超标图均得到最少改动方案。把每格的操作推广到多档选择后，我们给出最小最大损失的判据，并证明优先改善最大损失项的最优条件。自研智能体 ThermalAgent 在背包、排班和多档选择上完成 96 组配对实验。前两轮主动选题比随机选题多排除 104 条次初始策略，第八轮两者持平。\par
+\smallskip
+\noindent{\ui\fontsize{10.4}{14}\selectfont 关键词\quad 离散导热\quad 极小极大\quad 预算约束\quad 反例搜索\quad 数学智能体}
+\vspace{3.3mm}\hrule height .4pt\vspace{4mm}
+
+\section{从热仿真到最大误差}
+选题来自华为 EDA 专题第四期第 4 题“热仿真加速”\bu{1}。芯片设计人员常常需要比较多种散热方案。换热系数一变，芯片各处的温度也会随之改变。
+降阶模型能用较少的未知量预测整张温度图。要判断预测是否足以区分两个方案，还需知道误差最大的一格偏离了多少。
+
+例如，在一组 $24\times24$ 实验中，降阶模型给出的右上角温度为 $0.08141337$。我们算出该格至少低估了 $0.00100117$，其余 575 格都满足 $0.001$ 的容差。把右上角改为约 $0.08241504$ 后，全图最大误差小于 $0.000785$。因此，修正右上角这一格是达到容差的最少改动方案。
+
+我们从原题中选取换热条件变化时的精度问题，在单位方板上研究无量纲稳态导热。导热率取 1，外界温度取 0，热源在 $[1/5,2/5]^2$ 和 $[3/5,4/5]^2$ 上的强度分别为 1 和 2，其余位置为零。把方板均分成 $n\times n$ 个控制体，热源在各格的积分构成 $b$。按左、右、下、上的次序记四边换热系数为 $h$。半格导热热阻与外部换热热阻串联，得到每个外表面的贡献
+\begin{equation}
+ \beta(h_f)=\frac{1/n}{1/(2n)+1/h_f}=\frac{2h_f}{2n+h_f},
+ \qquad d_j=\sum_{f\text{ 接触格 }j}\beta(h_f).
+\end{equation}
+令 $L$ 为四邻接网格的图拉普拉斯，$A=L+\diag(d)$。离散真解为 $T=A^{-1}b$，预测为 $P$。下文讨论 $E=\nrm{T-P}$，即同一网格上两张温度图的最大逐格绝对误差。实验容差采用无量纲的 $\tau=10^{-3}$。
+
+\newpage
+\section{怎样选择固定的参考散热条件}
+取一组固定参考系数 $h^0$，记相应矩阵为 $A_0$，对角增量为 $d^0$。把同一份预测残差 $r=b-AP$ 分别代入实际方程和参考方程，得到实际误差 $e$ 和参考误差 $v$
+\[
+   e=A^{-1}r=T-P,\qquad v=A_0^{-1}r .
+\]
+更换散热方案时，$A$ 和残差随之改变，$A_0$ 的分解可以复用。设 $v$ 的正峰与负峰幅值分别为 $\max(0,\max v)$、$\max(0,-\min v)$，两者中较大者记作 $M$，较小者记作 $m$。此前的分析\bu{2}固定 $h^0_f=1/5$，在 $n\ge3$ 时得到最紧的双峰界
+\[
+ \nrm e\le M+(1-\ell/u)m,\qquad
+ \ell=\beta(1/5)=\frac{2}{10n+1},\quad u=\beta(5)=\frac{10}{2n+5}.
+\]
+现在给定峰比上限 $0\le \rho\le1$，让四条边分别选择参考值。目标为
+\begin{equation}
+ \min_{h^0\in[1/5,5]^4}\cm_\rho(h^0),\qquad
+ \cm_\rho(h^0)=
+ \sup_{\substack{h\in[1/5,5]^4,\ r\ne0\\ m(v)\le \rho M(v)}}
+ \frac{\nrm{A^{-1}r}}{\nrm{A_0^{-1}r}} .
+\end{equation}
+
+上确界遍及所有符合峰比约束的非零实残差。任给这样的非零参考场 $v$，取 $r=A_0v$ 即可实现。改变参考条件也会改变同一残差对应的峰比。
+
+\parhead{定理 1}当 $n\ge3$ 时，唯一最优参考在四边取相同值，且
+\begin{equation}
+ \boxed{\quad h_*=\frac{1+\rho}{5+\rho/5},\qquad
+             C_*=\frac{1+\rho}{1+\rho\ell/u}.\quad}
+\end{equation}
+对全部非零残差取 $\rho=1$，得到 $h_*=5/13$，$C_*=(50n+5)/(26n+5)$。当 $n\to\infty$，最优倍数趋于 $25/13$，原最弱参考的倍数趋于 $49/25$。
+
+\prf 对任意 $x$，二次型 $x^\top Ax$ 是相邻格差的平方和与 $\sum_j d_jx_j^2$ 之和。图连通且边界存在正系数，所以 $A$ 正定。若 $Ax\ge0$ 而 $x$ 有负极小值，该值在边界会使相应方程为负，在内部则迫使所有邻格同取此值，直至传到边界。故 $G=A^{-1}\ge0$。又 $A\one=d$，于是 $Gd=\one$。记边格集合为 $B$，则
+\begin{equation}
+ e_i=v_i+\sum_{j\in B}G_{ij}d_j
+          \left(\frac{d_j^0}{d_j}-1\right)v_j .
+\end{equation}
+必要时将 $v$ 整体变号，再作缩放，使 $-\rho\le v_i\le1$。若各参考面贡献都等于 $s$，令 $\alpha=s/\ell-1,\ \gamma=1-s/u$。式 (4) 的权重非负且和为 1，加权和介于 $-\max(\gamma,\rho\alpha)$ 与 $\max(\alpha,\rho\gamma)$ 之间。由 $\rho+\gamma\le1+\rho\gamma$，得到
+\begin{equation}
+ \nrm e\le\max\{s/\ell,\ 1+\rho(1-s/u)\}.
+\end{equation}
+
+式 (5) 中的两项对应两种散热条件。实际散热较弱时，边格误差可能整体升高。实际散热较强时，参考场中与内部峰值异号的边格可能进一步放大这个峰值。参考值越高，第一项越大，第二项则随之减小或保持不变。
+
+\newpage
+现在允许参考值随边变化，令 $s$ 为四个参考面贡献的平均。下面给出对应于式 (5) 的两个下界，统一参考时分别可达。
+
+\parhead{全弱散热}取实际四边均为 $1/5$，令 $v=\one$。误差满足 $A_{\mathrm w}e=d^0$。把各格方程相加，内部通量抵消，故
+\[
+  \frac{\sum_{j\in B}d_j^{\mathrm w} e_j}
+       {\sum_{j\in B}d_j^{\mathrm w}}=
+  \frac{\sum_{j\in B}d_j^0}{4n\ell}=\frac{s}{\ell}.
+\]
+至少一个边格不低于这个平均值。若全场最大绝对值恰等于该值，每个边格都必须取相同的值。内格满足离散调和方程，因此全场为常数。代回方程得到 $d^0=(s/\ell)d^{\mathrm w}$。每条边都有非角格，故四个参考面贡献必须相等。
+
+\parhead{全强散热}取实际四边均为 5，在任一内格 $i$ 令 $v_i=1$，其余格令 $v_j=-\rho$。由式 (4)，$e_i=1+\rho[1-(G_{\mathrm s}d^0)_i]$。保持 $i$ 不动，将参考四边依次旋转 $90^\circ$。由于网格与实际方程旋转对称，四个试验等价于固定参考、旋转目标格。平均参考对角为 $(s/u)d^{\mathrm s}$，目标值的平均为 $1+\rho(1-s/u)$。这一步也适用于没有唯一中心格的偶数网格。
+
+两个下界对一切参考都成立。式 (5) 说明统一参考同时满足它们的最大值。解 $s/\ell=1+\rho(1-s/u)$ 并反解 $\beta$，即得式 (3)。全弱情形的取等条件给出唯一性。$\rho=0$ 时直接取 $s=\ell$ 即可。\qedm
+
+\parhead{四格方板的例外} $n=2$ 时最优参考为全弱，最坏倍数是 $1+2352\rho/3131$。先固定全弱参考，令 $H=A^{-1}A_{\mathrm w}$。其非对角元非正，行和 $Gd^{\mathrm w}>0$。故对角元为正。行和为正也保证正向极值至少和负向极值的绝对值一样大。目标角 $i$ 的最坏排列可取 $v_i=1$，其余三格均为 $-\rho$。
+
+令与 $i$ 相邻的两面实际散热最弱，另两面最强，记所得量为 $d^*,G^*,e^*$。此时 $w=e^*-v=\rho G^*(d^*-d^{\mathrm w})$ 满足 $0\le w\le\rho\one$。任取实际四边，计算
+\[
+ e_i^*-e_i=\big[G\diag(d-d^*)e^*\big]_i .
+\]
+按四个外表面拆开。与 $i$ 相邻的面贡献为非负系数乘 $G_{ii}(1+w_i)-G_{ij}(\rho-w_j)$，其中 $j$ 是该面另一格。$G$ 的第 $i$ 列在非源点满足 $(2+d_j)G_{ji}=\sum_{k\sim j}G_{ki}$。由 $d_j>0$，最大值在源点取得。再用对称性得 $G_{ii}\ge G_{ij}$。其余两面对应的系数非正，端点的 $e^*$ 也非正。于是 $e_i^*\ge e_i$。
+
+按目标角、两邻角、对角排序，$G^*$ 的目标行为 $(68691,25137,25137,11907)/100192$。代入得上述倍数。对任意参考，旋转这组试验取平均，所得下界为
+\[
+  1+\frac{2352}{3131}\rho+(s-\ell)\frac{68691-62181\rho}{50096} .
+\]
+最后一项对 $s$ 的斜率至少是 $105/808>0$，故全弱参考唯一最优。\qedm
+
+\newpage
+\section{只在边界上迭代，回到原方程核验}
+以下取 $n\ge3$。式 (3) 优化的是放大倍数。改变参考矩阵时，作为分母的 $M$ 也变了。例如在九格方板上，令最弱参考场中心为 1，周围为 $-1$，据此构造 $r=A_{\mathrm w}v$。沿用这一个 $r$，换成 $5/13$ 参考后，中心值升到 $2-\ell/\beta(5/13)$。最优倍数与此时峰值的乘积为 $227/83$，高于全弱参考给出的 $299/155$。逐图核验还需要保留误差的位置和符号。
+
+记内格集合为 $I$，$R$ 将全场限制到 $B$。给定边界向量 $y$，记 $\mathcal H y$ 为边界等于 $y$、内部满足 $Lx=0$ 的调和延拓。参考矩阵的边界 Schur 补、其逆以及实际边界增量分别为
+\begin{align*}
+ S_0&=(A_0)_{BB}-L_{BI}L_{II}^{-1}L_{IB},\\
+ G_0&=S_0^{-1}=R A_0^{-1}R^\top,\qquad
+ D=\diag\big(R(d-d^0)\big).
+\end{align*}
+实际 Schur 补为 $S=S_0+D$。令 $c=A_0^{-1}b,\ z=G_0D RP$，可直接算出 $v_B=Rc-RP-z$。求边界修正 $q$ 的方程为
+\begin{equation}
+     S q=D v_B,\qquad X(q)=c-\mathcal H(z+q).
+\end{equation}
+把候选温度 $X(q)$ 代回原方程，内格方程已满足，边格缺陷为
+\begin{equation}
+    A X(q)-b=R^\top g,\qquad g=Dv_B-Sq .
+\end{equation}
+上式由 $A_0\mathcal H=R^\top S_0$ 与 $S_0z=D RP$ 展开得到。故 $g=0$ 时 $X(q)=T$。
+
+\parhead{收敛与判断}从 $q_0=0$ 出发，用 $G_0$ 作逆预条件器，运行预条件共轭梯度法。统一参考面贡献为 $s$ 时有
+\[
+    (\ell/s) A_0\preceq A\preceq (u/s) A_0.
+\]
+在固定边界值下对内格能量取最小，就得到 $(\ell/s)S_0\preceq S\preceq(u/s)S_0$。在精确算术下，预条件谱比 $\kappa\le u/\ell<25$，由标准能量范数估计\bu{3}
+\begin{equation}
+ \|q_k-q_*\|_S\le 2
+ \left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^k
+ \|q_0-q_*\|_S,\qquad \|w\|_S^2=w^\top Sw .
+\end{equation}
+几何因子小于 $2/3$。式 (7) 和 $Gd=\one$ 还给出 $\nrm{T-X(q)}\le\max_{j\in B}|g_j|/d_j$。具体而言，令 $\eta=\max_{j\in B}|g_j|/d_j$，由能量内积中的柯西不等式，
+\[
+ \eta\le \max_{j\in B}\frac{\sqrt{S_{jj}}}{d_j}\,\|q_k-q_*\|_S .
+\]
+故理想延拓下，以 $\nrm{X(q_k)-P}$ 为中心、半径 $\eta$ 的区间宽度趋于零。浮点计算还会在内格留下残差，下一步把它也计入误差区间。
+
+\newpage
+\pagehead{怎样把一次数值迭代变成可核验的区间}
+为核验一次浮点迭代得到的温度场，取 $Q=2^{52}$，把每个候选值乘 $Q$ 后舍入到最近的整数 $x$。以下直接对整数场 $x$ 验算。令 $b^-\le Qb\le b^+$ 逐格成立，$c^\pm=b^\pm-Lx$。热源边界都在五分点，单格热源积分可写为整数除以 $25n^2$，取上下整即可包住精确值。区间还覆盖求解器实际存储的浮点载荷。
+
+用 $(i,j)$ 表示从 0 起算的网格坐标，令 $k_{ij}$ 为该格接触的外表面数。取
+\[
+ \phi_{ij}=i(n-1-i)+j(n-1-j),\qquad (L\phi)_{ij}=4-nk_{ij}.
+\]
+记 $\psi=L\phi$。分别计算控制内格两侧偏差的整数
+\[
+ a_-=\max\!\left(0,\left\lceil\frac{\max_I(-c^-)}4\right\rceil\right),
+ \qquad a_+=\max\!\left(0,\left\lceil\frac{\max_I c^+}4\right\rceil\right).
+\]
+再让边格方程确定两个常数
+\begin{align*}
+ s_-&=\min_{j\in B}\left\{\left\lfloor\frac{c^-_j+a_-\psi_j}{d_j}\right\rfloor-x_j+a_-\phi_j\right\},\\
+ s_+&=\max_{j\in B}\left\{\left\lceil\frac{c^+_j-a_+\psi_j}{d_j}\right\rceil-x_j-a_+\phi_j\right\}.
+\end{align*}
+
+\parhead{命题 2}对任意候选整数场 $x$，离散真解满足
+\begin{equation}
+   \frac{x+s_-\one-a_-\phi}{Q}\ \le\ T\ \le\
+   \frac{x+s_+\one+a_+\phi}{Q}.
+\end{equation}
+\prf 在内格，左端分子作用 $A$ 后等于 $Lx-4a_-\le b^-$。在边格，$s_-$ 的定义恰好保证
+$Lx-a_-\psi+d(x+s_--a_-\phi)\le b^-$，其中乘法按格进行。右端同理给出不小于 $b^+$ 的向量。由 $A^{-1}\ge0$ 得证。\qedm
+
+实际输入的四个换热系数按其二进制浮点值还原成分数，设输入为 $p_h/q_h$，则每个面的贡献等于 $2p_h/(2nq_h+p_h)$。角格先把两个分数相加，边界除法再用任意精度整数向外取整。原预测 $P$ 亦按存储值理解。用整数 $p$ 表示其放大后最近的整数时，$|QP-p|\le1/2$，程序向两侧各放宽一个单位。多次核验取逐格交集。
+
+设得到的带符号误差区间为 $[l_i,u_i]$。令 $a_i=\max(0,l_i,-u_i)$、$b_i'=\max(u_i,-l_i)$，则
+$\max_i a_i\le E\le\max_i b_i'$。若有一格的 $a_i$ 严格超过其余所有格的 $b_j'$，它就唯一达到最大绝对误差。若有多个位置仍可能达到最大值，智能体就在余下的预算内继续迭代。最大误差恰好等于容差时，区间可能始终跨过阈值，预算耗尽后程序返回“未判定”。
+
+这些区间还解释了为何最后要检查内格。若 $r_I=0$，误差在内部调和，最大绝对值必在边界达到。一般情形下，取 $f_{ij}=i(n-1-i)/2$，则 $(Lf)_I=1$ 且边界上 $f\ge0$。比较 $\pm e$ 与 $\max_B|e|+\nrm{r_I}f$，得
+\[
+ \max_B|e|\ \le\ E\ \le\ \max_B|e|+\frac{(n-1)^2}{8}\nrm{r_I}.
+\]
+
+\newpage
+\section{改动格数受限时的最小最坏误差}
+设第 $i$ 格的真温度位于 $[L_i,U_i]$，只掌握这些区间。用 $Z$ 表示修正后的预测。记区间总数为 $N$，在方板上 $N=n^2$。一次改动指一个格子的输出值发生变化。每格的中点、半宽和原来可保证的误差分别为
+\[
+ c_i=\frac{L_i+U_i}2,\quad w_i=\frac{U_i-L_i}2,\quad
+ d_i^{\,P}=\max(P_i-L_i,U_i-P_i)=w_i+|P_i-c_i| .
+\]
+将 $d_i^{\,P}$ 降序排列为 $d_{(1)}\ge\cdots\ge d_{(N)}$，并约定 $d_{(N+1)}=0$。
+
+\parhead{定理 3}允许至多改动 $K$ 个格子，$K\in\{0,\ldots,N\}$。在仅知逐格区间、修正值可取实数时，最小的最坏误差为
+\begin{equation}
+ \boxed{\quad R_K=\min_{\#\{i: Z_i\ne P_i\}\le K}
+       \ \sup_{T\in\prod_i[L_i,U_i]}\nrm{Z-T}
+       =\max\!\left\{\max_i w_i,\ d_{(K+1)}\right\}.\quad}
+\end{equation}
+\prf 每一格的最坏误差等于 $w_i+|Z_i-c_i|$，最低也有 $w_i$。当 $K<N$ 时，原误差上界最大的 $K+1$ 格中至少有一格保留原值，给出第二个下界。把最大的 $K$ 格改成各自的中点，其余格保持不动，恰可达到两项的较大者。$K=N$ 时直接全部取中点。\qedm
+
+\parhead{一个三格反例}给定下表的三个区间，只允许改一格。只看排序中的第二项，会预测改后最大误差为 2。
+\begin{center}\tabfont
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule
+格子 & 真值区间 & 原预测 & 原误差上界 & 半宽 & 修正值\\\midrule
+1 & $[0,9]$ & 12 & 12 & $4.5$ & $4.5$\\
+2 & $[2,4]$ & 3 & 1 & 1 & 3\\
+3 & $[0,0]$ & 2 & 2 & 0 & 2\\\bottomrule
+\end{tabular*}
+\end{center}
+第一格的真值可能在 0，也可能在 9。无论填什么数，到两端较远的一段都至少长 $4.5$。取中点就能做到，故 $R_1=4.5$。这是智能体在改格实验中提交的第一个反例。即使三格都允许改，第一格的半宽仍然限制着精度。要保证误差不超过 2，就得先缩小它的真值区间。
+
+若要求最大误差不超过 $\tau$，每格可填的安全范围为
+\begin{equation}
+                 U_i-\tau\ \le\ Z_i\ \le\ L_i+\tau .
+\end{equation}
+任一范围为空时，需要先收紧温度区间。否则把 $P_i$ 投影到该范围，可同时最小化改动格数和每格改变量。若只求改动格数最少，可保留范围内的原值，其余格取区间中点。
+
+\newpage
+\pagehead{从区间保证到真实方程的最少改动数}
+定理 3 要求同一个方案对区间内的所有取值都有效。给定热源和换热系数后，离散方程只对应其中一个温度场。设真解已知时，改动 $K$ 格后能够达到的最大误差最小值为 $E_K$。它等于原来逐格绝对误差的第 $K+1$ 大值，全部改动时取零。记 $D_{\max}=\max_i(U_i-L_i)$，有
+\begin{equation}
+                 0\le R_K-E_K\le D_{\max}.
+\end{equation}
+事实上，每格都有 $|P_i-T_i|\le d_i^{\,P}\le |P_i-T_i|+D_{\max}$，排序后同一位置仍保持这对不等式。再用 $\max_i w_i\le D_{\max}/2$ 即得。这个估计同时适用于所有预算。
+
+\parhead{怎样证明一格也不能少改}把预测到真值区间的最短距离记为 $a_i^{\,P}$。只要 $a_i^{\,P}>\tau$，该格原预测就一定超标。只要 $d_i^{\,P}\le\tau$，就能断定该格安全。真实超标格集合 $J$ 满足
+\begin{equation}
+ J_-=\{i:a_i^{\,P}>\tau\}\ \subseteq\ J\ \subseteq\
+ J_+=\{i:d_i^{\,P}>\tau\}.
+\end{equation}
+智能体遇到 $J_-\ne J_+$ 时继续迭代。两集合一旦重合，就知道了 $J$ 的确切成员。若每个必改格都有可表示的安全值，保留 $J$ 外的原值、只改 $J$ 中的格子，即可达到真实方程所需的最少改动数 $|J|$。
+
+\parhead{计算机中的取值}式 (9) 给出的温度界写为 $[\lambda_i/Q,\mu_i/Q]$，端点分子为整数。程序取 $z_i=\lfloor(\lambda_i+\mu_i)/2\rfloor$。当 $|z_i|\le2^{53}$ 时，$z_i/Q$ 能用双精度数精确表示，而且
+\[
+ \left|\frac{z_i}{Q}-T_i\right|\le
+           \frac{\left\lceil(\mu_i-\lambda_i)/2\right\rceil}{Q}.
+\]
+代码把右端与容差作整数交叉比较。每一个被改的格子都要通过此检查，未改的格子沿用原有的上界。改动数量的下界也采用向外放宽后的区间。
+
+若允许的输出集合是有限浮点数集 $F$，且原预测也在 $F$ 中，定理 3 还有一个直接推论。把式 (10) 中的 $w_i$ 换成 $w_i+\operatorname{dist}(c_i,F)$，就得到该取值限制下的最优保证。证明只需把中点换成与中点最近的可表示数。程序用上面的定点中点检验可行性。
+
+\parhead{可核验的输出}每次核验保留候选整数场、上下平移量和曲率。独立程序据此恢复温度区间，直接把两端代入所有原始方程，检查逐格不等式，再核对修正前后的容差和必须改动的格子。核验只需 Python 标准库。
+
+修正方案以逐格温度误差达标为约束，尽量少改输出值。若后续计算还要求热流逐格平衡，就要继续求解离散方程。
+
+\newpage
+\section{智能体怎样确定下一步}
+我们为 \mbox{ThermalAgent} 编写了选题、边界迭代、整数核验和修正程序。开源 Moonshine\bu{4} 注册工具、检查参数并分派调用。温度实验通过本机 Codex 接口调用 \doc{gpt-6.3-astra} 提出试验和猜想，数学工具负责精确计算并导出证书。第 8 节的跨问题实验由本地程序根据预测分歧选题。
+
+\parhead{参考值搜索}给定一组实际边界和目标格，$A^{-1}A_0$ 的该行可写成 $a+s b$，其中 $s$ 是统一参考面贡献。行和为正，所以在 $[-\rho,1]$ 上最大化绝对输出时，可以让非负系数对应 1，负系数对应 $-\rho$。把所得排列固定，就得到一条关于 $s$ 的直线。程序累积这些直线，取其上包络的最低点作为下一轮参考值。下界与端点试验的最坏值重合时结束搜索。
+
+模型先后选择了 6 组试验。它看到 $n=2,3$ 的最优值不同后，预测 $n=4$ 时应为 $5/13$，最坏倍数为 $205/109$。精确分数计算与预测相符。随后它把 $\rho$ 降到 $1/2$，$n=3,4$ 时的最优参考都变为 $5/17$，四格方板仍取 $1/5$。连续区间上的证明用到了式 (4) 的正权平均和两组取等构造。四格方板另用混合端点比较。
+
+\parhead{选择核验时机}模型在基准组首批 256 组工况的三个网格上比较了四种策略。我们给 768 次预测合计分配 384 步边界迭代，要求全部判定且不直接求解。满足预算的策略先比较全图核验次数，次数相同再比较迭代步数。
+
+\captionline{1}{开发集上的策略选择}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+首次核验前的操作 & 首次未决 & 核验次数 & 迭代步数 & 满足预算\\\midrule
+立即核验 & 78 & 848 & 178 & 是\\
+在降阶基边界空间投影 & 221 & 993 & 524 & 否\\
+只看边界估计再决定 & 1 & 769 & 100 & 是\\
+先投影再看边界估计 & 1 & 769 & 269 & 是\\\bottomrule
+\end{tabular*}}
+\smallskip
+
+第三种策略只需一次额外核验，且迭代步数更少。程序用当前边格误差及 $-g_j/d_j$ 的极值作估计。估计区间跨过容差时先走一步，最多四步就核验全图。若仍未决，则根据区间宽度分批追加迭代。总预算为 24 步，之后至多直接求解一次边界方程，仍不能区分时保留未决。
+
+\parhead{用反例检验修正规则}允许连续调整时，模型设计了 5 个区间试验。第一个反例推翻了“只看排序第 $K+1$ 项”的猜想，其余试验考察不改、全改及两项恰好相等的情形。工具枚举所有允许的子集，结果均符合定理 3。
+
+在\optlink{https://github.com/orgyuanbao/MoonshineThermalLab/blob/main/docs/research.pdf}{另一组五轮实验}中，模型设计前两道题，分别检验修改费与步长。程序再从候选公式有分歧的题中选出三道，逐一排除错误公式。若缺少求解器，实验者可按程序选出的题逐次提供实测值。
+
+\newpage
+\section{不同核验方法在同一批预测图上的表现}
+取 $n=24,48,96$。每种网格固定一组八维降阶基 $V$，用 $P=V(V^\top AV)^{-1}V^\top b$ 预测温度。四边的 $h$ 独立服从对数均匀分布。基准组含四批工况，每批 256 组。固定规则和程序校验值后，按种子 \doc{20261220} 另抽取 $1\,024$ 组工况作为复验组，与训练、调参及基准组均无重合。每种工况都用三种网格，两组各有 $3\,072$ 张预测图。我们先记录所有判断，再求解完整稀疏方程核实结果。
+
+\captionline{2}{容差为 $0.001$ 时，各种规则的误报次数}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+数据与网格 & 真实超标 & 全弱单峰 & 最优单峰 & 双峰界 & 投影界 & 自适应\\\midrule
+基准组合计 & 54 & 585 & 480 & 275 & 54 & 0\\
+复验组 $24^2$ & 26 &161&129&80&7&0\\
+复验组 $48^2$ & 35 &190&156&96&12&0\\
+复验组 $96^2$ & 40 &199&171&107&13&0\\\midrule
+复验组合计 &101 &550&456&283&32&0\\\bottomrule
+\end{tabular*}}
+\capinfo{“真实超标”列统计误差超过容差的图数。右侧五列统计误报，即实际上合格、上界却超过容差的图数。两组均无漏报。最优单峰与全弱单峰分别用 $5/13$ 和 $1/5$ 作参考。投影界取边界范围界与一次投影修正界的较小者。}
+
+在复验组中，单峰界改用最优参考后，误报从 550 次降至 456 次。沿用全弱参考，分别保留正负两峰，误报为 283 次。自适应方法对未判定的图继续收紧区间，最终没有误报。其中 $2\,762$ 张图无需共轭梯度迭代，另有 231、67、7、5 张分别迭代 1、2、3、4 步。
+
+\parhead{第 518 组，刚好合格}取 $96\times96$ 网格，四边参数约为 $(0.3000,0.5850,0.6425,0.3102)$。投影界为 $0.00102449$。边界估计连续两次跨过容差，迭代两步后，全图核验给出
+\[
+             0.0009977894\le E\le0.0009999541 < 0.001 .
+\]
+因此保留原图。单独算得的完整解给出 $E\approx0.0009983505$。按精细模式再走三步，可把区间缩至 $[0.00099835036,0.00099835057]$。
+
+判断模式一旦能确定是否达标就停止。在复验组中，上界与实测误差之比的中位数为 $1.766$，投影界为 $1.177$。若要估计误差的大小，可用精细模式把区间宽度压至 $10^{-8}$ 以内。两组合计 $6\,144$ 张图均达到该精度，迭代步数的中位数为 6，最多 11 步。每张图的精细上界都低于投影界。
+
+\newpage
+\pagehead{第 331 组为什么只需改一格}
+开头的例子取自复验组第 331 组工况，使用 $24\times24$ 网格。按左、右、下、上的顺序，四边参数约为 $(0.34329,0.21563,1.53413,0.21250)$。图中把误差乘以 $1\,000$，容差便是 1。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[gray,densely dashed] (10,.2)--(10,3.74);
+ \node[anchor=south,font=\small] at (10,3.73) {容差 $1$};
+\draw[gray!30] (6.6728,.2)--(6.6728,3.74);\node[anchor=south,font=\small] at (6.6728,3.73) {$0.9$};
+\draw[gray!30] (8.2713,.2)--(8.2713,3.74);\node[anchor=south,font=\small] at (8.2713,3.73) {$0.99$};
+\draw[gray!30] (11.7287,.2)--(11.7287,3.74);\node[anchor=south,font=\small] at (11.7287,3.73) {$1.01$};
+\draw[gray!30] (13.3272,.2)--(13.3272,3.74);\node[anchor=south,font=\small] at (13.3272,3.73) {$1.1$};
+\node[anchor=west,font=\small] at (0,3.36) {初始};
+\node[anchor=west,font=\small] at (1.32,3.36) {$[0.56251,\ 1.71832]$};
+\draw[line width=1.1pt] (5.6143,3.36)--(14.7425,3.36);
+\draw[line width=.7pt] (5.6143,3.36-.09)--(5.6143,3.36+.09);
+\draw[line width=.7pt] (14.7425,3.36-.09)--(14.7425,3.36+.09);
+\node[anchor=west,font=\small] at (0,2.62) {一步};
+\node[anchor=west,font=\small] at (1.32,2.62) {$[0.91685,\ 1.14530]$};
+\draw[line width=1.1pt] (6.8045,2.62)--(13.5943,2.62);
+\draw[line width=.7pt] (6.8045,2.62-.09)--(6.8045,2.62+.09);
+\draw[line width=.7pt] (13.5943,2.62-.09)--(13.5943,2.62+.09);
+\node[anchor=west,font=\small] at (0,1.88) {两步};
+\node[anchor=west,font=\small] at (1.32,1.88) {$[0.98722,\ 1.04108]$};
+\draw[line width=1.1pt] (8.1093,1.88)--(12.6959,1.88);
+\draw[line width=.7pt] (8.1093,1.88-.09)--(8.1093,1.88+.09);
+\draw[line width=.7pt] (12.6959,1.88-.09)--(12.6959,1.88+.09);
+\node[anchor=west,font=\small] at (0,1.14) {三步};
+\node[anchor=west,font=\small] at (1.32,1.14) {$[0.99933,\ 1.00436]$};
+\draw[line width=1.1pt] (9.6341,1.14)--(11.2099,1.14);
+\draw[line width=.7pt] (9.6341,1.14-.09)--(9.6341,1.14+.09);
+\draw[line width=.7pt] (11.2099,1.14-.09)--(11.2099,1.14+.09);
+\node[anchor=west,font=\small] at (0,0.4) {核验};
+\node[anchor=west,font=\small] at (1.32,0.4) {$[1.00117,\ 1.00217]$};
+\draw[line width=2.4pt] (10.5596,0.4)--(10.8297,0.4);
+\draw[line width=.7pt] (10.5596,0.4-.09)--(10.5596,0.4+.09);
+\draw[line width=.7pt] (10.8297,0.4-.09)--(10.8297,0.4+.09);
+\end{tikzpicture}
+\end{center}
+\figcap{1}{前三步的边界估计与第四步的整数核验}
+\capinfo{虚线标出容差。前四行给出边界估计，末行的整个区间已移至虚线右侧。为显示细小区间，横轴两侧按 $\log_{10}(1+1000|x-1|)$ 压缩距离。}
+
+核验确定唯一最大误差在右上角。该格的误差下界为 $0.00100117309$，其余所有格的误差上界为 $0.00078488015$。因此 $J_-=J_+=\{(24,24)\}$。其余各格保留原值，把右上角的预测改为温度区间中点即可。
+
+合并基准组和复验组后，155 张超标图中有 46 张第一次就能确定全部必改格。其余 109 张合计追加了 232 步。全部超标图共 $707\,904$ 格，实际改动 $3\,521$ 格，单图中位数为 6 格。另做位置核验时，精细模式能唯一定位 $6\,141$ 张图的最大误差，余下三张分别再走 2、1、1 步也都得到了唯一位置。最终有 $5\,103$ 张图的最大误差在角格，另有 $1\,041$ 张在非角边格。
+
+\captionline{3}{固定修正规则后另取工况的检验结果}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+取值方式 & 工况数 & 预测数 & 超标图 & 改动格数 & 单图最多\\\midrule
+对数均匀 & 512 & $1\,536$ & 54 & $1\,077$ & 342\\
+靠近两端 & 256 & 768 & 97 & $13\,522$ & 801\\
+全部端点组合 & 16 & 48 & 8 & $1\,315$ & 963\\\midrule
+合计 & 784 & $2\,352$ & 159 & $15\,914$ & 963\\\bottomrule
+\end{tabular*}}
+\capinfo{靠近两端时，每条边独立等概率选择 $[0.2,0.25]$ 或 $[4,5]$，再在区间内均匀取值。16 个端点组合为确定性压力测试。所有实际改动的图均用独立程序复验，159 张均达到容差并证明改动格数最少。}
+
+表 3 中改动最多的一张图来自四边散热均为最弱的 $96\times96$ 网格，需改 963 格。两阶段都未触发边界直接求解。
+
+\newpage
+\pagehead{计算开销与适用范围}
+$96\times96$ 网格有 $9\,216$ 个未知量，边界迭代只保留 380 个。投影法存储 $n^2\times(4n-4)$ 的边界响应矩阵，约占 $26.72$ MiB。边界迭代存储两个 $(4n-4)$ 阶矩阵 $S_0,G_0$，共占 $2.20$ MiB。这里比较的是主要缓存。调和延拓和整数核验仍需遍历全图。
+
+\captionline{4}{复验组全部 $1\,024$ 组工况的每组平均耗时，单位为毫秒}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+计算方式 & $24\times24$ & $48\times48$ & $96\times96$\\\midrule
+直接求解稀疏方程 & 0.784 & 3.240 & 14.679\\
+按两个坐标方向分离求解 & 0.081 & 0.217 & 0.649\\
+投影判断，报警后稀疏求解 & 0.073 & 0.239 & 1.123\\
+自适应判断，报警后稀疏求解 & 0.231 & 0.462 & 1.244\\
+投影判断，报警后分离求解 & 0.049 & 0.093 & 0.346\\
+自适应判断，报警后分离求解 & 0.220 & 0.322 & 0.596\\
+自适应判断，按需最少改格 & 0.227 & 0.333 & 0.677\\\bottomrule
+\end{tabular*}}
+\capinfo{单线程，计时单位为整批耗时除以工况数，表中取三轮的中位数。前六行交替测试顺序，末行另测。均不含一次性建表。末行包含迭代和修正，不含导出文件、外部复验及额外的峰值定位。}
+
+若只测原定的前 64 组并重复五轮，结论会不同。这 64 组在三种网格上均未超标。在 $96\times96$ 网格上，投影判断后按需稀疏求解平均用时 $1.138$ 毫秒，自适应判断用时 $0.668$ 毫秒。测完整批工况，两者分别为 $1.123$ 和 $1.244$ 毫秒。此时，逐格核验的开销超过了少做几次完整求解所节省的时间。规则方板还可以分离变量，表中直接分离求解在三种网格上都较快。
+
+对 $n\ge3$ 的方板，全弱和全强两种极端工况共同决定最优参考。对一张具体的图，误差上界不超过容差就可接受，下界超过容差就能确认超标。区间仍跨过容差时，程序继续核验或保留未决状态。必改格与可能超标格重合后，修正方案的最少改动数便可确定。上述计算针对常导热率、四边分别均匀换热的二维稳态模型。换成复杂几何，须先为相应离散方程构造上下解。
+
+\parhead{从温度图到预算分配}第 4 节的证明只用到各格修改前后的误差上界和共同的修改预算。若每项任务都有几档方案可选，怎样计算达标的最低费用，又怎样在固定预算下压低最大的那项损失？下一节给出这两个问题的解。背包和排班另有容量或时间限制，我们用它们检验同一选题程序能否找出错误策略。
+\newpage
+\section{从改动格子到选择档位}
+第 4 节允许每格保留原值或改到区间中点。当各格修改费不同，或多花一笔费用能把误差再降一级时，只给出改动格数已不足以确定方案。我们把每个对象的可选操作列成一张表，每一档对应一对费用和损失。
+
+设对象 $i$ 有非空有限动作集 $\mathcal A_i$。选定 $a\in\mathcal A_i$ 需要支付 $p_i(a)\ge0$，产生损失 $\ell_i(a)\ge0$。各项损失和费用只取决于自身动作，任意组合仅受总预算 $B$ 约束。若 $\sum_i\min_a p_i(a)>B$，连最便宜的组合也不可行。以下假设预算可行，考虑
+\begin{equation}
+ R(B)=\min_{\sum_i p_i(a_i)\le B}\ \max_i\ell_i(a_i).
+\end{equation}
+
+\parhead{定理 4}令 $\mathcal D=\bigcup_i\{\ell_i(a):a\in\mathcal A_i\}$。给定目标 $r$，记
+\[
+ g_i(r)=\min\{p_i(a):\ell_i(a)\le r\},\qquad F(r)=\sum_i g_i(r),
+\]
+其中空集的最小值约定为 $+\infty$。则 $F(r)$ 是把最大损失控制在 $r$ 以内的最低费用，且
+\begin{equation}
+ \boxed{\quad R(B)=\min\{r\in\mathcal D:F(r)\le B\}.\quad}
+\end{equation}
+\prf 任一达标组合在第 $i$ 项至少支付 $g_i(r)$，总费用至少为 $F(r)$。若各项均有达标动作，逐项选取其中最便宜的一档即可同时达标，费用恰为 $F(r)$。有限个组合的最优值由某个对象的损失取得，故只须在 $\mathcal D$ 中取最小可行值。\qedm
+
+\captionline{5}{三项任务的可选方案。括号内依次为费用与损失}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccrr@{}}
+\toprule
+对象 & 保持 & 第一档 & 第二档 & $g_i(5)$ & $g_i(4)$\\\midrule
+甲 & $(0,9)$ & $(2,5)$ & $(4,2)$ & 2 & 4\\
+乙 & $(0,8)$ & $(2,6)$ & $(3,4)$ & 3 & 3\\
+丙 & $(0,5)$ & $(2,3)$ & \textemdash & 0 & 2\\\midrule
+合计 & & & & 5 & 9\\\bottomrule
+\end{tabular*}}
+\smallskip
+
+预算为 5 时，甲升到第一档，乙升到第二档，丙保持原样，损失分别为 5、4、5。若要严格优于 5，三个整数损失都得降到 4 或以下，至少需要 $4+3+2=9$。一个可行方案和一条费用下界就证明了 $R(5)=5$。
+
+若任务之间还要争用一台机器，逐项最便宜的动作可能无法同时执行。例如两个任务均可保持 $(0,1)$，或花费 1 独占机器、把损失降至 0。预算为 2 时，逐项相加得到 $F(0)=2$，实际只能让一项占用机器，最小最大损失为 1。定理中的独立性保证了逐项选出的达标方案可以同时实施。
+
+\newpage
+\pagehead{先处理损失最大的对象，什么时候能最优？}
+令 $M=\sum_i|\mathcal A_i|$。将全部动作按损失从小到大排序，相同损失一起加入。对每个对象维护已经出现的最低费用，并记录还有多少对象缺少可行档位。当所有对象均有可选动作且总费用首次不超过 $B$ 时，当前损失就是最优值。排序扫描需要 $O(M\log M)$ 次比较和 $O(M)$ 存储。独立核验只需重扫档位，检查所选方案及严格改善所需的费用
+\[
+ F_{<}(r)=\sum_i\min\{p_i(a):\ell_i(a)<r\}.
+\]
+若方案的最大损失为 $r$，费用不超过 $B$，且 $F_{<}(r)>B$，任何严格更好的组合都会超支。
+
+\parhead{最大损失优先规则}在多档选择的外测中，以下规则通过了全部测试。初始时每项都选费用最低的一档，同价取损失较小者。每轮只考虑剩余预算足以改善的对象，从中选出当前损失最大的一项，按最低费用将它的损失严格降低。同价仍取损失较小者。直到剩余预算无法再改善任何一项时停止。
+
+\parhead{命题}在定理 4 的条件下，这一规则得到的最大损失为 $R(B)$。
+
+\prf 写 $r^*=R(B)$，$g_i=g_i(r^*)$。初始时各项费用均不超过 $g_i$，且当前档位在不超过其价格的所有档位中损失最小。设这两条性质成立，当前最大损失仍大于 $r^*$。任一达到该最大损失的对象都能升到费用为 $g_i$ 的达标档位，因为其他对象的费用至多为 $\sum_{j\ne i}g_j$，而 $\sum_jg_j\le B$。因此规则会选中一个最大损失项。它最便宜的严格改善至多花到 $g_i$，且同价取最低损失，故两条性质继续成立。每一步都使某一项损失严格下降，档位有限，过程必达到 $r^*$。此后的改善仍在预算内，最大损失只会保持最优。\qedm
+
+达到相同的最大损失，两种方法花的钱可能不同。两个对象初始损失都为 1，只有第二个能花 1 降到 0，预算为 1。上述规则会花掉这笔钱，最大损失却仍为 1。阈值法在 $r=1$ 处直接给出最低费用 0。将费用和损失都取为 0、1、2，每项两档，允许重复且不计档位次序，共有 $\binom{10}{2}^2\times5=10\,125$ 个两对象实例，预算从 0 到 4。逐一穷举后，两种算法的可行性和可行时的最优值全部相同，其中 588 例按最大损失优先规则支出的费用更高。
+
+回到第 4 节，给每格保留两档 $(0,d_i^P)$ 和 $(p_i,w_i+\operatorname{dist}(c_i,S_i))$，其中 $S_i$ 是允许填写的温度集合，取实数轴或以 $P_i$ 为起点的定步格点。若 $p_i=1$ 且 $S_i=\mathbb R$，目标 $r$ 可行恰好要求所有 $w_i\le r$，并且至多 $K$ 个 $d_i^P$ 大于 $r$，从而恢复定理 3。取两格误差区间，端点从 $-2$ 至 2 的整数中选取，费用分别为 1 和 2。调整量取实数、整数或偶数，预算从 0 至 3。在 $15^2\times3\times4=2\,700$ 组输入上，两档算法与原区间公式的结果逐一相同。
+
+\newpage
+\section{同一套选题程序如何检验不同策略}
+背包限制总重量，排班要求任务在时间上相容。我们为每类问题各写一套题目生成器、候选策略和核验工具。ThermalAgent 用同一段程序选题，根据核验结果更新候选，并尝试改写出错的策略。
+
+背包的每件物品只能选一次。记 $D_i(b)$ 为容量 $b$ 下前 $i$ 件物品的最高总价值。物品 $i$ 的重量和价值分别为 $s_i,v_i$。按是否装入第 $i$ 件分解，装得下时有
+\[
+ D_i(b)=\max\{D_{i-1}(b),D_{i-1}(b-s_i)+v_i\}.
+\]
+装不下时只取第一项。排班把任务按结束时间排序，允许前一项结束时下一项立即开始。设 $p(i)$ 是在第 $i$ 项开始前或恰在此时结束的最后一项编号，无此项时记 0。取或不取第 $i$ 项得到 $V_i=\max\{V_{i-1},V_{p(i)}+v_i\}$。两式均从空集的收益 0 开始。小题另枚举所有子集，按总重量或两两相容性直接检查。多档问题则枚举各项档位的笛卡尔积，与阈值法对照。
+
+\parhead{一次策略改写}背包、排班和多档选择各有六条初始策略。令 $n_y(x)$ 为在题目 $x$ 上预测值等于 $y$ 的候选数。程序在预测有分歧的题中选取 $\max_y n_y(x)$ 最小的一题。若并列，先取 $\sum_y n_y(x)^2$ 较小的，再按题号选择。它先登记预测，再由 Moonshine 分派工具核验。每条首次答错的原策略获得一次改写机会。程序依次尝试不同的第一步，其后沿用原策略，把各个方案连同原方案中的最好结果作为新预测。新策略须通过本轮及此前全部已测题。剩余候选意见一致时，程序优先寻找已被淘汰的策略能给出更好可行方案的题，否则核验第一道未测题。
+
+种子 45 的背包实验第一轮选中第 5 题。按单位重量价值从高到低装入，总价值为 59，最优值为 66。试遍第一件物品后，改写的策略得到 66，随后两轮也分别算对了 86 和 55。第 4 轮换到第 17 题，改写策略只能得到 36，精确值为 41，程序将它淘汰。首轮的错误还可以缩小。保留容量 31，只删物品，按件数从小到大检查 52 个非空子集，得到下表。
+
+\captionline{6}{由第一轮原题删减得到的反例，按保留顺序重新编号}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+物品编号 & 1 & 2 & 3 & 4 & 总重量 & 总价值\\\midrule
+（重量，价值） & $(6,11)$ & $(7,23)$ & $(12,17)$ & $(11,18)$ & & \\
+单位价值优先 & 选 & 选 & & 选 & 24 & 52\\
+最优方案 & & 选 & 选 & 选 & 30 & 58\\\bottomrule
+\end{tabular*}}
+\smallskip
+
+原策略先装第 2 件，随后选第 1 件和第 4 件，剩下的 7 个单位放不下第 3 件。用第 3 件换掉第 1 件，恰好多花 6 个单位重量，价值提高 6。原题中任取至多三件，都不能推翻这条策略。
+
+\newpage
+\pagehead{主动选题的优势出现在哪几轮？}
+我们给背包、带权排班和多档选择各生成 32 批题，每批 64 道，种子依次为 0 至 31。两种方法使用相同的题池、六条原始策略和改写规则，每次最多核验八道。随机选题从有分歧的未测题中等概率抽一道。预测一致时，两种方法按相同规则继续核验。若所有候选均被否定，实验提前结束。删减反例的计算另行记录，不计入八轮。
+
+\captionline{7}{各轮结束时已被反例排除的原始策略数}
+{\tabfont\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{第 2 轮} & \multicolumn{2}{c}{第 4 轮} & \multicolumn{2}{c}{第 8 轮}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+问题 & 主动 & 随机 & 主动 & 随机 & 主动 & 随机 \\\midrule
+背包 & 184 & 134 & 192 & 183 & 192 & 192\\
+带权排班 & 183 & 149 & 192 & 186 & 192 & 192\\
+多档选择 & 158 & 138 & 160 & 158 & 160 & 160\\\midrule
+合计 & 525 & 421 & 544 & 527 & 544 & 544\\\bottomrule
+\end{tabular*}}
+\capinfo{每类最多 $32\times6=192$ 条次。同一策略在不同批次分别计数，每批至多计一次。提前结束的实验沿用停止时的计数。表中只计初始策略，排除一条后产生的改写策略单独记录。}
+
+前两轮，主动选题共多排除 104 条次初始策略。逐批比较 96 对实验，主动选题在 60 对中排除得更多，29 对持平，7 对更少。到第 8 轮，两边都排除了 544 条次。剩余 32 条次均来自第 7 节证明的最大损失优先规则。把改写策略也算在内，两边最终排除的总数分别为 $1\,026$ 和 $1\,027$。两种选题方法的差距主要集中在前两轮。
+
+固定全部实验记录后，另用种子 $32749$ 为每类生成 128 道规模更大的题。背包和排班从每题 3 至 8 个对象增至 9 至 11 个，多档选择从 3 至 6 个增至 7 个。单位重量价值优先在 128 道背包题中答错 41 道，试遍第一步后降至 13 道。排班的单位时间收益优先从 63 道降至 12 道。将种子 45 的首轮排班题缩小后，只剩两项互斥任务。$[13,17)$ 的收益为 13，$[12,18)$ 的收益为 15。前者每小时收益更高，后者的总收益却多 2。
+
+温度修正和多档选择有一个共同的判据。逐项算出达标的最低费用，相加就能判断预算是否足够。背包与排班则分别用动态规划验算。在三类配对实验中，按预测分歧选题都能在前两轮排除更多错误策略。项目提供\optlink{https://github.com/orgyuanbao/MoonshineThermalLab/tree/main/results/multilab}{逐轮记录与配对结果}，可从原题复算。
+
+\par\addvspace{6pt}\noindent{\zhdisplay\fontsize{13.4}{18}\selectfont 参考文献与项目来源}\par\nobreak\smallskip
+{\linespread{1.06}\fontsize{9.8}{14}\selectfont
+\refentry{1}{华为半导体业务部、马尔科夫实验室. EDA 专题第四期，难题 4“热仿真加速”，2026 年 6 月 1 日，第 4 页。}
+\refentry{2}{徐楷沅. 离散导热方程的最优误差放大系数. \optlink{https://github.com/orgyuanbao/MoonshineThermalLab/tree/6fbe9dfeab8ac7817ca415e081544fb5b633aa2c/sharp_factor}{MoonshineThermalLab}，版本 \doc{6fbe9df}。}
+\refentry{3}{Barrett R, Berry M, Chan T F, et al. \optlink{https://netlib.org/templates/templates.pdf}{Templates for the Solution of Linear Systems}. 2nd ed., SIAM, 式 (2.12).}
+\refentry{4}{DeepMathLLM. \optlink{https://github.com/DeepMathLLM/Moonshine/tree/bb0e4aa025fdcc5297fff1025ab4876f120ed615}{Moonshine}，工具调度模块，版本 \doc{bb0e4aa}。实验记录及核验程序见随附的 \mbox{ThermalAgent} 项目。}
+}
+\end{document}

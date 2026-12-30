@@ -1,0 +1,288 @@
+{
+  "format": "thermal-discovery-1",
+  "settings": {
+    "world": "step",
+    "seed": 47,
+    "count": 384,
+    "budget": 16,
+    "policy": "active"
+  },
+  "unit": "doubled loss",
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "tool": "measure_edit_loss",
+  "pool_hash": "dae34280bc6e4862d8528499950ea71874cab6a9cd7528836e5a5df4246c968b",
+  "candidates": 7861,
+  "grammar_hash": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f",
+  "history": [
+    {
+      "turn": 1,
+      "index": 3,
+      "trial": {
+        "cells": [
+          [
+            8,
+            9,
+            2
+          ],
+          [
+            -2,
+            -2,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "q": 5,
+        "budget": 2
+      },
+      "survivors_before": 7861,
+      "worst_remaining": 879,
+      "votes2": {
+        "0": 311,
+        "1": 242,
+        "2": 146,
+        "3": 142,
+        "4": 617,
+        "5": 338,
+        "6": 99,
+        "7": 58,
+        "8": 327,
+        "9": 285,
+        "10": 102,
+        "11": 91,
+        "12": 258,
+        "13": 342,
+        "14": 470,
+        "15": 178,
+        "16": 303,
+        "17": 366,
+        "18": 879,
+        "19": 224,
+        "20": 270,
+        "21": 280,
+        "22": 463,
+        "23": 150,
+        "24": 76,
+        "25": 72,
+        "26": 66,
+        "27": 48,
+        "29": 22,
+        "30": 44,
+        "31": 52,
+        "32": 34,
+        "33": 39,
+        "34": 82,
+        "35": 86,
+        "36": 99,
+        "37": 34,
+        "38": 52,
+        "39": 52,
+        "40": 30,
+        "41": 8,
+        "51": 4,
+        "52": 8,
+        "53": 8,
+        "54": 4
+      },
+      "conjectures": [
+        {
+          "formula": "rest(D,unit)",
+          "prediction2": 4
+        },
+        {
+          "formula": "rest(-D,unit)",
+          "prediction2": 18
+        }
+      ],
+      "prior": "dae34280bc6e4862d8528499950ea71874cab6a9cd7528836e5a5df4246c968b",
+      "commitment": "fec26d9ef6be0668459edda85f4c9d043e95de616db7793982808565076160e6",
+      "observed2": 4,
+      "refuted_incumbent": false,
+      "survivors": 617,
+      "next_conjecture": "rest(D,unit)",
+      "digest": "0f4928ecafede1c013ec8dc47ed894dcd6cc154d2dd65ec89644035aa0d16560"
+    },
+    {
+      "turn": 2,
+      "index": 148,
+      "trial": {
+        "cells": [
+          [
+            2,
+            9,
+            4
+          ],
+          [
+            -8,
+            1,
+            2
+          ],
+          [
+            -6,
+            -3,
+            1
+          ]
+        ],
+        "q": 3,
+        "budget": 6
+      },
+      "survivors_before": 617,
+      "worst_remaining": 93,
+      "votes2": {
+        "0": 12,
+        "2": 67,
+        "3": 93,
+        "4": 19,
+        "6": 1,
+        "7": 32,
+        "8": 17,
+        "9": 69,
+        "10": 12,
+        "12": 74,
+        "13": 4,
+        "14": 64,
+        "15": 6,
+        "16": 56,
+        "18": 81,
+        "20": 2,
+        "26": 3,
+        "30": 2,
+        "32": 3
+      },
+      "conjectures": [
+        {
+          "formula": "rest(D,unit)",
+          "prediction2": 0
+        },
+        {
+          "formula": "rest(D,price)",
+          "prediction2": 12
+        }
+      ],
+      "prior": "0f4928ecafede1c013ec8dc47ed894dcd6cc154d2dd65ec89644035aa0d16560",
+      "commitment": "f8ee2018517a2f216a147a03b9246aae57e4e8f7fabb5a38f5ba4db19b1aa57f",
+      "observed2": 10,
+      "refuted_incumbent": true,
+      "survivors": 12,
+      "next_conjecture": "peak((W+G))",
+      "digest": "d9a2e56d822686bfdb6af7d542c6df95418a8b2508394c270bf693628dc56fc0"
+    },
+    {
+      "turn": 3,
+      "index": 152,
+      "trial": {
+        "cells": [
+          [
+            -8,
+            -4,
+            4
+          ],
+          [
+            -6,
+            2,
+            3
+          ],
+          [
+            2,
+            9,
+            2
+          ],
+          [
+            -7,
+            2,
+            1
+          ]
+        ],
+        "q": 1,
+        "budget": 2
+      },
+      "survivors_before": 12,
+      "worst_remaining": 4,
+      "votes2": {
+        "6": 1,
+        "10": 1,
+        "14": 3,
+        "16": 3,
+        "18": 4
+      },
+      "conjectures": [
+        {
+          "formula": "peak((W+G))",
+          "prediction2": 10
+        },
+        {
+          "formula": "max(peak((W+G)),rest(D,unit))",
+          "prediction2": 14
+        }
+      ],
+      "prior": "d9a2e56d822686bfdb6af7d542c6df95418a8b2508394c270bf693628dc56fc0",
+      "commitment": "a90ec7db98c5c6d18fd5f9f6bf45c210c6ca3d22e924b3f923405889c4a0f362",
+      "observed2": 14,
+      "refuted_incumbent": true,
+      "survivors": 3,
+      "next_conjecture": "max(peak((W+G)),rest(D,unit))",
+      "digest": "b7d97539666f21ae99f6949d907f9da32ebcb8de40d1cfd54bbeab1fab4efb0b"
+    },
+    {
+      "turn": 4,
+      "index": 256,
+      "trial": {
+        "cells": [
+          [
+            5,
+            5,
+            1
+          ],
+          [
+            1,
+            5,
+            1
+          ],
+          [
+            -7,
+            0,
+            3
+          ]
+        ],
+        "q": 2,
+        "budget": 1
+      },
+      "survivors_before": 3,
+      "worst_remaining": 2,
+      "votes2": {
+        "10": 1,
+        "14": 2
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak((W+G)),rest(D,unit))",
+          "prediction2": 10
+        },
+        {
+          "formula": "max(peak((W+G)),rest(C,unit))",
+          "prediction2": 14
+        }
+      ],
+      "prior": "b7d97539666f21ae99f6949d907f9da32ebcb8de40d1cfd54bbeab1fab4efb0b",
+      "commitment": "3f5fc9bb39a269c224a098b0c9d9a7e4e3e673386254d32056f080d731fa0da9",
+      "observed2": 10,
+      "refuted_incumbent": false,
+      "survivors": 1,
+      "next_conjecture": "max(peak((W+G)),rest(D,unit))",
+      "digest": "3813733e91aec70e11a3f9cd1861a0808931f6f7563afcd9e0365c888f6f5b54"
+    }
+  ],
+  "result": {
+    "status": "identified",
+    "remaining": 1,
+    "selected": "max(peak((W+G)),rest(D,unit))",
+    "survivor_digest": "19c576b5024f3fc9e0cfb5532d002cb986788bf1273037652e366425035d3993",
+    "alternatives": [
+      "max(peak((W+G)),rest(D,unit))"
+    ]
+  },
+  "run_hash": "4ec2b0094b989b63c9c7863d3334cb872e66d154e3ae16dd6e032b41d669eac9"
+}

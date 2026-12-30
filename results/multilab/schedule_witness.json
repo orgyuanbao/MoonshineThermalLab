@@ -1,0 +1,48 @@
+{
+  "format": "finite-witness-1",
+  "study_digest": "9d52e7bef468677a495bf68f78e6f99abd502a6d7469f5f6bffa8a310ceb5869",
+  "settings": {
+    "kind": "schedule",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "completed": 8,
+  "kind": "schedule",
+  "turn": 1,
+  "rule": "ratio",
+  "kept": [
+    3,
+    6
+  ],
+  "original": 8,
+  "case": {
+    "jobs": [
+      [
+        13,
+        17,
+        13
+      ],
+      [
+        12,
+        18,
+        15
+      ]
+    ]
+  },
+  "heuristic": {
+    "value": 13,
+    "picks": [
+      1
+    ]
+  },
+  "optimum": {
+    "value": 15,
+    "picks": [
+      2
+    ]
+  },
+  "checks": 24,
+  "transcript_digest": "93eb67eeb388ac98126d5aba8108734d8153b8af86b1df142bced718cd1e832c"
+}

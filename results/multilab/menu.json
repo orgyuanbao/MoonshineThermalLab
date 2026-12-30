@@ -1,0 +1,1066 @@
+{
+  "format": "finite-study-1",
+  "settings": {
+    "kind": "menu",
+    "seed": 45,
+    "count": 64,
+    "budget": 8,
+    "policy": "active"
+  },
+  "cases_digest": "83b2060f494b65c3dd359c28a2a8382d3ab09f681720c44e19d033631b8406bd",
+  "initial": 6,
+  "rules_digest": "86c69bd362f6eaba23e01c259a95d7d118982f994fa48e80eb9fddbbaf0ad81d",
+  "scale": 1,
+  "tool": "measure_finite_problem",
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "evidence": "cartesian_product",
+  "history": [
+    {
+      "question": {
+        "turn": 1,
+        "index": 12,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                10
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                8
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                8,
+                4
+              ]
+            ],
+            [
+              [
+                0,
+                7
+              ],
+              [
+                9,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                15
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                17
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            [
+              [
+                0,
+                12
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                10
+              ]
+            ]
+          ],
+          "budget": 34
+        },
+        "reason": "minimax_split",
+        "before": 6,
+        "votes_digest": "f0f52cfd0777b36ef9b2baf83bf45f66c3f8527ebb537c03f6aaeb26bc180f45",
+        "predictions": {
+          "peak": 5,
+          "low": 17,
+          "drop": 8,
+          "cheap": 7,
+          "ratio": 5,
+          "input": 12
+        },
+        "buckets": [
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "worst": 2
+      },
+      "commitment": "96a0f213ed876158e43bce0c4739bc46e9ce3c6492e2bc147e0084403b3746c5",
+      "answer": {
+        "value": 5,
+        "cost": 32,
+        "choices": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "cost_below": 35
+      },
+      "update": {
+        "rejected": [
+          "low",
+          "drop",
+          "cheap",
+          "input"
+        ],
+        "rejected_count": 4,
+        "proposed": [
+          {
+            "rule": "try:low",
+            "prediction": 8,
+            "failed_indices": [
+              12
+            ]
+          },
+          {
+            "rule": "try:drop",
+            "prediction": 5,
+            "failed_indices": []
+          },
+          {
+            "rule": "try:cheap",
+            "prediction": 7,
+            "failed_indices": [
+              12
+            ]
+          },
+          {
+            "rule": "try:input",
+            "prediction": 12,
+            "failed_indices": [
+              12
+            ]
+          }
+        ],
+        "active": [
+          "peak",
+          "try:drop",
+          "ratio"
+        ],
+        "after": 3,
+        "direct_left": 2,
+        "active_digest": "a7d8741066016ab9a3d4a8e6ec0681741b51d2f32d9a19cfc90cdad7b43be075"
+      }
+    },
+    {
+      "question": {
+        "turn": 2,
+        "index": 9,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                9
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                11
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                8,
+                5
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                14
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                13
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            [
+              [
+                0,
+                13
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                12
+              ]
+            ],
+            [
+              [
+                0,
+                7
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                9,
+                6
+              ]
+            ]
+          ],
+          "budget": 7
+        },
+        "reason": "minimax_split",
+        "before": 3,
+        "votes_digest": "5a5941a4503191e55e3d72ce0e985cd2ddf7ba3d0fdc39257599ef6668ec73a4",
+        "predictions": {
+          "peak": 11,
+          "try:drop": 13,
+          "ratio": 14
+        },
+        "buckets": [
+          [
+            11,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "35a18702d60eb1cd3d3bb08a4ad5c00a227bfce736442c286d586f098e264528",
+      "answer": {
+        "value": 11,
+        "cost": 7,
+        "choices": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "cost_below": 10
+      },
+      "update": {
+        "rejected": [
+          "try:drop",
+          "ratio"
+        ],
+        "rejected_count": 2,
+        "proposed": [
+          {
+            "rule": "try:ratio",
+            "prediction": 13,
+            "failed_indices": [
+              9
+            ]
+          }
+        ],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 3,
+        "index": 0,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                17
+              ],
+              [
+                2,
+                9
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                5,
+                5
+              ]
+            ],
+            [
+              [
+                0,
+                5
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                8,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                6
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                1
+              ]
+            ]
+          ],
+          "budget": 21
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "93caae48cfbf3ccd738f310742d1437446bc0e49829d29624f693d02eb19d2b6",
+        "predictions": {
+          "peak": 9
+        },
+        "buckets": [
+          [
+            9,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "964fb4658af4463132c5bbaea00a6f2153beb619616516449dabfda0c9ca6e84",
+      "answer": {
+        "value": 9,
+        "cost": 2,
+        "choices": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cost_below": null
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 4,
+        "index": 1,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                15
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                6,
+                12
+              ]
+            ],
+            [
+              [
+                0,
+                14
+              ],
+              [
+                5,
+                9
+              ],
+              [
+                7,
+                10
+              ]
+            ],
+            [
+              [
+                0,
+                5
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                13
+              ],
+              [
+                7,
+                6
+              ]
+            ]
+          ],
+          "budget": 25
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "93caae48cfbf3ccd738f310742d1437446bc0e49829d29624f693d02eb19d2b6",
+        "predictions": {
+          "peak": 9
+        },
+        "buckets": [
+          [
+            9,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "3c63d3d1ae18609c7c10338080d94c5bfdc8dcab9fd9122299c435ae0469dc55",
+      "answer": {
+        "value": 9,
+        "cost": 14,
+        "choices": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "cost_below": null
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 5,
+        "index": 2,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                18
+              ],
+              [
+                1,
+                16
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                7,
+                17
+              ]
+            ],
+            [
+              [
+                0,
+                20
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                5
+              ]
+            ],
+            [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                5,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                12
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                8,
+                4
+              ]
+            ]
+          ],
+          "budget": 8
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "19498b722afcd3fbe39c2bbd3a33a8b317fe92790012de370ceda1595a65abc6",
+        "predictions": {
+          "peak": 12
+        },
+        "buckets": [
+          [
+            12,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "29755684120371cab2dac09676f153fb844b912d76ea4c6abdf4048d5f41eb13",
+      "answer": {
+        "value": 12,
+        "cost": 7,
+        "choices": [
+          3,
+          2,
+          1,
+          1
+        ],
+        "cost_below": 11
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 6,
+        "index": 3,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                19
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                12
+              ],
+              [
+                2,
+                9
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            [
+              [
+                0,
+                8
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                3,
+                6
+              ]
+            ]
+          ],
+          "budget": 11
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "9df2386917f7749cab0f18e1f7e840b87cc7ec8a66aa4a57fc0c51b91031ac8b",
+        "predictions": {
+          "peak": 6
+        },
+        "buckets": [
+          [
+            6,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "8f14a4ed0ba8e186b8c3b092c8cfde0226855b4f6c99db88d474a7bdc4f6c98b",
+      "answer": {
+        "value": 6,
+        "cost": 9,
+        "choices": [
+          2,
+          3,
+          1,
+          3
+        ],
+        "cost_below": null
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 7,
+        "index": 4,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                16
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                14
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                7
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                9,
+                9
+              ]
+            ],
+            [
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                8,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                5
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          ],
+          "budget": 24
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "9df2386917f7749cab0f18e1f7e840b87cc7ec8a66aa4a57fc0c51b91031ac8b",
+        "predictions": {
+          "peak": 6
+        },
+        "buckets": [
+          [
+            6,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "2f2ee0b4222ca8b0203a0fb4c15c7b264f8f200974d7315c87df88d87832b125",
+      "answer": {
+        "value": 6,
+        "cost": 7,
+        "choices": [
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "cost_below": null
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    },
+    {
+      "question": {
+        "turn": 8,
+        "index": 5,
+        "case": {
+          "options": [
+            [
+              [
+                0,
+                14
+              ],
+              [
+                7,
+                9
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                16
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                12
+              ],
+              [
+                8,
+                7
+              ]
+            ],
+            [
+              [
+                0,
+                16
+              ],
+              [
+                2,
+                11
+              ]
+            ],
+            [
+              [
+                0,
+                12
+              ],
+              [
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                16
+              ],
+              [
+                1,
+                13
+              ],
+              [
+                4,
+                10
+              ]
+            ]
+          ],
+          "budget": 9
+        },
+        "reason": "audit",
+        "before": 1,
+        "votes_digest": "ff8d0857b61aefeda563e0e785db49dbf966a0fa910d47a5912bb8530a488f8f",
+        "predictions": {
+          "peak": 14
+        },
+        "buckets": [
+          [
+            14,
+            1
+          ]
+        ],
+        "worst": 1
+      },
+      "commitment": "fa32743e50cf39ee7cd8314b59ba5df1003ed3bab0c2fcf95339b0967508a829",
+      "answer": {
+        "value": 14,
+        "cost": 8,
+        "choices": [
+          1,
+          2,
+          2,
+          1,
+          2
+        ],
+        "cost_below": 15
+      },
+      "update": {
+        "rejected": [],
+        "rejected_count": 0,
+        "proposed": [],
+        "active": [
+          "peak"
+        ],
+        "after": 1,
+        "direct_left": 1,
+        "active_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+      }
+    }
+  ],
+  "result": {
+    "stop": "budget",
+    "questions": 8,
+    "remaining": 1,
+    "revisions": 5,
+    "survivors": [
+      "peak"
+    ],
+    "survivors_digest": "05524a60a23ffa5aab8ec05024738de1034c0136bb99c936bbe6b7c09c4778c3"
+  },
+  "digest": "1dd8f21d5caec25b6b9a32025ca7e87d6ff525c447bfcf4168ad9a170d6f77ef"
+}

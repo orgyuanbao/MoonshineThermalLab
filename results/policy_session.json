@@ -1,0 +1,356 @@
+{
+  "task": "请为一套误差认证程序选择起步策略。所有策略最终都要取得整数区间证明。每个候选先在开发集 original 的 256 个工况、三档网格上检验，工具只看认证记录，不能读取真值或新测试集。参考系数均为 5/13。\nreference 立即认证；project 在常数与八个降阶基的边界空间投影后认证；cg1 或 cg2 固定迭代一或两步后认证；trace 先看边界近似区间，跨阈值才走一步，最多四步后必须认证；project_trace 先投影再做 trace。之后若区间仍跨阈值就按宽度迭代。\n约束为零未决、无边界直接求解，平均每个预测至多半步 PCG。可行者先最小化总认证次数，再最小化 PCG 总步数，然后少投影，最后按名称升序。此为工作量目标，不代表墙钟时间。\n请选择 4 到 6 个不同的策略实测，至少包含 reference、project 和 trace。每次结合前一回执更新下一步选择。最后说出建议及一个值得注意的失败，不要杜撰提速。",
+  "system": "只输出中文实验目的与一个工具调用，结束时只输出简短研究结论。工具由 Moonshine 分派。\n不要运行本地命令或读任何文件。把工具给出的端点域数值、你作出的猜想和已证明的事实区分开。",
+  "requested_model": "gpt-6.3-astra",
+  "history": [
+    {
+      "arguments": {
+        "policy": "reference"
+      },
+      "call": {
+        "call_number": 1,
+        "model": "gpt-6.3-astra",
+        "status": "accepted",
+        "usage": {
+          "input_tokens": 17842,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 73,
+          "reasoning_output_tokens": 0
+        },
+        "created_at": "2026-12-19T15:53:44.012154+00:00",
+        "elapsed_seconds": 17.797,
+        "native_tool_audit": "passed",
+        "parsed_result": {
+          "content": "先实测 reference，记录立即认证的总认证次数、PCG 总步数、未决数和边界直接求解次数，作为后续策略的比较基准。",
+          "tool_calls": [
+            {
+              "name": "evaluate_policy",
+              "arguments": {
+                "policy": "reference"
+              },
+              "call_id": "moonshine-dc0611f0d58f40e5b5264185e1698444"
+            }
+          ]
+        }
+      },
+      "intention": "先实测 reference，记录立即认证的总认证次数、PCG 总步数、未决数和边界直接求解次数，作为后续策略的比较基准。",
+      "result": {
+        "policy": "reference",
+        "per_grid": [
+          {
+            "n": 24,
+            "cases": 256,
+            "pcg": 41,
+            "checks": 275,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 19,
+            "exceed": 6
+          },
+          {
+            "n": 48,
+            "cases": 256,
+            "pcg": 63,
+            "checks": 284,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 28,
+            "exceed": 6
+          },
+          {
+            "n": 96,
+            "cases": 256,
+            "pcg": 74,
+            "checks": 289,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 31,
+            "exceed": 7
+          }
+        ],
+        "total": {
+          "cases": 768,
+          "pcg": 178,
+          "checks": 848,
+          "unknown": 0,
+          "dense": 0,
+          "project": 0,
+          "first_unresolved": 78,
+          "exceed": 19,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "arguments": {
+        "policy": "project"
+      },
+      "call": {
+        "call_number": 2,
+        "model": "gpt-6.3-astra",
+        "status": "accepted",
+        "usage": {
+          "input_tokens": 18116,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 117,
+          "reasoning_output_tokens": 15
+        },
+        "created_at": "2026-12-19T15:54:02.146223+00:00",
+        "elapsed_seconds": 19.688,
+        "native_tool_audit": "passed",
+        "parsed_result": {
+          "content": "reference 在 768 次预测中有 78 次首次认证未决，共认证 848 次、迭代 178 步，满足约束。下一步检验 project，考察边界投影能否减少首次未决和总认证次数，同时保持 PCG 步数在预算内。",
+          "tool_calls": [
+            {
+              "name": "evaluate_policy",
+              "arguments": {
+                "policy": "project"
+              },
+              "call_id": "moonshine-1665540a63874cc4a70f8a2e5948edd7"
+            }
+          ]
+        }
+      },
+      "intention": "reference 在 768 次预测中有 78 次首次认证未决，共认证 848 次、迭代 178 步，满足约束。下一步检验 project，考察边界投影能否减少首次未决和总认证次数，同时保持 PCG 步数在预算内。",
+      "result": {
+        "policy": "project",
+        "per_grid": [
+          {
+            "n": 24,
+            "cases": 256,
+            "pcg": 141,
+            "checks": 316,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 60,
+            "exceed": 6
+          },
+          {
+            "n": 48,
+            "cases": 256,
+            "pcg": 178,
+            "checks": 332,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 76,
+            "exceed": 6
+          },
+          {
+            "n": 96,
+            "cases": 256,
+            "pcg": 205,
+            "checks": 345,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 85,
+            "exceed": 7
+          }
+        ],
+        "total": {
+          "cases": 768,
+          "pcg": 524,
+          "checks": 993,
+          "unknown": 0,
+          "dense": 0,
+          "project": 768,
+          "first_unresolved": 221,
+          "exceed": 19,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "arguments": {
+        "policy": "trace"
+      },
+      "call": {
+        "call_number": 3,
+        "model": "gpt-6.3-astra",
+        "status": "accepted",
+        "usage": {
+          "input_tokens": 17524,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 111,
+          "reasoning_output_tokens": 9
+        },
+        "created_at": "2026-12-19T15:54:22.248212+00:00",
+        "elapsed_seconds": 16.469,
+        "native_tool_audit": "passed",
+        "parsed_result": {
+          "content": "已有回执显示，reference 满足约束，project 的认证次数从 848 增至 993，且 PCG 总步数超过 384 步上限。下一步检验 trace，验证按边界近似区间选择性迭代能否在预算内减少认证次数。",
+          "tool_calls": [
+            {
+              "name": "evaluate_policy",
+              "arguments": {
+                "policy": "trace"
+              },
+              "call_id": "moonshine-bdeaf00e07bb4acfa7bc85f1a42d7757"
+            }
+          ]
+        }
+      },
+      "intention": "已有回执显示，reference 满足约束，project 的认证次数从 848 增至 993，且 PCG 总步数超过 384 步上限。下一步检验 trace，验证按边界近似区间选择性迭代能否在预算内减少认证次数。",
+      "result": {
+        "policy": "trace",
+        "per_grid": [
+          {
+            "n": 24,
+            "cases": 256,
+            "pcg": 24,
+            "checks": 256,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 0,
+            "exceed": 6
+          },
+          {
+            "n": 48,
+            "cases": 256,
+            "pcg": 34,
+            "checks": 256,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 0,
+            "exceed": 6
+          },
+          {
+            "n": 96,
+            "cases": 256,
+            "pcg": 42,
+            "checks": 257,
+            "unknown": 0,
+            "dense": 0,
+            "project": 0,
+            "first_unresolved": 1,
+            "exceed": 7
+          }
+        ],
+        "total": {
+          "cases": 768,
+          "pcg": 100,
+          "checks": 769,
+          "unknown": 0,
+          "dense": 0,
+          "project": 0,
+          "first_unresolved": 1,
+          "exceed": 19,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "arguments": {
+        "policy": "project_trace"
+      },
+      "call": {
+        "call_number": 4,
+        "model": "gpt-6.3-astra",
+        "status": "accepted",
+        "usage": {
+          "input_tokens": 18616,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 121,
+          "reasoning_output_tokens": 8
+        },
+        "created_at": "2026-12-19T15:54:39.038854+00:00",
+        "elapsed_seconds": 15.0,
+        "native_tool_audit": "passed",
+        "parsed_result": {
+          "content": "trace 仅需 769 次认证和 100 步 PCG，但仍有一次首次认证未决。下一步检验 project_trace，考察投影能否消除这次未决，并将 PCG 总步数控制在 384 步以内。单独投影已超出预算，组合策略的效果仍待实测。",
+          "tool_calls": [
+            {
+              "name": "evaluate_policy",
+              "arguments": {
+                "policy": "project_trace"
+              },
+              "call_id": "moonshine-1d2a4e21437b4c21bade503707b78ffd"
+            }
+          ]
+        }
+      },
+      "intention": "trace 仅需 769 次认证和 100 步 PCG，但仍有一次首次认证未决。下一步检验 project_trace，考察投影能否消除这次未决，并将 PCG 总步数控制在 384 步以内。单独投影已超出预算，组合策略的效果仍待实测。",
+      "result": {
+        "policy": "project_trace",
+        "per_grid": [
+          {
+            "n": 24,
+            "cases": 256,
+            "pcg": 65,
+            "checks": 256,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 0,
+            "exceed": 6
+          },
+          {
+            "n": 48,
+            "cases": 256,
+            "pcg": 93,
+            "checks": 256,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 0,
+            "exceed": 6
+          },
+          {
+            "n": 96,
+            "cases": 256,
+            "pcg": 111,
+            "checks": 257,
+            "unknown": 0,
+            "dense": 0,
+            "project": 256,
+            "first_unresolved": 1,
+            "exceed": 7
+          }
+        ],
+        "total": {
+          "cases": 768,
+          "pcg": 269,
+          "checks": 769,
+          "unknown": 0,
+          "dense": 0,
+          "project": 768,
+          "first_unresolved": 1,
+          "exceed": 19,
+          "eligible": true
+        }
+      }
+    }
+  ],
+  "selected": "trace",
+  "conclusion": "建议采用 trace。开发集 768 次预测均取得整数区间证明，零未决、无边界直接求解，共认证 769 次、PCG 100 步，平均每次 0.130 步，无需投影。project_trace 认证次数相同，但需 269 步 PCG。值得注意的是，单独使用 project 反而使认证次数由 848 增至 993，PCG 达 524 步，超过 384 步预算。cg1 和 cg2 的固定起步成本已超过预算，无需追加实测。结论仅针对开发集认证工作量，未验证墙钟提速。",
+  "final_call": {
+    "call_number": 5,
+    "model": "gpt-6.3-astra",
+    "status": "accepted",
+    "usage": {
+      "input_tokens": 18860,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 199,
+      "reasoning_output_tokens": 35
+    },
+    "created_at": "2026-12-19T15:54:54.396353+00:00",
+    "elapsed_seconds": 19.063,
+    "native_tool_audit": "passed",
+    "parsed_result": {
+      "content": "建议采用 trace。开发集 768 次预测均取得整数区间证明，零未决、无边界直接求解，共认证 769 次、PCG 100 步，平均每次 0.130 步，无需投影。project_trace 认证次数相同，但需 269 步 PCG。值得注意的是，单独使用 project 反而使认证次数由 848 增至 993，PCG 达 524 步，超过 384 步预算。cg1 和 cg2 的固定起步成本已超过预算，无需追加实测。结论仅针对开发集认证工作量，未验证墙钟提速。",
+      "tool_calls": []
+    }
+  }
+}

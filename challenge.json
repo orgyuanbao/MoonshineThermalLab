@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "Independent validation of the minimum-change controller, after the exploratory repair study.",
+  "parent": "results/design_lock.json",
+  "uniform": {
+    "seed": 19310407,
+    "count": 512,
+    "sampler": "Exp of four independent log-uniform draws on [0.2,5]."
+  },
+  "tails": {
+    "seed": 819147,
+    "count": 256,
+    "sampler": "First draw a 256x4 integer array of independent side bands in {0,1}. Then draw a 256x4 array u uniform on [0,1]. Low band is 0.2 + 0.05*u. High band is 4 + u."
+  },
+  "deterministic": {
+    "count": 16,
+    "sampler": "All sidewise endpoint combinations in {0.2,5}^4. Separate stress cases, not random observations."
+  },
+  "grids": [
+    24,
+    48,
+    96
+  ],
+  "threshold": "1/1000",
+  "basis": "unchanged rank eight from legacy/inputs/frozen.npz",
+  "plan": "Evaluate all, no exclusions. Assert both random streams have no binary64 tuple in prior releases, training, calibration, fresh or each other. Endpoints need not be unseen. First run trace. On alarms continue PCG only to certify edits and their minimal cardinality, then at most one direct boundary step. Verify each modified field via the standalone exact checker. Record any unresolved cases, non-minimum repairs, dense steps and mismatches. Compute a separable direct solution only after each decision and repair. Timing not a primary endpoint.",
+  "primary": [
+    "exceedances",
+    "verified_norm_compliance",
+    "minimum_edit_certificate",
+    "unresolved",
+    "unnecessary_edits",
+    "omitted_edits",
+    "dense_boundary_steps",
+    "total_changes",
+    "worst_changes"
+  ]
+}

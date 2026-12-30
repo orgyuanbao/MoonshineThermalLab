@@ -1,0 +1,45 @@
+{
+  "first_seed": 940100,
+  "repeats": 64,
+  "pool_size": 32,
+  "pool_budget": 16,
+  "extra": 7,
+  "checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_seed": 809541,
+  "test_size": 1024,
+  "worlds": [
+    "free",
+    "priced",
+    "step",
+    "both"
+  ],
+  "strategies": [
+    "balanced",
+    "raw",
+    "random",
+    "joint"
+  ],
+  "sources": {
+    "design.json": "35f2dbf7a3f4ad79b0535c419a43f24c6abcf6d2722b7874dd5d01d5a77d6c08",
+    "environment.py": "3f9c9f8cdd48db98bcc6c1a2c8239694c7e98b7368c0ed13b11ab07bea5b0aff",
+    "planner.py": "7db2a7725ca090646358419c0d194fa4b8a3f125817f9657c7e151e576f99d9f",
+    "problems.py": "a5ca89b65f4ed38eb031a8fa2c0747b86f26625a1fc9bd8bf8dcff06d3cc2909",
+    "grammar.py": "c6bf127e07bdd13e4b8659cac29e2d4f6fcd81cd8656a17aa8a8b7653c69455f",
+    "session.py": "54d25313e33f3825c52289b81eacfcea10c895654e91fd7df658b0f2f84c634c",
+    "benchmark.py": "baae48906a293802ddda6ba4368683e22d4306185a6b9799a14a567824ad9394",
+    "challenge_study.py": "f708d017cbacb436db4d8d7fe25e82bdedf5e5a9b76ce7cd45a34ab03b993c88",
+    "challenge.py": "8ca238a79948c0e5e7a6aecd20ed18388f14d201044d489b144be574032b0462",
+    "challenger.py": "5365b024bc3a958c7028d30c30b47a2ebac186c3add23dbcfdd0f1505ce7bc76",
+    "semantics.py": "ea7acb469c9b919f9e24357a7e56ed9051dc455d34fae9ef246ca96b35524911"
+  },
+  "grammar": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f"
+}

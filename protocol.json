@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "purpose": "Compare decisions on the same fixed rank-eight temperatures, including a previously unused batch.",
+  "legacy": "6fbe9df; sealed input and 4x256 log-uniform parameter sets from legacy/projection_protocol.json",
+  "historical": [
+    "original",
+    "holdout",
+    "extension",
+    "validation"
+  ],
+  "fresh": {
+    "stream": "fresh",
+    "seed": 20261220,
+    "count": 1024,
+    "rule": "numpy.exp(default_rng(seed).uniform(log(0.2),log(5.0),(count,4))). Reuse each quartet for all three grids."
+  },
+  "grids": [
+    24,
+    48,
+    96
+  ],
+  "rank": 8,
+  "temperature_error": "maximum absolute difference from the discrete finite-volume solution on the same grid",
+  "tolerance": "1/1000",
+  "exclusion_rule": "No exclusions. Require disjoint binary64 parameter tuples from train, tune, original, holdout, extension, validation and seed 20261121 (128). Do not select by error or by seed. Do not refit the reduced basis.",
+  "methods": [
+    "sharp_factor",
+    "two_peak",
+    "boundary_range",
+    "safe_projected",
+    "minimax_factor",
+    "adaptive"
+  ],
+  "primary": "Count false alarms, missed exceedances and undetermined cases. Count undetermined cases as alarms when deciding whether to recompute. Record all intermediate brackets, use exact rational thresholds for adaptive decisions, and check frozen predictions per row.",
+  "algorithm": "Uniform reference 5/13. Choose the initial action by the archived policy experiment on original only. Trace can anticipate up to four PCG steps before issuing the first integer certificate. Verify after each subsequent batch. Use at most 24 PCG steps in total, then at most one dense boundary solve if needed. Decisions come from certificates only. Lock digests before generating fresh.",
+  "reference": "Invoke a separate sparse direct solver only after both stopping modes and the prior bounds have been computed. Check the comparator with integer enclosures too. If its bracket straddles the tolerance, abort for review without removing cases. Count any adaptive indecision as an alarm.",
+  "timing": {
+    "prefix": 64,
+    "pairs": 5,
+    "threads": 1,
+    "order": "Alternate method order per repeat. Median ms per query. Warm-up on validation data. Report initial setup separately. Compare the short-circuit historical projection and trace with the same recomputation services (sparse direct and separable direct), plus always-solve and raw decision times. Report time of the extra precision mode separately."
+  },
+  "dependence": "The statistical unit is a distinct condition. Summed predictions across grids are descriptive counts, not independent trials.",
+  "secondary": {
+    "width": "1/100000000",
+    "criterion": "Run the same policy with the additional requirement that the width of the error interval must be <=1e-8. Record width failures, iterations, certification count, dense fallbacks, and any upper bound exceeding the historical projected bound. Timing includes this extra mode separately."
+  },
+  "calibration": "The developer inspected old streams. All six starting policies can be rerun on original. The LLM selected four to run; the other two are checked separately offline. A hard budget of 384 aggregate PCG steps across 768 forecasts, zero unknowns and zero dense solves applies only during policy selection. The objective is lexicographic (integer checks, PCG, projections, name)."
+}

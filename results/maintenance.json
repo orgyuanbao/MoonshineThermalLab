@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-19T16:23:45.344906+00:00",
+  "original_lock_sha256": "741ed84371ab14631f6a1e9879500dae276eaf800c067b9318698f13302b49bc",
+  "patched_files": {
+    "repair.py": "af68653ddbb501bea72fd8378c05cc0abbb3297223893cdeee3e1907192c2c97",
+    "verify_proof.py": "37ee2f5fd09ace5439e8a1588850fd2546864738b4fdb938663e8b7ba4860db3",
+    "challenge.py": "94c0ff5d1416f367a9d0cc03382288e4e802500f300c52a50443a4949c757a41"
+  },
+  "changes": [
+    "Convert rational operands backed by NumPy integers to Python integers in the optional budget calculator.",
+    "Reject malformed edit counts, nonpositive precision targets and edits that change no value. Omit redundant writes in nonminimum suggestions.",
+    "Check the sealed snapshot and the later maintenance digests separately. No new test data or threshold changes."
+  ]
+}

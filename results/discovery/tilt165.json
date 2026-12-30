@@ -1,0 +1,243 @@
+{
+  "case": "original-165",
+  "n": 96,
+  "h": [
+    1.4359211965276741,
+    4.896166458922575,
+    1.8428514498900939,
+    4.038370939563764
+  ],
+  "scale": 4503599627370496,
+  "tau": "1/1000",
+  "original": {
+    "lo": 4488181369981,
+    "hi": 4493814014660,
+    "scale": 4503599627370496,
+    "status": "accept",
+    "goal_met": true,
+    "tau": "1/1000",
+    "target": null,
+    "n": 96,
+    "reference": "5/13",
+    "h": [
+      1.4359211965276741,
+      4.896166458922575,
+      1.8428514498900939,
+      4.038370939563764
+    ],
+    "pcg": 5,
+    "checks": 2,
+    "dense": false,
+    "projected": false,
+    "actions": [
+      {
+        "tool": "trace_hint",
+        "reason": "choose_first_check",
+        "kind": "trace",
+        "estimate": [
+          0.00015777881155105609,
+          0.002476424668541165
+        ]
+      },
+      {
+        "tool": "boundary_cg",
+        "reason": "ambiguous_boundary",
+        "kind": "pcg",
+        "requested": 1,
+        "steps": 1
+      },
+      {
+        "tool": "trace_hint",
+        "reason": "choose_first_check",
+        "kind": "trace",
+        "estimate": [
+          0.0005625829218492579,
+          0.0017803394045436834
+        ]
+      },
+      {
+        "tool": "boundary_cg",
+        "reason": "ambiguous_boundary",
+        "kind": "pcg",
+        "requested": 1,
+        "steps": 1
+      },
+      {
+        "tool": "trace_hint",
+        "reason": "choose_first_check",
+        "kind": "trace",
+        "estimate": [
+          0.0008435056505838371,
+          0.0010558758361582643
+        ]
+      },
+      {
+        "tool": "boundary_cg",
+        "reason": "ambiguous_boundary",
+        "kind": "pcg",
+        "requested": 1,
+        "steps": 1
+      },
+      {
+        "tool": "trace_hint",
+        "reason": "choose_first_check",
+        "kind": "trace",
+        "estimate": [
+          0.0009538308974240099,
+          0.0010352941111143167
+        ]
+      },
+      {
+        "tool": "boundary_cg",
+        "reason": "ambiguous_boundary",
+        "kind": "pcg",
+        "requested": 1,
+        "steps": 1
+      },
+      {
+        "tool": "integer_enclosure",
+        "reason": "first_check",
+        "kind": "certify",
+        "at_step": 4,
+        "method": "pcg",
+        "raw_lo": 4468072977117,
+        "raw_hi": 4512044424094,
+        "location": 9215,
+        "sign": 1,
+        "shifts": [
+          -24115255255,
+          19856191720
+        ],
+        "curvatures": [
+          2,
+          3
+        ],
+        "lo": 4468072977117,
+        "hi": 4512044424094,
+        "state": "unresolved"
+      },
+      {
+        "tool": "boundary_cg",
+        "reason": "threshold_inside",
+        "kind": "pcg",
+        "requested": 1,
+        "steps": 1
+      },
+      {
+        "tool": "integer_enclosure",
+        "reason": "check_progress",
+        "kind": "certify",
+        "at_step": 5,
+        "method": "pcg",
+        "raw_lo": 4488181369981,
+        "raw_hi": 4493814014660,
+        "location": 9215,
+        "sign": 1,
+        "shifts": [
+          -3434055212,
+          2198589465
+        ],
+        "curvatures": [
+          2,
+          2
+        ],
+        "lo": 4488181369981,
+        "hi": 4493814014660,
+        "state": "accept"
+      }
+    ]
+  },
+  "alternative": {
+    "lo": 4468072977117,
+    "hi": 4499738389741,
+    "scale": 4503599627370496,
+    "status": "accept",
+    "goal_met": true,
+    "tau": "1/1000",
+    "target": null,
+    "n": 96,
+    "reference": "5/13",
+    "h": [
+      1.4359211965276741,
+      4.896166458922575,
+      1.8428514498900939,
+      4.038370939563764
+    ],
+    "pcg": 4,
+    "checks": 2,
+    "dense": false,
+    "projected": false,
+    "actions": [
+      {
+        "tool": "boundary_cg",
+        "reason": "specified_prefix",
+        "kind": "pcg",
+        "requested": 4,
+        "steps": 4
+      },
+      {
+        "tool": "integer_enclosure",
+        "reason": "first_bound",
+        "kind": "certify",
+        "at_step": 4,
+        "method": "pcg",
+        "raw_lo": 4468072977117,
+        "raw_hi": 4512044424094,
+        "location": 9215,
+        "sign": 1,
+        "shifts": [
+          -24115255255,
+          19856191720
+        ],
+        "curvatures": [
+          2,
+          3
+        ],
+        "lo": 4468072977117,
+        "hi": 4512044424094,
+        "state": "unresolved"
+      },
+      {
+        "tool": "search_harmonic_certificate",
+        "reason": "test_an_alternative_proof",
+        "kind": "certify",
+        "found": true,
+        "attempts": [
+          {
+            "focus": 9215,
+            "direction": 1,
+            "goal": "safe",
+            "basis": "x+y",
+            "condition": "feasible",
+            "lower": -391744116,
+            "upper": -40629083,
+            "slope": -216186600
+          }
+        ],
+        "at_step": 4,
+        "method": "harmonic",
+        "basis": "x+y",
+        "multiplier": -216186600,
+        "raw_lo": 4414228216204,
+        "raw_hi": 4499738389741,
+        "location": 9215,
+        "sign": 1,
+        "shifts": [
+          -36884562168,
+          48625611367
+        ],
+        "curvatures": [
+          2,
+          3
+        ],
+        "lo": 4468072977117,
+        "hi": 4499738389741,
+        "state": "accept"
+      }
+    ]
+  },
+  "checked_after": "accept",
+  "edits": 0,
+  "before_hi": 4512044424094,
+  "after_hi": 4499738389741
+}

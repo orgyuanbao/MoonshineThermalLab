@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+_runtime/
+local-runs/
+private/
+*.aux
+*.out
+*.log
+*.synctex.gz
+
+# Keep personal rehearsal materials local.
+speaker_notes.*
+*逐字稿*
+*逐页讲稿*
+*对照稿*
+*附口语讲稿*
+*上台练习*

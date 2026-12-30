@@ -1,0 +1,614 @@
+{
+  "train_lock": {
+    "runs": 768,
+    "hash": "297801ac155d3f23101c3b67cf48c77c6c54ec27e1d32e0b96a77e9e84f33aa3"
+  },
+  "test_hash": "c551a703a8d9b026d3d72980bc6f5fd09ba07a0b7f268bf7d3e8e1965da55b25",
+  "label_hash": "73fb75b7ca8cf98c6dc7db2607cb198327dde7d72667a3d96b63aa2e4e2816df",
+  "n_unique_cases": 1024,
+  "n_labels": 4096,
+  "n_expressions": 7861,
+  "summary": {
+    "all": {
+      "active": {
+        "runs": 192,
+        "capped_queries": 1042,
+        "at": {
+          "4": {
+            "agreed": 19,
+            "correct": 188963,
+            "tests": 196608,
+            "perfect": 176
+          },
+          "6": {
+            "agreed": 180,
+            "correct": 196608,
+            "tests": 196608,
+            "perfect": 192
+          },
+          "16": {
+            "agreed": 192,
+            "correct": 196608,
+            "tests": 196608,
+            "perfect": 192
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48,
+          "max(peak(W),rest(D,price))": 48,
+          "max(peak((W+G)),rest(D,unit))": 48,
+          "max(peak((W+G)),rest(D,price))": 48
+        }
+      },
+      "random": {
+        "runs": 192,
+        "capped_queries": 3012,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 158818,
+            "tests": 196608,
+            "perfect": 100
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 176616,
+            "tests": 196608,
+            "perfect": 129
+          },
+          "16": {
+            "agreed": 17,
+            "correct": 194628,
+            "tests": 196608,
+            "perfect": 182
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48,
+          "max(peak(W),rest(D,price))": 44,
+          "max(peak((W+G)),rest(D,unit))": 48,
+          "max(peak((W+G)),rest(D,price))": 42,
+          "max(peak(|D-Q|),rest(D,price))": 1,
+          "max(peak(GL),rest(D,price))": 1,
+          "rest(D,price)": 4,
+          "rest(U,price)": 1,
+          "max(peak(GU),rest(D/price,price))": 1,
+          "max(peak((W+G)),rest(-price,unit))": 1,
+          "rest(C,price)": 1
+        }
+      },
+      "random_dispute": {
+        "runs": 192,
+        "capped_queries": 1854,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 169778,
+            "tests": 196608,
+            "perfect": 125
+          },
+          "6": {
+            "agreed": 16,
+            "correct": 189710,
+            "tests": 196608,
+            "perfect": 160
+          },
+          "16": {
+            "agreed": 190,
+            "correct": 196608,
+            "tests": 196608,
+            "perfect": 192
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48,
+          "max(peak(W),rest(D,price))": 48,
+          "max(peak((W+G)),rest(D,unit))": 48,
+          "max(peak((W+G)),rest(D,price))": 48
+        }
+      },
+      "fixed": {
+        "runs": 192,
+        "capped_queries": 2938,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 150441,
+            "tests": 196608,
+            "perfect": 81
+          },
+          "6": {
+            "agreed": 3,
+            "correct": 172587,
+            "tests": 196608,
+            "perfect": 124
+          },
+          "16": {
+            "agreed": 31,
+            "correct": 192088,
+            "tests": 196608,
+            "perfect": 181
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48,
+          "max(peak(W),rest(D,price))": 47,
+          "peak((W+G))": 8,
+          "max(peak((W+G)),rest(D,price))": 46,
+          "max(peak((W+G)),rest(D,unit))": 41,
+          "max(peak((W+G)),rest(L,unit))": 1,
+          "rest(D,price)": 1
+        }
+      }
+    },
+    "free": {
+      "active": {
+        "runs": 48,
+        "capped_queries": 270,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "6": {
+            "agreed": 44,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48
+        }
+      },
+      "random": {
+        "runs": 48,
+        "capped_queries": 750,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 46098,
+            "tests": 49152,
+            "perfect": 42
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 48685,
+            "tests": 49152,
+            "perfect": 47
+          },
+          "16": {
+            "agreed": 6,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48
+        }
+      },
+      "random_dispute": {
+        "runs": 48,
+        "capped_queries": 485,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 47116,
+            "tests": 49152,
+            "perfect": 44
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 48685,
+            "tests": 49152,
+            "perfect": 47
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48
+        }
+      },
+      "fixed": {
+        "runs": 48,
+        "capped_queries": 724,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 43763,
+            "tests": 49152,
+            "perfect": 37
+          },
+          "6": {
+            "agreed": 2,
+            "correct": 46733,
+            "tests": 49152,
+            "perfect": 43
+          },
+          "16": {
+            "agreed": 9,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,unit))": 48
+        }
+      }
+    },
+    "priced": {
+      "active": {
+        "runs": 48,
+        "capped_queries": 283,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "6": {
+            "agreed": 41,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,price))": 48
+        }
+      },
+      "random": {
+        "runs": 48,
+        "capped_queries": 768,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 41053,
+            "tests": 49152,
+            "perfect": 24
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 43899,
+            "tests": 49152,
+            "perfect": 28
+          },
+          "16": {
+            "agreed": 0,
+            "correct": 48668,
+            "tests": 49152,
+            "perfect": 44
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,price))": 44,
+          "rest(D,price)": 3,
+          "rest(C,price)": 1
+        }
+      },
+      "random_dispute": {
+        "runs": 48,
+        "capped_queries": 557,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 42397,
+            "tests": 49152,
+            "perfect": 28
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 46968,
+            "tests": 49152,
+            "perfect": 35
+          },
+          "16": {
+            "agreed": 46,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,price))": 48
+        }
+      },
+      "fixed": {
+        "runs": 48,
+        "capped_queries": 764,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 40750,
+            "tests": 49152,
+            "perfect": 22
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 46603,
+            "tests": 49152,
+            "perfect": 34
+          },
+          "16": {
+            "agreed": 3,
+            "correct": 49059,
+            "tests": 49152,
+            "perfect": 47
+          }
+        },
+        "selected": {
+          "max(peak(W),rest(D,price))": 47,
+          "rest(D,price)": 1
+        }
+      }
+    },
+    "step": {
+      "active": {
+        "runs": 48,
+        "capped_queries": 243,
+        "at": {
+          "4": {
+            "agreed": 10,
+            "correct": 47162,
+            "tests": 49152,
+            "perfect": 43
+          },
+          "6": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,unit))": 48
+        }
+      },
+      "random": {
+        "runs": 48,
+        "capped_queries": 744,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 36669,
+            "tests": 49152,
+            "perfect": 28
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 45928,
+            "tests": 49152,
+            "perfect": 42
+          },
+          "16": {
+            "agreed": 6,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,unit))": 48
+        }
+      },
+      "random_dispute": {
+        "runs": 48,
+        "capped_queries": 377,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 41291,
+            "tests": 49152,
+            "perfect": 36
+          },
+          "6": {
+            "agreed": 11,
+            "correct": 47679,
+            "tests": 49152,
+            "perfect": 46
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,unit))": 48
+        }
+      },
+      "fixed": {
+        "runs": 48,
+        "capped_queries": 724,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 32479,
+            "tests": 49152,
+            "perfect": 14
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 39364,
+            "tests": 49152,
+            "perfect": 26
+          },
+          "16": {
+            "agreed": 8,
+            "correct": 45968,
+            "tests": 49152,
+            "perfect": 40
+          }
+        },
+        "selected": {
+          "peak((W+G))": 8,
+          "max(peak((W+G)),rest(D,unit))": 40
+        }
+      }
+    },
+    "both": {
+      "active": {
+        "runs": 48,
+        "capped_queries": 246,
+        "at": {
+          "4": {
+            "agreed": 9,
+            "correct": 43497,
+            "tests": 49152,
+            "perfect": 37
+          },
+          "6": {
+            "agreed": 47,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,price))": 48
+        }
+      },
+      "random": {
+        "runs": 48,
+        "capped_queries": 750,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 34998,
+            "tests": 49152,
+            "perfect": 6
+          },
+          "6": {
+            "agreed": 0,
+            "correct": 38104,
+            "tests": 49152,
+            "perfect": 12
+          },
+          "16": {
+            "agreed": 5,
+            "correct": 47656,
+            "tests": 49152,
+            "perfect": 42
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,price))": 42,
+          "max(peak(|D-Q|),rest(D,price))": 1,
+          "max(peak(GL),rest(D,price))": 1,
+          "rest(U,price)": 1,
+          "max(peak(GU),rest(D/price,price))": 1,
+          "max(peak((W+G)),rest(-price,unit))": 1,
+          "rest(D,price)": 1
+        }
+      },
+      "random_dispute": {
+        "runs": 48,
+        "capped_queries": 435,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 38974,
+            "tests": 49152,
+            "perfect": 17
+          },
+          "6": {
+            "agreed": 5,
+            "correct": 46378,
+            "tests": 49152,
+            "perfect": 32
+          },
+          "16": {
+            "agreed": 48,
+            "correct": 49152,
+            "tests": 49152,
+            "perfect": 48
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,price))": 48
+        }
+      },
+      "fixed": {
+        "runs": 48,
+        "capped_queries": 726,
+        "at": {
+          "4": {
+            "agreed": 0,
+            "correct": 33449,
+            "tests": 49152,
+            "perfect": 8
+          },
+          "6": {
+            "agreed": 1,
+            "correct": 39887,
+            "tests": 49152,
+            "perfect": 21
+          },
+          "16": {
+            "agreed": 11,
+            "correct": 47909,
+            "tests": 49152,
+            "perfect": 46
+          }
+        },
+        "selected": {
+          "max(peak((W+G)),rest(D,price))": 46,
+          "max(peak((W+G)),rest(L,unit))": 1,
+          "max(peak((W+G)),rest(D,unit))": 1
+        }
+      }
+    }
+  },
+  "paired_capped_queries_active": {
+    "random": {
+      "fewer": 192,
+      "equal": 0,
+      "more": 0
+    },
+    "random_dispute": {
+      "fewer": 185,
+      "equal": 6,
+      "more": 1
+    },
+    "fixed": {
+      "fewer": 191,
+      "equal": 1,
+      "more": 0
+    }
+  }
+}

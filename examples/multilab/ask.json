@@ -1,0 +1,50 @@
+{
+  "rules": [
+    "偶数",
+    "3 的倍数",
+    "完全平方数",
+    "素数"
+  ],
+  "rows": [
+    {
+      "id": "n=4",
+      "predictions": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "actual": null
+    },
+    {
+      "id": "n=8",
+      "predictions": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "actual": null
+    },
+    {
+      "id": "n=5",
+      "predictions": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "actual": null
+    },
+    {
+      "id": "n=9",
+      "predictions": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "actual": null
+    }
+  ]
+}

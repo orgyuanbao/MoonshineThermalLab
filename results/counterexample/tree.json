@@ -1,0 +1,491 @@
+{
+  "format": "thermal-adaptive-tree-1",
+  "domain_size": 11025,
+  "offline_evaluations": 44100,
+  "minimum_depth": 4,
+  "tree": {
+    "index": 4837,
+    "next2": {
+      "4": {
+        "index": 5625,
+        "next2": {
+          "2": {
+            "index": 4066,
+            "next2": {
+              "2": {
+                "index": 17,
+                "next2": {
+                  "4": {}
+                }
+              }
+            }
+          },
+          "4": {
+            "index": 5290,
+            "next2": {
+              "2": {
+                "index": 4067,
+                "next2": {
+                  "2": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "1": {
+        "index": 7456,
+        "next2": {
+          "2": {
+            "index": 4720,
+            "next2": {
+              "3": {
+                "index": 46,
+                "next2": {
+                  "3": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "index": 3895,
+        "next2": {
+          "3": {
+            "index": 5,
+            "next2": {
+              "0": {
+                "index": 121,
+                "next2": {
+                  "3": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "worlds": {
+    "free": {
+      "path": [
+        {
+          "index": 4837,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "q": 3,
+            "budget": 2
+          },
+          "observed2": 1,
+          "survivors": 1004
+        },
+        {
+          "index": 7456,
+          "trial": {
+            "cells": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                -2,
+                -1,
+                2
+              ]
+            ],
+            "q": 1,
+            "budget": 1
+          },
+          "observed2": 2,
+          "survivors": 40
+        },
+        {
+          "index": 4720,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                -1,
+                2,
+                1
+              ]
+            ],
+            "q": 3,
+            "budget": 1
+          },
+          "observed2": 3,
+          "survivors": 4
+        },
+        {
+          "index": 46,
+          "trial": {
+            "cells": [
+              [
+                -2,
+                1,
+                1
+              ]
+            ],
+            "q": 1,
+            "budget": 1
+          },
+          "observed2": 3,
+          "survivors": 2
+        }
+      ],
+      "survivors": [
+        "max(peak(W),rest(D,unit))",
+        "max(peak(|C-D|),rest(D,unit))"
+      ],
+      "disjoint": [
+        {
+          "formula": "max(peak(|C-L|),rest(D,unit))",
+          "count": 753
+        },
+        {
+          "formula": "max(peak(|C-U|),rest(D,unit))",
+          "count": 753
+        },
+        {
+          "formula": "max(peak(max(W,GL)),rest(D,unit))",
+          "count": 1185
+        },
+        {
+          "formula": "peak(W)",
+          "count": 3624
+        }
+      ]
+    },
+    "priced": {
+      "path": [
+        {
+          "index": 4837,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "q": 3,
+            "budget": 2
+          },
+          "observed2": 2,
+          "survivors": 1324
+        },
+        {
+          "index": 3895,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                -1,
+                1
+              ],
+              [
+                -2,
+                1,
+                1
+              ]
+            ],
+            "q": 3,
+            "budget": 1
+          },
+          "observed2": 3,
+          "survivors": 29
+        },
+        {
+          "index": 5,
+          "trial": {
+            "cells": [
+              [
+                -2,
+                -2,
+                1
+              ]
+            ],
+            "q": 3,
+            "budget": 1
+          },
+          "observed2": 0,
+          "survivors": 3
+        },
+        {
+          "index": 121,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                2,
+                1
+              ]
+            ],
+            "q": 1,
+            "budget": 1
+          },
+          "observed2": 3,
+          "survivors": 2
+        }
+      ],
+      "survivors": [
+        "max(peak(W),rest(D,price))",
+        "max(peak(|C-D|),rest(D,price))"
+      ],
+      "disjoint": [
+        {
+          "formula": "max(peak(|C-L|),rest(D,price))",
+          "count": 522
+        },
+        {
+          "formula": "max(peak(|C-U|),rest(D,price))",
+          "count": 522
+        },
+        {
+          "formula": "max(peak(max(W,GL)),rest(D,price))",
+          "count": 686
+        },
+        {
+          "formula": "max(peak(W),rest(D/price,unit))",
+          "count": 1884
+        }
+      ]
+    },
+    "step": {
+      "path": [
+        {
+          "index": 4837,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "q": 3,
+            "budget": 2
+          },
+          "observed2": 4,
+          "survivors": 1633
+        },
+        {
+          "index": 5625,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                1,
+                2
+              ],
+              [
+                -2,
+                -1,
+                2
+              ]
+            ],
+            "q": 2,
+            "budget": 1
+          },
+          "observed2": 2,
+          "survivors": 182
+        },
+        {
+          "index": 4066,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                -1,
+                1
+              ],
+              [
+                0,
+                2,
+                2
+              ]
+            ],
+            "q": 1,
+            "budget": 1
+          },
+          "observed2": 2,
+          "survivors": 48
+        },
+        {
+          "index": 17,
+          "trial": {
+            "cells": [
+              [
+                -2,
+                -1,
+                1
+              ]
+            ],
+            "q": 2,
+            "budget": 0
+          },
+          "observed2": 4,
+          "survivors": 1
+        }
+      ],
+      "survivors": [
+        "max(peak((W+G)),rest(D,unit))"
+      ],
+      "disjoint": [
+        {
+          "formula": "max(peak((W+G)),rest(L,unit))",
+          "count": 72
+        },
+        {
+          "formula": "max(peak((W+G)),rest(U,unit))",
+          "count": 72
+        },
+        {
+          "formula": "peak((W+G))",
+          "count": 1132
+        },
+        {
+          "formula": "max(peak(max(W,GL)),rest(D,unit))",
+          "count": 3529
+        }
+      ]
+    },
+    "both": {
+      "path": [
+        {
+          "index": 4837,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                0,
+                1
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "q": 3,
+            "budget": 2
+          },
+          "observed2": 4,
+          "survivors": 1633
+        },
+        {
+          "index": 5625,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                1,
+                2
+              ],
+              [
+                -2,
+                -1,
+                2
+              ]
+            ],
+            "q": 2,
+            "budget": 1
+          },
+          "observed2": 4,
+          "survivors": 915
+        },
+        {
+          "index": 5290,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                1,
+                1
+              ],
+              [
+                -2,
+                -1,
+                1
+              ]
+            ],
+            "q": 2,
+            "budget": 1
+          },
+          "observed2": 2,
+          "survivors": 131
+        },
+        {
+          "index": 4067,
+          "trial": {
+            "cells": [
+              [
+                -1,
+                -1,
+                1
+              ],
+              [
+                0,
+                2,
+                2
+              ]
+            ],
+            "q": 1,
+            "budget": 2
+          },
+          "observed2": 2,
+          "survivors": 1
+        }
+      ],
+      "survivors": [
+        "max(peak((W+G)),rest(D,price))"
+      ],
+      "disjoint": [
+        {
+          "formula": "max(peak((W+G)),rest(L,price))",
+          "count": 108
+        },
+        {
+          "formula": "max(peak((W+G)),rest(U,price))",
+          "count": 108
+        },
+        {
+          "formula": "max(peak((W+G)),rest(D/price,unit))",
+          "count": 522
+        },
+        {
+          "formula": "max(peak(max(W,GL)),rest(D,price))",
+          "count": 2406
+        }
+      ]
+    }
+  },
+  "digest": "2d15b7a04ea121e872868376359082080abe1f4b4e8d0aa8c97dea72e5778ca9"
+}

@@ -1,0 +1,386 @@
+{
+  "format": "thermal-challenge-1",
+  "settings": {
+    "world": "both",
+    "seed": 45,
+    "count": 32,
+    "budget": 16,
+    "extra": 7,
+    "policy": "balanced"
+  },
+  "unit": "doubled loss",
+  "tools": [
+    "measure_edit_loss",
+    "probe_counterexample"
+  ],
+  "dispatcher": "Moonshine ToolManager.dispatch",
+  "pool_hash": "4a01f20a5b8ac43a08785ab15e93aa8985cb0ea13483bc7074285dddd365b836",
+  "grammar_hash": "78ff361951be77761eb8f813bd5fc765b37f11e1cfcde9e1db995cb9af59340f",
+  "history": [
+    {
+      "turn": 1,
+      "index": 3,
+      "trial": {
+        "cells": [
+          [
+            4,
+            5,
+            1
+          ]
+        ],
+        "q": 7,
+        "budget": 1
+      },
+      "survivors_before": 7861,
+      "worst_remaining": 1273,
+      "votes2": {
+        "0": 89,
+        "1": 536,
+        "2": 402,
+        "3": 402,
+        "4": 469,
+        "5": 536,
+        "6": 536,
+        "7": 469,
+        "8": 536,
+        "9": 737,
+        "10": 1273,
+        "11": 268,
+        "12": 134,
+        "13": 201,
+        "14": 268,
+        "15": 268,
+        "16": 201,
+        "17": 201,
+        "18": 134,
+        "19": 134,
+        "20": 67
+      },
+      "conjectures": [
+        {
+          "formula": "rest(D,unit)",
+          "prediction2": 0
+        },
+        {
+          "formula": "peak(W)",
+          "prediction2": 1
+        }
+      ],
+      "prior": "4a01f20a5b8ac43a08785ab15e93aa8985cb0ea13483bc7074285dddd365b836",
+      "commitment": "0b8c651536beebfcedfc8ebda2146c2c2b3022efb4a25c228efd6e15a802d9fe",
+      "observed2": 6,
+      "refuted_incumbent": true,
+      "survivors": 536,
+      "next_conjecture": "peak(GL)",
+      "digest": "1279e78ddf679e8802324f6debd56b7c5e63cb8f855024f6825d2c4b2830393e"
+    },
+    {
+      "turn": 2,
+      "index": 29,
+      "trial": {
+        "cells": [
+          [
+            4,
+            7,
+            4
+          ]
+        ],
+        "q": 5,
+        "budget": 1
+      },
+      "survivors_before": 536,
+      "worst_remaining": 102,
+      "votes2": {
+        "2": 102,
+        "3": 34,
+        "4": 90,
+        "10": 90,
+        "11": 11,
+        "12": 33,
+        "14": 88,
+        "16": 33,
+        "17": 11,
+        "18": 22,
+        "24": 22
+      },
+      "conjectures": [
+        {
+          "formula": "peak(GL)",
+          "prediction2": 2
+        },
+        {
+          "formula": "peak((W+G))",
+          "prediction2": 4
+        }
+      ],
+      "prior": "1279e78ddf679e8802324f6debd56b7c5e63cb8f855024f6825d2c4b2830393e",
+      "commitment": "30e0c90c6ec66458e587ed22e5f4044dddbd24a7f969ec6dc6dc4a2a430e3fa0",
+      "observed2": 14,
+      "refuted_incumbent": true,
+      "survivors": 88,
+      "next_conjecture": "max(peak(GL),rest(D,price))",
+      "digest": "104722d12c02e85ee2160b5eb03b0fabe4c750658785da471957ce17b0009e93"
+    },
+    {
+      "turn": 3,
+      "index": 26,
+      "trial": {
+        "cells": [
+          [
+            3,
+            7,
+            3
+          ],
+          [
+            -6,
+            -4,
+            4
+          ],
+          [
+            2,
+            4,
+            4
+          ],
+          [
+            5,
+            9,
+            4
+          ]
+        ],
+        "q": 2,
+        "budget": 8
+      },
+      "survivors_before": 88,
+      "worst_remaining": 40,
+      "votes2": {
+        "12": 30,
+        "14": 6,
+        "16": 12,
+        "18": 40
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(GL),rest(D,price))",
+          "prediction2": 12
+        },
+        {
+          "formula": "max(peak(GL),rest(L,price))",
+          "prediction2": 14
+        }
+      ],
+      "prior": "104722d12c02e85ee2160b5eb03b0fabe4c750658785da471957ce17b0009e93",
+      "commitment": "7fabb2f1d9665dd1702353325407b986c1dab95cf6052f74a66ea6feb9606de7",
+      "observed2": 12,
+      "refuted_incumbent": false,
+      "survivors": 30,
+      "next_conjecture": "max(peak(GL),rest(D,price))",
+      "digest": "f3a331f3ae2f336572b5012b097ff73b7f40d0ce76df82301c7439c144c4c76c"
+    },
+    {
+      "turn": 4,
+      "index": 24,
+      "trial": {
+        "cells": [
+          [
+            2,
+            4,
+            3
+          ],
+          [
+            -8,
+            -3,
+            3
+          ],
+          [
+            9,
+            9,
+            2
+          ],
+          [
+            8,
+            9,
+            1
+          ]
+        ],
+        "q": 3,
+        "budget": 8
+      },
+      "survivors_before": 30,
+      "worst_remaining": 18,
+      "votes2": {
+        "8": 18,
+        "16": 6,
+        "18": 6
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(GL),rest(D,price))",
+          "prediction2": 8
+        },
+        {
+          "formula": "max(peak(GL),rest(W,price))",
+          "prediction2": 18
+        }
+      ],
+      "prior": "f3a331f3ae2f336572b5012b097ff73b7f40d0ce76df82301c7439c144c4c76c",
+      "commitment": "6a0925d7ca35c58793c40876d67d73342a8e30e246b93921c1494cbf53195777",
+      "observed2": 8,
+      "refuted_incumbent": false,
+      "survivors": 18,
+      "next_conjecture": "max(peak(GL),rest(D,price))",
+      "digest": "9d238d38b6aac238c033ed4639675c41b695704292089278bd1f9b6f6604f25e"
+    },
+    {
+      "turn": 5,
+      "index": 23,
+      "trial": {
+        "cells": [
+          [
+            2,
+            2,
+            1
+          ]
+        ],
+        "q": 7,
+        "budget": 1
+      },
+      "survivors_before": 18,
+      "worst_remaining": 15,
+      "votes2": {
+        "4": 15,
+        "7": 3
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(GL),rest(D,price))",
+          "prediction2": 4
+        },
+        {
+          "formula": "max(peak(|W-Q|),rest(D,price))",
+          "prediction2": 7
+        }
+      ],
+      "prior": "9d238d38b6aac238c033ed4639675c41b695704292089278bd1f9b6f6604f25e",
+      "commitment": "c2f5b13295df16644cb1d52c7ad6ec5f9a7c69df85ff6c199e9f50aaa3571e9c",
+      "observed2": 4,
+      "refuted_incumbent": false,
+      "survivors": 15,
+      "next_conjecture": "max(peak(GL),rest(D,price))",
+      "digest": "9a1254df5c23c12826005ad691e68487cc3c158d0dac8fcd9a2df3e52f404941"
+    }
+  ],
+  "before": {
+    "status": "pool_agreement",
+    "remaining": 15,
+    "selected": "max(peak(GL),rest(D,price))",
+    "survivor_digest": "5d9f796133dadc06075ede8876a3f12868f87cedc298c10c9cb51753e711472f",
+    "alternatives": [
+      "max(peak(GL),rest(D,price))",
+      "max(peak(GL),rest(C,price))",
+      "max(peak(GL),rest(D/price,price))",
+      "max(peak((W+G)),rest(D,price))",
+      "max(peak((W+G)),rest(C,price))",
+      "max(peak(max(W,GL)),rest(D,price))"
+    ],
+    "classes": 15
+  },
+  "probes": [
+    {
+      "turn": 1,
+      "index": 48,
+      "trial": {
+        "cells": [
+          [
+            -2,
+            1,
+            1
+          ]
+        ],
+        "q": 2,
+        "budget": 1
+      },
+      "policy": "balanced",
+      "survivors_before": 15,
+      "classes_before": 15,
+      "class_votes2": {
+        "0": 3,
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak(GL),rest(D,price))",
+          "prediction2": 0
+        },
+        {
+          "formula": "max(peak((W+G)),rest(D,price))",
+          "prediction2": 4
+        }
+      ],
+      "prior": "9a1254df5c23c12826005ad691e68487cc3c158d0dac8fcd9a2df3e52f404941",
+      "commitment": "8c609e746315676f4954c0b0e2782af171c7612a5376dbbadd2ae4b9c7242f8d",
+      "observed2": 4,
+      "refuted_incumbent": true,
+      "survivors": 3,
+      "classes": 3,
+      "next_conjecture": "max(peak((W+G)),rest(D,price))",
+      "digest": "c09dfc59b342689c0462ae434148a03f412f95acf2899dc153a816d1f93cb1f0"
+    },
+    {
+      "turn": 2,
+      "index": 3878,
+      "trial": {
+        "cells": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -2,
+            0,
+            2
+          ]
+        ],
+        "q": 1,
+        "budget": 2
+      },
+      "policy": "balanced",
+      "survivors_before": 3,
+      "classes_before": 3,
+      "class_votes2": {
+        "2": 1,
+        "4": 2
+      },
+      "conjectures": [
+        {
+          "formula": "max(peak((W+G)),rest(D,price))",
+          "prediction2": 2
+        },
+        {
+          "formula": "max(peak((W+G)),rest(C,price))",
+          "prediction2": 4
+        }
+      ],
+      "prior": "c09dfc59b342689c0462ae434148a03f412f95acf2899dc153a816d1f93cb1f0",
+      "commitment": "6962a87953c5e903befcffdb4673bd9fa79489bfa1d6ba4a17f8d6d8ad0be5b1",
+      "observed2": 2,
+      "refuted_incumbent": false,
+      "survivors": 1,
+      "classes": 1,
+      "next_conjecture": "max(peak((W+G)),rest(D,price))",
+      "digest": "877abf9692f35284150517cda374599604a8405f316fe3c6c10c4f0ddfea28f8"
+    }
+  ],
+  "result": {
+    "status": "unique_class",
+    "classes": 1,
+    "remaining": 1,
+    "queries": 2,
+    "selected": "max(peak((W+G)),rest(D,price))",
+    "survivor_digest": "d881d67e204417b9e040f2e67a2671cd9f57a69081adc93abdc370100c6b54be"
+  },
+  "run_hash": "7b97f4a466da2d7db13f2c641623947ec407fe600066496c05c18446d315968b"
+}

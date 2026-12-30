@@ -1,0 +1,74 @@
+{
+  "config": {
+    "seed": 732741,
+    "cases_per_grid": 512,
+    "sizes": [
+      24,
+      48,
+      96
+    ],
+    "first_pcg_steps": 0,
+    "h_distribution": "independent 5**Uniform(-1,1), four sides",
+    "tau": "1/1000",
+    "stopping": "one template search if unresolved, against first certificate and one more PCG step"
+  },
+  "by_n": {
+    "24": {
+      "tested": 512,
+      "base_accept": 467,
+      "unresolved_after": 30,
+      "base_unresolved": 37,
+      "attempted_directions": 500,
+      "new_numeric_certificates": 12,
+      "one_more_pcg": 27,
+      "base_exceed": 8,
+      "gained": 7,
+      "gained_accept": 6,
+      "gained_exceed": 1,
+      "tilt_extra_zero": 1
+    },
+    "48": {
+      "tested": 512,
+      "base_accept": 460,
+      "unresolved_after": 33,
+      "base_unresolved": 47,
+      "attempted_directions": 545,
+      "new_numeric_certificates": 19,
+      "one_more_pcg": 36,
+      "gained": 14,
+      "gained_accept": 13,
+      "base_exceed": 5,
+      "gained_exceed": 1,
+      "tilt_extra_zero": 2
+    },
+    "96": {
+      "tested": 512,
+      "base_accept": 444,
+      "unresolved_after": 46,
+      "base_unresolved": 56,
+      "attempted_directions": 814,
+      "new_numeric_certificates": 13,
+      "one_more_pcg": 37,
+      "gained": 10,
+      "gained_accept": 9,
+      "gained_exceed": 1,
+      "base_exceed": 12
+    }
+  },
+  "total": {
+    "tested": 1536,
+    "base_accept": 1371,
+    "unresolved_after": 109,
+    "base_unresolved": 140,
+    "attempted_directions": 1859,
+    "new_numeric_certificates": 44,
+    "one_more_pcg": 100,
+    "base_exceed": 25,
+    "gained": 31,
+    "gained_accept": 28,
+    "gained_exceed": 3,
+    "tilt_extra_zero": 3
+  },
+  "verified_new": 31,
+  "records_hash": "4a202163234d3ec288282c319782567db289e9c3d005447efd33038ae85e8b8e"
+}

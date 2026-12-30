@@ -1,0 +1,31 @@
+{
+  "stage": "Exploratory localization after the paired run; fixed policies and widths.",
+  "coordinates": "1-based, x from left, y from bottom; positive means exact minus predicted > 0.",
+  "historical": {
+    "cases": 3072,
+    "fast_unique": 79,
+    "precise_unique": 3069,
+    "corners": 2550,
+    "interior": 0,
+    "ambiguous": 3,
+    "positive_error": 1500
+  },
+  "fresh": {
+    "cases": 3072,
+    "fast_unique": 90,
+    "precise_unique": 3072,
+    "corners": 2553,
+    "interior": 0,
+    "ambiguous": 0,
+    "positive_error": 1625
+  },
+  "all": {
+    "cases": 6144,
+    "fast_unique": 169,
+    "precise_unique": 6141,
+    "corners": 5103,
+    "interior": 0,
+    "ambiguous": 3,
+    "positive_error": 3125
+  }
+}

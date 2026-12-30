@@ -1,0 +1,296 @@
+[
+  {
+    "policy": "reference",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 41,
+        "checks": 275,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 19,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 63,
+        "checks": 284,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 28,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 74,
+        "checks": 289,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 31,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 178,
+      "checks": 848,
+      "unknown": 0,
+      "dense": 0,
+      "project": 0,
+      "first_unresolved": 78,
+      "exceed": 19,
+      "eligible": true
+    }
+  },
+  {
+    "policy": "project",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 141,
+        "checks": 316,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 60,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 178,
+        "checks": 332,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 76,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 205,
+        "checks": 345,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 85,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 524,
+      "checks": 993,
+      "unknown": 0,
+      "dense": 0,
+      "project": 768,
+      "first_unresolved": 221,
+      "exceed": 19,
+      "eligible": false
+    }
+  },
+  {
+    "policy": "trace",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 24,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 34,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 42,
+        "checks": 257,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 1,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 100,
+      "checks": 769,
+      "unknown": 0,
+      "dense": 0,
+      "project": 0,
+      "first_unresolved": 1,
+      "exceed": 19,
+      "eligible": true
+    }
+  },
+  {
+    "policy": "project_trace",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 65,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 93,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 111,
+        "checks": 257,
+        "unknown": 0,
+        "dense": 0,
+        "project": 256,
+        "first_unresolved": 1,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 269,
+      "checks": 769,
+      "unknown": 0,
+      "dense": 0,
+      "project": 768,
+      "first_unresolved": 1,
+      "exceed": 19,
+      "eligible": true
+    }
+  },
+  {
+    "policy": "cg1",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 267,
+        "checks": 261,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 5,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 273,
+        "checks": 262,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 6,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 277,
+        "checks": 265,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 8,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 817,
+      "checks": 788,
+      "unknown": 0,
+      "dense": 0,
+      "project": 0,
+      "first_unresolved": 19,
+      "exceed": 19,
+      "eligible": false
+    }
+  },
+  {
+    "policy": "cg2",
+    "per_grid": [
+      {
+        "n": 24,
+        "cases": 256,
+        "pcg": 512,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 48,
+        "cases": 256,
+        "pcg": 512,
+        "checks": 256,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 0,
+        "exceed": 6
+      },
+      {
+        "n": 96,
+        "cases": 256,
+        "pcg": 515,
+        "checks": 258,
+        "unknown": 0,
+        "dense": 0,
+        "project": 0,
+        "first_unresolved": 1,
+        "exceed": 7
+      }
+    ],
+    "total": {
+      "cases": 768,
+      "pcg": 1539,
+      "checks": 770,
+      "unknown": 0,
+      "dense": 0,
+      "project": 0,
+      "first_unresolved": 1,
+      "exceed": 19,
+      "eligible": false
+    }
+  }
+]
